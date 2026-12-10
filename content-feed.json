@@ -1,15 +1,15 @@
 {
   "product": "VUE",
   "schemaVersion": 1,
-  "revision": "p147991-86d74366",
-  "updatedAt": "2026-12-09T11:13:06+00:00",
+  "revision": "p147992-0187d2d8",
+  "updatedAt": "2026-12-10T14:23:55+00:00",
   "backgrounds": [
+    "/assets/content/backgrounds/diriyah-turaif.jpg",
+    "/assets/content/backgrounds/saudi-riyadh-skyline.jpg",
     "/assets/content/backgrounds/riyadh-kingdom-centre.jpg",
-    "/assets/content/backgrounds/abha-asir.jpg",
     "/assets/content/backgrounds/saudi-jeddah-corniche-2.jpg",
-    "/assets/content/backgrounds/saudi-riyadh-kafd.jpg",
     "/assets/content/backgrounds/jeddah-albalad.jpg",
-    "/assets/content/backgrounds/saudi-riyadh-skyline.jpg"
+    "/assets/content/backgrounds/abha-asir.jpg"
   ],
   "sportBackgrounds": [
     "/assets/content/backgrounds/sport-calm-pitch.jpg",
