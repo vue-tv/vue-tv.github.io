@@ -6,22 +6,27 @@
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.62.2",
+      "version": "1.65.8",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "391d403c4abc93a19477c63bc6bb37ea9515a33d5f77ce0e615c567e929c911a"
+      "sha256": "6b77f97500a05824150c55dec0f0254a21a91672f42ecddceeb1e2e677d8e832",
+      "versionCode": 300,
+      "note": "شريط تطبيقات أخف وأيقونات أكبر · شاشة توقف جديدة بلوحات وإطار ذهبي · دوريات الدول العربية والإسلامية · ربط المواقيت بالمدينة · حماية حقوق التطبيق"
     },
     "androidCar": {
-      "version": "1.62.2",
+      "version": "1.65.8",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "e0b366abd765b1cc4e51981b62dfbd2a630b52c81233d09040f1fffa4c60fbb7"
+      "sha256": "8f44ad7a86b7c3f5c54e0e702c54b58662e1850ef10386e7a92425d99d4656bf",
+      "versionCode": 300,
+      "note": "تحديث VUE Car: دوريات الدول العربية والإسلامية · ربط المواقيت بالمدينة · حماية حقوق التطبيق (دعاء السفر كما هو)"
     },
     "lgWebOS": {
-      "version": "1.59.0",
+      "version": "1.60.0",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "5bc84380a1020727f457c470039ffc6d13ea9455e575976289d94dc67f92e19c"
+      "sha256": "7e3e10f80057a35c5be26ad57d2c080700b3fba1b3d39516c026a7c99cbba70d",
+      "note": "شاشة توقف جديدة بلوحات وإطار ذهبي · شريط تطبيقات أخف · دوريات الدول العربية والإسلامية · ربط المواقيت بالمدينة"
     },
     "samsungTizen": {
       "available": false,
