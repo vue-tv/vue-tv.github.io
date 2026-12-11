@@ -26,6 +26,13 @@
     "samsungTizen": {
       "available": false,
       "note": "إصدار Tizen غير متاح بعد"
+    },
+    "androidTest": {
+      "version": "1.63.0",
+      "package": "APK",
+      "download": "downloads/test/VUE-Test-latest.apk",
+      "sha256": "93175ccc20e7bff082cfa96dd782405be84ea6ce741e8c12ba61f728681b5d22",
+      "note": "private test ring - not linked on the site"
     }
   }
 }
