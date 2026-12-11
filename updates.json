@@ -28,11 +28,11 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.64.9",
+      "version": "1.65.0",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "b40ce853aa0dbc5339fb0665f5b89636acc693d9cbe90680f581023b82b1fe53",
-      "note": "معرض صور شاشة التوقف داخل التلفزيون مع عرض فوري · زر إخفاء الآية والدعاء"
+      "sha256": "8ac602bc700b22d45f30d96b39e9e26b43413d7f21e3964bede09a3789e61aea",
+      "note": "شريط تطبيقات زجاجي · صور البرواز صارت حيّة بحركة ضوء خفيفة"
     }
   }
 }
