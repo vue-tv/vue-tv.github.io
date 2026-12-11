@@ -13,7 +13,13 @@ import json, re, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree 
 COUNTRIES = {  # code: (Arabic name, Google News edition)
     "sa": ("السعودية", "SA"), "kw": ("الكويت", "KW"), "ae": ("الإمارات", "AE"), "qa": ("قطر", "QA"),
     "bh": ("البحرين", "BH"), "om": ("عُمان", "OM"), "eg": ("مصر", "EG"), "jo": ("الأردن", "JO"),
+    "lb": ("لبنان", "LB"),
+    # No Arabic Google News edition: built from a search on the country's place words (SEARCH_ONLY).
+    "ye": ("اليمن", "EG"), "iq": ("العراق", "EG"), "sy": ("سوريا", "EG"), "ps": ("فلسطين", "EG"),
+    "sd": ("السودان", "EG"), "ly": ("ليبيا", "EG"), "tn": ("تونس", "EG"), "dz": ("الجزائر", "EG"),
+    "ma": ("المغرب", "EG"), "mr": ("موريتانيا", "EG"), "so": ("الصومال", "EG"), "tr": ("تركيا", "EG"),
 }
+SEARCH_ONLY = {"ye", "iq", "sy", "ps", "sd", "ly", "tn", "dz", "ma", "mr", "so", "tr"}
 # Official agencies and major outlets per country, asked for first.
 PREFERRED = {
     "sa": ["spa.gov.sa", "alarabiya.net", "alekhbariya.net", "okaz.com.sa", "alriyadh.com", "aawsat.com", "sabq.org", "almadina.com", "alwatan.com.sa"],
@@ -24,6 +30,19 @@ PREFERRED = {
     "om": ["omannews.gov.om", "omandaily.om", "alwatan.com", "atheer.om"],
     "eg": ["sis.gov.eg", "ahram.org.eg", "youm7.com", "masrawy.com", "almasryalyoum.com", "alwatannews.com"],
     "jo": ["petra.gov.jo", "alghad.com", "alrai.com", "addustour.com", "royanews.tv"],
+    "lb": ["nna-leb.gov.lb", "annahar.com", "lbcgroup.tv", "aljadeed.tv", "almanar.com.lb"],
+    "ye": ["sabanew.net", "almasdaronline.com", "yemenmonitor.com"],
+    "iq": ["ina.iq", "alsumaria.tv", "shafaq.com", "rudaw.net"],
+    "sy": ["sana.sy", "enabbaladi.net", "syria.tv"],
+    "ps": ["wafa.ps", "alquds.com", "maannews.net"],
+    "sd": ["suna-sd.net", "alrakoba.net", "sudantribune.net", "alnilin.com"],
+    "ly": ["lana.gov.ly", "libyaobserver.ly", "alwasat.ly", "libyaalahrar.net"],
+    "tn": ["tap.info.tn", "mosaiquefm.net", "babnet.net", "alchourouk.com"],
+    "dz": ["aps.dz", "echoroukonline.com", "elkhabar.com", "ennaharonline.com"],
+    "ma": ["mapexpress.ma", "hespress.com", "alyaoum24.com", "le360.ma"],
+    "mr": ["ami.mr", "alakhbar.info", "saharamedias.net"],
+    "so": ["sonna.so", "alsomal.net"],
+    "tr": ["aa.com.tr", "trtarabi.com", "turkpress.co"],
 }
 # Words that place a headline in the country (for breaking news).
 PLACES = {
@@ -31,7 +50,16 @@ PLACES = {
     "kw": "الكويت|كويتي", "ae": "الإمارات|إماراتي|أبوظبي|دبي|الشارقة|عجمان|رأس الخيمة|الفجيرة",
     "qa": "قطر|قطري|الدوحة", "bh": "البحرين|بحريني|المنامة", "om": "عمان|عُمان|عماني|مسقط|صلالة",
     "eg": "مصر|مصري|القاهرة|الإسكندرية|الجيزة", "jo": "الأردن|أردني|عمّان|عمان|الزرقاء|إربد|العقبة",
+    "lb": "لبنان|لبناني|بيروت|طرابلس|صيدا|صور|البقاع", "ye": "اليمن|يمني|صنعاء|عدن|تعز|الحديدة|مأرب|حضرموت",
+    "iq": "العراق|عراقي|بغداد|البصرة|الموصل|أربيل|النجف|كربلاء", "sy": "سوريا|سوري|دمشق|حلب|حمص|اللاذقية|إدلب|درعا",
+    "ps": "فلسطين|فلسطيني|غزة|الضفة|القدس|رام الله|نابلس|الخليل|جنين", "sd": "السودان|سوداني|الخرطوم|أم درمان|بورتسودان|دارفور",
+    "ly": "ليبيا|ليبي|طرابلس|بنغازي|مصراتة|سبها", "tn": "تونس|تونسي|صفاقس|سوسة|القيروان",
+    "dz": "الجزائر|جزائري|وهران|قسنطينة|عنابة", "ma": "المغرب|مغربي|الرباط|الدار البيضاء|مراكش|طنجة|فاس|أكادير",
+    "mr": "موريتانيا|موريتاني|نواكشوط|نواذيبو", "so": "الصومال|صومالي|مقديشو|هرجيسا", "tr": "تركيا|تركي|أنقرة|إسطنبول|أردوغان",
 }
+# Search words for SEARCH_ONLY countries (first 4 place words).
+def place_query(code):
+    return " OR ".join(PLACES[code].split("|")[:4])
 SERIOUS = re.compile(r"انفجار|هجوم|استهداف|اعتراض|صاروخ|مسيّر|مسير|إطلاق نار|حريق|زلزال|سيول|أمطار غزيرة|إنذار|تحذير|الدفاع المدني|إخلاء|وفاة|مقتل|قتلى|إصابات|حادث|طوارئ|إغلاق|تعليق الدراسة|الديوان الملكي|أمر ملكي|مرسوم|قرار عاجل|وزارة الداخلية|الأمن العام|عاصفة|غبار")
 BLOCKED_SOURCES = re.compile(r"^(صحيفة\s+)?عاجل$|ajel", re.I)   # an outlet literally named "عاجل" (not breaking news)
 BREAKING = re.compile(r"^\s*[\(\[«]?\s*عاجل\s*[\)\]»]?\s*[:|\-–—.،/]*\s*")
@@ -93,7 +121,7 @@ def main():
     for code, (name, edition) in COUNTRIES.items():
         items, seen = [], set()
         sites = PREFERRED.get(code, [])
-        queries = [" OR ".join("site:" + s for s in sites[i:i + 4]) for i in range(0, len(sites), 4)] + [None]
+        queries = [" OR ".join("site:" + s for s in sites[i:i + 4]) for i in range(0, len(sites), 4)] + ([place_query(code)] if code in SEARCH_ONLY else [None])
         for q in queries:
             try:
                 got = fetch(edition, q)

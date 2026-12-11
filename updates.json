@@ -28,11 +28,11 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.63.0",
+      "version": "1.63.1",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "93175ccc20e7bff082cfa96dd782405be84ea6ce741e8c12ba61f728681b5d22",
-      "note": "private test ring - not linked on the site"
+      "sha256": "0c68b8351c4866dad5a41036bcb27d7cc5eeae9a77c1b1e6df98f354615d2420",
+      "note": "تجريبي: اختيار الدولة والمنطقة لأوقات الصلاة، أخبار ٢١ دولة، أزرار إظهار وإخفاء، الوضع الخفيف، حماية من الشاشة السوداء، شاشة توقف أنعم"
     }
   }
 }
