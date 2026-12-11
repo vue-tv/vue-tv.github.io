@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.8",
+      "version": "1.65.9",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "7324a51d07092fd394a25e5f5c92eb6a5ceed9f2ad72142d396f8535ec6f71f6",
-      "note": "شاشة التوقف: الساعة أعلى الصفحة، واليوم والتاريخ فوق المواقيت، وتصغير ص/م",
-      "versionCode": 300
+      "sha256": "9bb0d741936d29e96755397a8fdda129abd93e49aaa2aacfa36978377808083e",
+      "note": "إصلاح نافذة اختيار المدينة/المنطقة: عند التنقل يمين/يسار لا تتحرك أيقونات الخلفية — تبقى الحركة داخل النافذة فقط",
+      "versionCode": 301
     }
   }
 }
