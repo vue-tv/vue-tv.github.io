@@ -28,11 +28,11 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.0",
+      "version": "1.65.1",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "8ac602bc700b22d45f30d96b39e9e26b43413d7f21e3964bede09a3789e61aea",
-      "note": "شريط تطبيقات زجاجي · صور البرواز صارت حيّة بحركة ضوء خفيفة"
+      "sha256": "71fcbec8475788192d26a13586e5cdb590771bf741bd8f932a967e95bb269137",
+      "note": "لوحات فنية جديدة في معرض شاشة التوقف، شريط التطبيقات الزجاجي، وحياة خفيفة في البرواز"
     }
   }
 }
