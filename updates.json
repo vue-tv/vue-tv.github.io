@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.10",
+      "version": "1.65.11",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "c4bc0369e948a8532873a89992946b5533982ac53c0a8a9a461f4ecba72a087d",
-      "note": "VUE يبقى الشاشة الرئيسية الدائمة بعد اختياره كواجهة النظام (لا يرجع للّانشر الأصلي عند الخروج أو إعادة التشغيل) + إصلاح نافذة اختيار المدينة",
-      "versionCode": 302
+      "sha256": "cf7c0c638efdc0848e4bdbf3a5981da809a39fafb4c2e0d1cd05c4cf63f530d3",
+      "note": "يبقى VUE الشاشة الرئيسية حتى على الأجهزة العنيدة (شاومي PatchWall وشاشات السيارات): يعيد فرض نفسه عند زر Home ويعود بعد إعادة تشغيل الجهاز",
+      "versionCode": 303
     }
   }
 }
