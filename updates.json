@@ -1,32 +1,32 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-11-23",
+  "updated": "2026-12-14",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.65.12",
+      "version": "1.65.13",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "1484123708014973ea5adb10cb30978428faaba866cfb10e4d363e22803f1a0e",
-      "versionCode": 304,
-      "note": "يبقى VUE الشاشة الرئيسية الدائمة بعد اختياره (لا يرجع للّانشر الأصلي عند الخروج أو إعادة التشغيل، حتى على شاومي وشاشات السيارات) + إصلاح نافذة اختيار المدينة والمنطقة"
+      "sha256": "b10f601b38867c0f4667c5b2023a5e8a5805bbf35b6801311f1ce40936ffdaa0",
+      "versionCode": 305,
+      "note": "القرآن الكريم بدون إنترنت: سورة البقرة والكهف والملك والمعوّذات الثلاث تُشغَّل في شاشة التوقّف حتى بدون اتصال بالإنترنت"
     },
     "androidCar": {
-      "version": "1.65.12",
+      "version": "1.65.13",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "50e52aeb2bd87d8d01032da219ac0dbaa7ef5a2cc7dd3dbf9926dec3ba4d0dd0",
-      "versionCode": 304,
-      "note": "يبقى VUE الشاشة الرئيسية الدائمة بعد اختياره (لا يرجع للّانشر الأصلي عند الخروج أو إعادة التشغيل، حتى على شاومي وشاشات السيارات) + إصلاح نافذة اختيار المدينة والمنطقة · مع الحفاظ على دعاء السفر"
+      "sha256": "98f3826a6720726672bdfe1e04573beb9c3e522d912919ae46676beb9eee71b3",
+      "versionCode": 305,
+      "note": "القرآن الكريم بدون إنترنت: سورة البقرة والكهف والملك والمعوّذات الثلاث تُشغَّل في شاشة التوقّف حتى بدون اتصال بالإنترنت · مع الحفاظ على دعاء السفر"
     },
     "lgWebOS": {
-      "version": "1.60.1",
+      "version": "1.60.2",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "7fa8efe82d5695c33f96b2ac583d6c0d477562214477c4feb9705fd2f962dd7d",
-      "note": "إصلاح نافذة اختيار المدينة والمنطقة وتحسينات الإعدادات"
+      "sha256": "6c49a15eb3c8df372b621366f5de36e36110b6bf640c5293f76c25d2d8c33ee2",
+      "note": "القرآن الكريم بدون إنترنت: سورة البقرة والكهف والملك والمعوّذات الثلاث تُشغَّل في شاشة التوقّف حتى بدون اتصال بالإنترنت"
     },
     "samsungTizen": {
       "available": false,
