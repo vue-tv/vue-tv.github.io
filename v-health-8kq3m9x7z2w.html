@@ -52,6 +52,21 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;ma
 </style>
 </head>
 <body>
+<div id="gate" style="position:fixed;inset:0;background:radial-gradient(900px 500px at 50% -10%,#1b2740,rgba(27,39,64,0) 60%),#0a0f18;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center">
+  <div style="font-size:26px;font-weight:900">🔒 VUE</div>
+  <div style="color:#e5bd79;font-size:16px;font-weight:600">لوحة خاصة — الرجاء إدخال الرمز</div>
+  <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="الرمز" style="font-size:22px;padding:13px 18px;border-radius:14px;border:1px solid #ffffff33;background:#121a26;color:#fff;text-align:center;width:220px;letter-spacing:4px">
+  <button id="pinbtn" style="font-size:18px;padding:12px 34px;border-radius:14px;border:none;background:#e5bd79;color:#0a0f18;font-weight:800;cursor:pointer">دخول</button>
+  <div id="pinerr" style="color:#ff8a8a;font-size:14px;min-height:18px"></div>
+</div>
+<script>
+var VUE_PIN="7731";
+function vueGateOpen(){var g=document.getElementById("gate");if(g)g.style.display="none";try{localStorage.setItem("vue-health-ok","1")}catch(e){}}
+function vueTryPin(){if(document.getElementById("pin").value===VUE_PIN){vueGateOpen()}else{document.getElementById("pinerr").textContent="رمز خاطئ، حاول مرة أخرى";}}
+try{if(localStorage.getItem("vue-health-ok")==="1")vueGateOpen();}catch(e){}
+document.getElementById("pinbtn").addEventListener("click",vueTryPin);
+document.getElementById("pin").addEventListener("keydown",function(e){if(e.key==="Enter")vueTryPin();});
+</script>
 <div class="wrap">
   <header>
     <div class="brand">
