@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>VUE · لوحة صحّة التطبيق</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#e5bd79;--bg:#0a0f18;--card:#121a26;--line:#ffffff1f;--mut:#9aa3b2;--ok:#43d39e;--warn:#f0ca7b;--bad:#ff8a8a}
+body{font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:
+  radial-gradient(1000px 600px at 50% -10%,#1b2740 0%,rgba(27,39,64,0) 60%),var(--bg);
+  color:#fffaf1;min-height:100vh;padding:22px 16px 60px}
+.wrap{max-width:860px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:30px;font-weight:900;letter-spacing:1px}
+.brand span{display:block;font-size:14px;color:var(--gold);font-weight:500}
+.logo{width:50px;height:50px;border-radius:14px;box-shadow:0 8px 24px #0007}
+.refresh{font-size:13px;color:var(--mut);text-align:left}
+.refresh b{color:var(--gold);font-weight:700}
+.sub{color:var(--mut);font-size:14px;margin:4px 0 22px;line-height:1.7}
+.sub .dot{color:var(--ok)}
+.section-title{font-size:19px;font-weight:800;margin:26px 2px 12px;display:flex;align-items:center;gap:10px}
+.section-title .bar{width:4px;height:20px;border-radius:3px;background:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.row{background:linear-gradient(135deg,#141d2b,#101722);border:1px solid var(--line);border-radius:16px;
+  padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.row .ico{width:46px;height:46px;flex:0 0 46px;border-radius:12px;display:grid;place-items:center;font-size:23px;
+  background:#ffffff0f;border:1px solid var(--line)}
+.row .name{flex:1;min-width:0}
+.row .name b{font-size:17px;font-weight:700;display:block}
+.row .name small{color:var(--mut);font-size:12.5px}
+.nums{display:flex;gap:18px;text-align:center;flex:0 0 auto}
+.num{min-width:58px}
+.num .v{font-size:24px;font-weight:900;line-height:1}
+.num .l{font-size:11px;color:var(--mut);margin-top:3px}
+.num.today .v{color:var(--warn)}
+.num.week .v{color:#cfe3ff}
+.num.all .v{color:var(--mut)}
+.row.good .ico{background:#43d39e1a;border-color:#43d39e55}
+.row.net .ico{background:#ff8a8a14;border-color:#ff8a8a44}
+.row.heal .ico{background:#e5bd791a;border-color:#e5bd7955}
+.foot{margin-top:30px;color:var(--mut);font-size:12.5px;text-align:center;line-height:1.9}
+.foot code{background:#ffffff12;padding:2px 8px;border-radius:6px;color:#cfe3ff;direction:ltr;display:inline-block}
+.pill{display:inline-block;font-size:12px;color:var(--ok);background:#43d39e14;border:1px solid #43d39e44;padding:3px 12px;border-radius:100px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid #ffffff33;border-top-color:var(--gold);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:middle}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(max-width:520px){.num{min-width:48px}.num .v{font-size:20px}.row .name b{font-size:15.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img class="logo" src="vue-icon-large.png" alt="VUE" onerror="this.style.display='none'">
+      <div><b>VUE</b><span>لوحة صحّة التطبيق</span></div>
+    </div>
+    <div class="refresh">يُحدّث تلقائيًا كل دقيقة<br>آخر تحديث: <b id="upd">—</b> <span id="sp" class="spin"></span></div>
+  </header>
+  <div class="sub"><span class="dot">●</span> إنذار مبكّر مجهول الهوية — <b>أرقام فقط</b>، بدون أي بيانات عن العملاء (لا اسم ولا موقع ولا جهاز). تشوف وين المشاكل قبل ما أحد يشتكي.</div>
+
+  <div class="section-title"><span class="bar"></span> الاستخدام</div>
+  <div class="grid" id="g-use"></div>
+
+  <div class="section-title"><span class="bar" style="background:#ff8a8a"></span> مشاكل الشبكة (تحميل البيانات)</div>
+  <div class="grid" id="g-net"></div>
+
+  <div class="section-title"><span class="bar" style="background:#ff8a8a"></span> الأخطاء البرمجية</div>
+  <div class="grid" id="g-err"></div>
+
+  <div class="section-title"><span class="bar"></span> التعافي الذاتي (أصلح نفسه تلقائيًا)</div>
+  <div class="grid" id="g-heal"></div>
+
+  <div class="foot">
+    المصدر: عدّاد مجهول على <code>abacus.jasoncameron.dev</code> · النطاق <code>vuetv-live-9x7k</code><br>
+    الأعمدة: <b style="color:var(--warn)">اليوم</b> · <b style="color:#cfe3ff">آخر ٧ أيام</b> · <b style="color:var(--mut)">الإجمالي</b>
+  </div>
+</div>
+
+<script>
+var NS="vuetv-live-9x7k", BASE="https://abacus.jasoncameron.dev/get/"+NS+"/";
+var METRICS={
+  use:[["boot","📺","فتح التطبيق","كم مرة فُتح التطبيق على الأجهزة","good"]],
+  net:[
+    ["net-prayers","🕌","فشل تحميل أوقات الصلاة","تعذّر جلب المواقيت من الإنترنت","net"],
+    ["net-quran","📖","فشل تحميل/بثّ القرآن","تعذّر تشغيل الصوت أو البث","net"],
+    ["net-weather","⛅","فشل تحميل الطقس","تعذّر جلب حالة الطقس","net"],
+    ["net-location","📍","فشل كشف الموقع","تعذّر تحديد المدينة تلقائيًا","net"]
+  ],
+  err:[["err-js","⚠️","خطأ برمجي","خطأ غير متوقع في الصفحة","net"]],
+  heal:[
+    ["heal-blank","🩹","شاشة فارغة — أُصلحت","رصد واجهة فارغة وأعاد التحميل","heal"],
+    ["heal-stuck","🩹","تجمّد — أُصلح","رصد توقّف الساعة وأنعش الصفحة","heal"],
+    ["heal-storm","🩹","تدفّق أخطاء — أُصلح","أخطاء متتالية فنظّف وأعاد التحميل","heal"],
+    ["heal-reload","🔄","إعادة تحميل تلقائية","إجمالي مرات إعادة التحميل الذاتي","heal"],
+    ["heal-safemode","🛟","الوضع الآمن","آخر وسيلة: شاشة ساعة ثم إعادة محاولة","heal"]
+  ]
+};
+function ymd(d){return ""+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2);}
+function last7(){var a=[],d=new Date(),i;for(i=0;i<7;i++){a.push(ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-i)));}return a;}
+function GET(k){return fetch(BASE+encodeURIComponent(k),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){return j&&typeof j.value==="number"?j.value:0;}).catch(function(){return 0;});}
+function metric(base){var days=last7();return Promise.all([GET(base)].concat(days.map(function(d){return GET(base+"-"+d);}))).then(function(v){var all=v[0],dd=v.slice(1);return{all:all,today:dd[0],week:dd.reduce(function(a,b){return a+b;},0)};});}
+function card(m,data){
+  var warn=(m[4]==="net"&&data.today>0);
+  return '<div class="row '+m[4]+'">'
+   +'<div class="ico">'+m[1]+'</div>'
+   +'<div class="name"><b>'+m[2]+'</b><small>'+m[3]+'</small></div>'
+   +'<div class="nums">'
+     +'<div class="num today"><div class="v" style="'+(warn?"color:#ff8a8a":"")+'">'+data.today+'</div><div class="l">اليوم</div></div>'
+     +'<div class="num week"><div class="v">'+data.week+'</div><div class="l">٧ أيام</div></div>'
+     +'<div class="num all"><div class="v">'+data.all+'</div><div class="l">الإجمالي</div></div>'
+   +'</div></div>';
+}
+function renderGroup(id,list){
+  var el=document.getElementById(id);
+  return Promise.all(list.map(function(m){return metric(m[0]).then(function(d){return card(m,d);});})).then(function(h){el.innerHTML=h.join("");});
+}
+function refresh(){
+  document.getElementById("sp").style.display="inline-block";
+  Promise.all([renderGroup("g-use",METRICS.use),renderGroup("g-net",METRICS.net),renderGroup("g-err",METRICS.err),renderGroup("g-heal",METRICS.heal)])
+  .then(function(){var d=new Date();document.getElementById("upd").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);document.getElementById("sp").style.display="none";});
+}
+refresh();
+setInterval(refresh,60000);
+</script>
+</body>
+</html>
