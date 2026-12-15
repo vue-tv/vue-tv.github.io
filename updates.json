@@ -1,44 +1,44 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.65.14",
+      "version": "1.65.15",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "7231c5ed4c797b364fb5606a1402f785c77f87324a9036eef3363cd0a46d09e9",
-      "versionCode": 306,
-      "note": "القرآن بدون إنترنت بحجم أخف: نفس السور (البقرة والكهف والملك والمعوّذات الثلاث) بجودة صوت محسّنة الضغط"
+      "sha256": "248423eabbd465b6176a58c38f6df661211847ead05fe19be03c581b75042d45",
+      "versionCode": 307,
+      "note": "ضبط تلقائي للوقت والتاريخ وأوقات الصلاة حسب منطقة جهازك الزمنية — يعمل فوراً بأي دولة حتى بدون إنترنت، بدون أي إعداد يدوي"
     },
     "androidCar": {
-      "version": "1.65.14",
+      "version": "1.65.15",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "6ad50755496410d8eca6a8540f0697e7b0f8fd634f7e055dc6239608c62e3754",
-      "versionCode": 306,
-      "note": "القرآن بدون إنترنت بحجم أخف: نفس السور (البقرة والكهف والملك والمعوّذات الثلاث) بجودة صوت محسّنة الضغط · مع الحفاظ على دعاء السفر"
+      "sha256": "672b03218cba3bda444ed31c99d8b00b12f8311a9f97ca43f031e6bacdf97b74",
+      "versionCode": 307,
+      "note": "ضبط تلقائي للوقت والتاريخ وأوقات الصلاة حسب منطقة جهازك الزمنية — يعمل فوراً بأي دولة حتى بدون إنترنت، بدون أي إعداد يدوي · مع الحفاظ على دعاء السفر"
     },
     "lgWebOS": {
-      "version": "1.60.3",
+      "version": "1.60.4",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "5796f36b976de0055f5e7d8d6edd7d2b6fb6b5f3707d2d34c7c3652e73f10cd4",
-      "note": "القرآن بدون إنترنت بحجم أخف: نفس السور (البقرة والكهف والملك والمعوّذات الثلاث) بجودة صوت محسّنة الضغط"
+      "sha256": "181ed6792e82a786bf6b5e25087dc9739caa46ab39b58c0d9fab61191cefb196",
+      "note": "ضبط تلقائي للوقت والتاريخ وأوقات الصلاة حسب منطقة جهازك الزمنية — يعمل فوراً بأي دولة حتى بدون إنترنت، بدون أي إعداد يدوي"
     },
     "samsungTizen": {
       "available": false,
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.14",
+      "version": "1.65.15",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "b4bdbd06e68d614d2e182a2c2e838ad85c8e26b0e8e3875bd5f3c0ac419acf03",
-      "note": "القرآن بدون إنترنت بحجم أخف: نفس السور (البقرة والكهف والملك والمعوّذات الثلاث) بجودة صوت محسّنة الضغط",
-      "versionCode": 306
+      "sha256": "08bd542223abdad31770705a5daa55519d4ceede5d7c7e32af24c8ac82145910",
+      "note": "ضبط تلقائي للوقت والتاريخ وأوقات الصلاة حسب منطقة جهازك الزمنية — يعمل فوراً بأي دولة حتى بدون إنترنت، بدون أي إعداد يدوي",
+      "versionCode": 307
     }
   }
 }
