@@ -60,7 +60,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;ma
   <div id="pinerr" style="color:#ff8a8a;font-size:14px;min-height:18px"></div>
 </div>
 <script>
-var VUE_PIN="7731";
+var VUE_PIN="2288";
 function vueGateOpen(){var g=document.getElementById("gate");if(g)g.style.display="none";try{localStorage.setItem("vue-health-ok","1")}catch(e){}}
 function vueTryPin(){if(document.getElementById("pin").value===VUE_PIN){vueGateOpen()}else{document.getElementById("pinerr").textContent="رمز خاطئ، حاول مرة أخرى";}}
 try{if(localStorage.getItem("vue-health-ok")==="1")vueGateOpen();}catch(e){}
