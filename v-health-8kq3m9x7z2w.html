@@ -66,6 +66,7 @@ function vueTryPin(){if(document.getElementById("pin").value===VUE_PIN){vueGateO
 try{if(localStorage.getItem("vue-health-ok")==="1")vueGateOpen();}catch(e){}
 document.getElementById("pinbtn").addEventListener("click",vueTryPin);
 document.getElementById("pin").addEventListener("keydown",function(e){if(e.key==="Enter")vueTryPin();});
+fetch("updates.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){var t=j&&j.platforms&&j.platforms.androidTest;if(t){var el=document.getElementById("test-ver");if(el)el.textContent="إصدار "+(t.version||"")+(t.versionCode?" ("+t.versionCode+")":"");}}).catch(function(){var el=document.getElementById("test-ver");if(el)el.textContent="—";});
 </script>
 <div class="wrap">
   <header>
@@ -76,6 +77,16 @@ document.getElementById("pin").addEventListener("keydown",function(e){if(e.key==
     <div class="refresh">يُحدّث تلقائيًا كل دقيقة<br>آخر تحديث: <b id="upd">—</b> <span id="sp" class="spin"></span></div>
   </header>
   <div class="sub"><span class="dot">●</span> إنذار مبكّر مجهول الهوية — <b>أرقام فقط</b>، بدون أي بيانات عن العملاء (لا اسم ولا موقع ولا جهاز). تشوف وين المشاكل قبل ما أحد يشتكي.</div>
+
+  <div class="section-title"><span class="bar"></span> النسخة التجريبية (أندرويد)</div>
+  <div class="grid">
+    <div class="row heal">
+      <div class="ico">🧪</div>
+      <div class="name"><b>VUE تجريبي · أندرويد — <span id="test-ver">…</span></b><small>آخر نسخة تجريبية للتلفزيون · للتثبيت المباشر أو الاستعادة عند أي مشكلة</small></div>
+      <a href="downloads/test/VUE-Test-latest.apk" style="text-decoration:none;font-size:15px;font-weight:800;color:#0a0f18;background:var(--gold);padding:10px 20px;border-radius:12px;white-space:nowrap">⬇ تنزيل APK</a>
+    </div>
+  </div>
+  <div class="foot" style="margin-top:10px">في تطبيق <b>Downloader</b> اكتب هذا الرابط مباشرة: <code dir="ltr">vue-tv.github.io/downloads/test/VUE-Test-latest.apk</code></div>
 
   <div class="section-title"><span class="bar"></span> الاستخدام</div>
   <div class="grid" id="g-use"></div>
