@@ -1,44 +1,44 @@
 {
-  "product": "VUE",
-  "releaseChannel": "stable",
-  "updated": "2026-12-18",
-  "source": "/",
-  "installRequiresUserConfirmation": true,
-  "platforms": {
-    "androidTv": {
-      "version": "1.65.17",
-      "package": "APK",
-      "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "d3a7e9f0a4cda2dc59641023185a69dd7e72e782fc901b15464fe93fe59a41d1",
-      "versionCode": 309,
-      "note": "تعافٍ ذاتي: إذا تعطّل جزء أو تجمّدت الواجهة يصلّح نفسه أو يعيد التشغيل تلقائيًا بدون تدخّل · مع ضبط تلقائي للوقت وأوقات الصلاة حسب منطقتك والقرآن بدون إنترنت"
-    },
-    "androidCar": {
-      "version": "1.65.17",
-      "package": "APK",
-      "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "916759121a261312120aaaff38749d7dcfbfd067ed0d1e867d10d63ee517ba91",
-      "versionCode": 309,
-      "note": "تعافٍ ذاتي: إذا تعطّل جزء أو تجمّدت الواجهة يصلّح نفسه أو يعيد التشغيل تلقائيًا بدون تدخّل · مع ضبط تلقائي للوقت وأوقات الصلاة حسب منطقتك والقرآن بدون إنترنت · مع الحفاظ على دعاء السفر"
-    },
-    "lgWebOS": {
-      "version": "1.60.6",
-      "package": "IPK",
-      "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "20ef1b3d6ca5341368b11c8a2ad1e0cc2ed4b579601059fbc19f258431db279c",
-      "note": "تعافٍ ذاتي: إذا تعطّل جزء أو تجمّدت الواجهة يصلّح نفسه أو يعيد التشغيل تلقائيًا بدون تدخّل · مع ضبط تلقائي للوقت وأوقات الصلاة حسب منطقتك والقرآن بدون إنترنت"
-    },
-    "samsungTizen": {
-      "available": false,
-      "note": "إصدار Tizen غير متاح بعد"
-    },
-    "androidTest": {
-      "version": "1.65.31",
-      "package": "APK",
-      "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "8a3b162ec28a4a3a63ecfb647f7709a5b7f00537b03cebbe9262a02032d265fa",
-      "note": "نسخة اختبار (≈١٥٫٥ ميجا) — معالجة الومضة التي تأتي كل دقيقة: قلّلنا إعادة الرسم الدورية عند تغيّر الدقيقة (نكتب فقط ما تغيّر فعليًا ولا نعيد بناء صف المواقيت والنسخ المخفية كل دقيقة)، وأصلحنا الآية التي كانت تتبدّل كل دقيقة لتصبح آية واحدة في اليوم · كرت الرياضة بمقاس ثابت كبير (٤ صفوف) مع الفريق المفضّل بخلفية ذهبية وقلب وشعارات وتعريب الأسماء · شاشة التوقف: تبديل الصور كل ٣ دقائق أو صورة ثابتة",
-      "versionCode": 323
+    "product": "VUE",
+    "releaseChannel": "stable",
+    "updated": "2026-12-18",
+    "source": "/",
+    "installRequiresUserConfirmation": true,
+    "platforms": {
+        "androidTv": {
+            "version": "1.65.17",
+            "package": "APK",
+            "download": "downloads/VUE-Android-TV-latest.apk",
+            "sha256": "d3a7e9f0a4cda2dc59641023185a69dd7e72e782fc901b15464fe93fe59a41d1",
+            "versionCode": 309,
+            "note": "تعافٍ ذاتي: إذا تعطّل جزء أو تجمّدت الواجهة يصلّح نفسه أو يعيد التشغيل تلقائيًا بدون تدخّل · مع ضبط تلقائي للوقت وأوقات الصلاة حسب منطقتك والقرآن بدون إنترنت"
+        },
+        "androidCar": {
+            "version": "1.65.17",
+            "package": "APK",
+            "download": "downloads/VUE-Android-Car-latest.apk",
+            "sha256": "916759121a261312120aaaff38749d7dcfbfd067ed0d1e867d10d63ee517ba91",
+            "versionCode": 309,
+            "note": "تعافٍ ذاتي: إذا تعطّل جزء أو تجمّدت الواجهة يصلّح نفسه أو يعيد التشغيل تلقائيًا بدون تدخّل · مع ضبط تلقائي للوقت وأوقات الصلاة حسب منطقتك والقرآن بدون إنترنت · مع الحفاظ على دعاء السفر"
+        },
+        "lgWebOS": {
+            "version": "1.60.6",
+            "package": "IPK",
+            "download": "downloads/VUE-LG-webOS-latest.ipk",
+            "sha256": "20ef1b3d6ca5341368b11c8a2ad1e0cc2ed4b579601059fbc19f258431db279c",
+            "note": "تعافٍ ذاتي: إذا تعطّل جزء أو تجمّدت الواجهة يصلّح نفسه أو يعيد التشغيل تلقائيًا بدون تدخّل · مع ضبط تلقائي للوقت وأوقات الصلاة حسب منطقتك والقرآن بدون إنترنت"
+        },
+        "samsungTizen": {
+            "available": false,
+            "note": "إصدار Tizen غير متاح بعد"
+        },
+        "androidTest": {
+            "version": "1.65.32",
+            "package": "APK",
+            "download": "downloads/test/VUE-Test-latest.apk",
+            "sha256": "362c3c5b8dec114a8aa99dd1b56f008611cd21a8c9f4c30b160c955d713b2643",
+            "note": "نسخة اختبار (≈١٥٫٥ ميجا) — جديد: في «الإعدادات ⚙» زرّان لبطاقة الرياضة تقدر تطفّي «دوري فريقك المفضّل» و«الدوريات العالمية» كلٍّ لحاله. لو طفّيت وحدة تبقى الثانية بدون تبديل، ولو طفّيتهما معًا تختفي البطاقة ويتمركز عمود الآية ومواقيت الصلاة — مع انتقالات ناعمة. بدون أي تغيير على تثبيت VUE كشاشة رئيسية.",
+            "versionCode": 324
+        }
     }
-  }
 }
