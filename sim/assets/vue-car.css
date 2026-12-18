@@ -1,0 +1,148 @@
+/* VUE Car (Android head units, 1024x600 / 1280x720): same interface, everything a bit larger for a
+   small screen read at arm's length, touch friendly, screen saver fitted to the car screen. Loaded only by the car APK. */
+html.vue-car.vue-car-home #head-date{transform:translateY(30px) scale(1.22);transform-origin:50% 0}
+html.vue-car.vue-car-home #highlights-board{transform:translateY(34px);transform-origin:50% 0}
+html.vue-car.vue-car-home .home-prayers{transform:translateY(10px) scale(1.07);transform-origin:50% 50%}
+html.vue-car.vue-car-home #vue-news{transform:scale(1.08);transform-origin:50% 50%}
+html.vue-car.vue-car #apps-row.all-row{transform:translateY(-22px);overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+html.vue-car #apps-row::-webkit-scrollbar{display:none}
+html.vue-car.vue-car #apps-row.all-row .app-card{flex:0 0 168px!important;width:168px!important;min-width:168px!important;max-width:168px!important;height:168px!important;min-height:168px!important}
+html.vue-car.vue-car #apps-row.all-row .app-card .app-mark{width:158px!important;height:132px!important;min-height:132px!important;max-width:158px!important;font-size:62px!important}
+html.vue-car.vue-car #apps-row.all-row .app-card .app-name{font-size:25px!important;height:30px!important;line-height:30px!important}
+html.vue-car #app-hold-hint{display:none!important}
+html.vue-car #vue-mode-picker{zoom:1.35}
+html.vue-car .vue-car-tag{position:fixed;right:26px;bottom:8px;z-index:50;font:600 17px 'Thmanyah Sans',sans-serif;color:#ffffff66;pointer-events:none}
+html.vue-car body{transform-origin:50% 0}
+html.vue-car.vue-car-sport #head-date{transform:translateY(22px)}
+html.vue-car.vue-car-sport #highlights-board{transform:none}
+/* Car · Sport: clock on top; under it ONE card that turns every 5 s: favourite-team match →
+   first league fixtures → second league fixtures → back; under it the club news as a wide strip
+   (like the Saudi news box), then the apps. */
+html.vue-car.vue-car-sport #home-match,html.vue-car.vue-car-sport .saudi-top-slot.leagues-stack{left:510px!important;top:196px!important;width:900px!important;height:282px!important;right:auto!important;bottom:auto!important;margin:0!important;transition:transform .3s ease-in,opacity .3s}
+html.vue-car.vue-car-sport .saudi-top-slot.leagues-stack .highlights-league{inset:0!important;left:0!important;top:0!important;width:100%!important;height:100%!important}
+html.vue-car.car-face-match .saudi-top-slot.leagues-stack,html.vue-car.car-face-l0 #home-match,html.vue-car.car-face-l1 #home-match{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html.vue-car.car-flip #home-match,html.vue-car.car-flip .saudi-top-slot.leagues-stack{transform:scaleX(0)!important}
+html.vue-car.vue-car-sport #highlights-board{left:210px!important;top:500px!important;width:1500px!important;height:196px!important;right:auto!important;bottom:auto!important;margin:0!important}
+html.vue-car.vue-car-sport #highlights-board .quran-feature{display:none!important}
+html.vue-car.vue-car-sport #highlights-board .league-news-panel{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+html.vue-car.vue-car-sport #league-news-list{width:auto!important;left:16px!important;right:16px!important}
+html.vue-car.vue-car-sport .league-news-headline{font-size:34px!important;line-height:1.4!important}
+
+/* Car · tidy layout: date and Hijri date on one line, clear gaps between blocks, no logo over the news title */
+html.vue-car #head-date{white-space:nowrap!important}
+html.vue-car #greg-head,html.vue-car #hijri-head{display:inline-block!important;white-space:nowrap!important;vertical-align:baseline}
+html.vue-car #hijri-head{margin-inline-start:14px!important}
+html.vue-car #daily-quote{white-space:nowrap!important;overflow:visible!important;transform-origin:100% 50%!important}
+html.vue-car .quote-source{margin-top:8px!important}
+html.vue-car.vue-car-sport #home-match,html.vue-car.vue-car-sport .saudi-top-slot.leagues-stack{top:188px!important;height:268px!important}
+html.vue-car.vue-car-sport #highlights-board{top:492px!important;height:190px!important}
+html.vue-car.vue-car-sport #highlights-board .league-news-team-logo{display:none!important}
+html.vue-car.vue-car-sport .league-news-heading{margin-bottom:10px!important}
+
+/* Car · bigger app icons, readable for the driver at a glance (about 1.6x) */
+html.vue-car.vue-car #apps-row.all-row{transform:translateY(-14px)!important;overflow-x:auto!important;overflow-y:hidden!important;height:300px!important;min-height:300px!important;max-height:300px!important;align-items:flex-start!important}
+html.vue-car.vue-car #apps-row.all-row .app-card{flex:0 0 262px!important;width:262px!important;min-width:262px!important;max-width:262px!important;height:262px!important;min-height:262px!important}
+html.vue-car.vue-car #apps-row.all-row .app-card .app-mark{width:248px!important;height:206px!important;min-height:206px!important;max-width:248px!important;font-size:96px!important}
+html.vue-car.vue-car #apps-row.all-row .app-card .app-mark img{width:100%!important;height:100%!important;object-fit:contain!important}
+html.vue-car.vue-car #apps-row.all-row .app-card .app-name{font-size:34px!important;height:42px!important;line-height:42px!important}
+
+/* Car · screen saver: a brighter background, and after 30 s it only dims the photo a little more;
+   the prayers, the verse, the date and the clock always stay fully lit */
+html.vue-car body #idle-saver #idle-photo{filter:saturate(.9) brightness(.85)!important}
+html.vue-car body #idle-saver#idle-saver:after{background:rgba(3,6,10,.32)!important}
+html.vue-car body #idle-saver.vs-dim#idle-saver:after{background:rgba(1,2,5,.5)!important}
+html.vue-car body #idle-saver.vs-dim .idle-saver-clock,html.vue-car body #idle-saver.vs-dim .idle-saver-prayers,html.vue-car body #idle-saver.vs-dim .idle-saver-date,html.vue-car body #idle-saver.vs-dim .idle-saver-hijri,html.vue-car body #idle-saver.vs-dim .idle-saver-dua,html.vue-car body #idle-saver.vs-dim .idle-saver-content,html.vue-car body #idle-saver.vs-dim .idle-saver-prayer-heading{opacity:1!important}
+html.vue-car body #idle-saver .idle-saver-dua{color:#fff5dc!important;opacity:1!important}
+
+/* Car · Sport: the league card is one wide row with the 4 nearest matches side by side (not a squeezed
+   2x2 grid), bigger logos and names; the team match card flips in the same row and keeps its look */
+html.vue-car.vue-car-sport .saudi-top-slot.leagues-stack{left:110px!important;width:1700px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlights-league-title{font-size:30px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlights-games{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;gap:16px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlight-game{grid-template-rows:86px 42px 1fr!important;padding:10px 12px!important;gap:6px!important;border-radius:16px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlight-logos{gap:18px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlight-logos img{width:76px!important;height:76px!important;object-fit:contain!important}
+html.vue-car.vue-car-sport .leagues-stack .highlight-logos b{font-size:24px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlight-names{font-size:27px!important;font-weight:700!important;gap:12px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlight-datetime{font-size:20px!important;flex-direction:row!important;gap:10px!important}
+html.vue-car.vue-car-sport .leagues-stack .highlight-datetime span:last-child{font-size:22px!important}
+
+/* Car · app icons: the same size on General and Sport, a touch smaller than 1.60.89-91 (262 -> 236) */
+html.vue-car.vue-car #apps-row .app-card,html.vue-car.vue-car #apps-row.all-row .app-card{flex:0 0 236px!important;width:236px!important;min-width:236px!important;max-width:236px!important;height:236px!important;min-height:236px!important}
+html.vue-car.vue-car #apps-row .app-card .app-mark,html.vue-car.vue-car #apps-row.all-row .app-card .app-mark{width:222px!important;height:184px!important;min-height:184px!important;max-width:222px!important;font-size:86px!important}
+html.vue-car.vue-car #apps-row .app-card .app-mark img{width:100%!important;height:100%!important;object-fit:contain!important}
+html.vue-car.vue-car #apps-row .app-card .app-name,html.vue-car.vue-car #apps-row.all-row .app-card .app-name{font-size:31px!important;height:40px!important;line-height:40px!important}
+
+/* Car · Sport: VUE Car flips the match cards itself, in order (car-back); the page's own random flips are ignored */
+html.vue-car body .highlight-game.hg-turn{transform:none!important}
+html.vue-car body .highlight-game.hg-show-back .hg-back{display:none!important}
+html.vue-car body .highlight-game.hg-show-back > *:not(.hg-back){visibility:visible!important}
+html.vue-car body .highlight-game{transition:transform .29s ease-in-out}
+html.vue-car body .highlight-game.car-turn{transform:scaleX(0)!important}
+html.vue-car body .highlight-game.car-back .hg-back{display:flex!important}
+html.vue-car body .highlight-game.car-back > *:not(.hg-back){visibility:hidden!important}
+html.vue-car.vue-car-sport .leagues-stack .hg-back small{font-size:20px!important}
+
+/* Car · screen saver: Gregorian and Hijri dates side by side on one line, same size, a thin line between,
+   the Hijri date in the gold of the «حكمة عربية / آية من القرآن» label */
+html.vue-car body #idle-saver .idle-saver-date,html.vue-car body #idle-saver .idle-saver-hijri{display:inline-block!important;vertical-align:middle!important;font-size:26.5px!important;line-height:1.35!important;margin-top:9px!important;font-weight:500!important}
+html.vue-car body #idle-saver .idle-saver-hijri{color:var(--gold)!important}
+html.vue-car body #idle-saver .idle-saver-hijri:before{content:"";display:inline-block;width:2px;height:.95em;margin:0 16px;vertical-align:-.12em;background:rgba(255,255,255,.5);border-radius:1px}
+
+/* Car: the mode picker may sit outside the centred 1920 page (near the real screen edge) */
+html.vue-car.android-tv body,html.vue-car #home{overflow:visible!important}
+
+/* Car · Sport: bigger broadcaster logos on the flipped match cards (about 2x) */
+html.vue-car.vue-car-sport .leagues-stack .hg-logo-row{gap:14px!important}
+html.vue-car.vue-car-sport .leagues-stack .hg-logo{height:82px!important;border-radius:10px!important}
+html.vue-car.vue-car-sport .leagues-stack .hg-logo-thmanyah{height:66px!important}
+html.vue-car.vue-car-sport .leagues-stack .hg-ch{min-width:76px!important;height:76px!important;padding:0 16px!important;border-radius:14px!important;font-size:42px!important}
+html.vue-car.vue-car-sport .leagues-stack .hg-badge{min-width:200px!important;height:82px!important;padding:0 26px!important;border-radius:16px!important;font-size:40px!important}
+html.vue-car.vue-car-sport .leagues-stack .hg-back{gap:12px!important}
+
+/* Car · Sport: the team match card's back = its official broadcaster */
+html.vue-car #home-match .car-hm-back{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:inherit;background:rgba(5,12,28,.97);z-index:5}
+html.vue-car #home-match.car-hm-show .car-hm-back{display:flex}
+html.vue-car #home-match .car-hm-back .hg-logo{height:110px!important;border-radius:12px!important}
+html.vue-car #home-match .car-hm-back .hg-logo-thmanyah{height:88px!important}
+html.vue-car #home-match .car-hm-back .hg-ch{min-width:96px!important;height:96px!important;font-size:52px!important;border-radius:16px!important;padding:0 18px!important}
+html.vue-car #home-match .car-hm-back .hg-badge{height:100px!important;font-size:48px!important;min-width:240px!important;border-radius:18px!important}
+html.vue-car #home-match .car-hm-back small{font:600 26px 'Thmanyah Sans',sans-serif;color:#9fb0cf}
+
+/* Car: «اختر مودك» + ⚙ at a fixed safe place inside the page: near its right edge, below any status bar */
+html.vue-car.android-tv #home>#vue-mode-picker,html.vue-car #vue-mode-picker{right:64px!important;top:104px!important;left:auto!important}
+
+/* ---- Car screen-saver dashboard (side column) ---------------------------------------------- */
+html.vue-car #idle-saver #car-dash{position:absolute;z-index:4;left:46px;top:6%;bottom:8%;width:510px;display:flex;flex-direction:column;gap:14px;direction:rtl;font-family:"Thmanyah Sans",sans-serif;pointer-events:none;text-align:right}
+html.vue-car #car-dash .cd-card{background:rgba(10,16,27,.58);border:1px solid #ffffff2a;border-radius:20px;padding:15px 18px;box-shadow:0 14px 40px #0005}
+html.vue-car #car-dash .cd-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:21px;color:#e7c37e;margin-bottom:10px}
+html.vue-car #car-dash .cd-h:before{content:"";width:7px;height:7px;border-radius:50%;background:#e7c37e;display:inline-block}
+html.vue-car #car-dash .cd-w{display:flex;align-items:center;gap:12px}
+html.vue-car #car-dash .cd-w-ic{font-size:52px;line-height:1}
+html.vue-car #car-dash .cd-w-t{font-weight:900;font-size:60px;line-height:1;direction:ltr;color:#fff}
+html.vue-car #car-dash .cd-w-r{margin-right:auto;text-align:left}
+html.vue-car #car-dash .cd-w-c{font-weight:700;font-size:23px;color:#eaf0fb}
+html.vue-car #car-dash .cd-w-m{font-size:19px;color:#c3cde0;margin-top:3px;direction:ltr}
+html.vue-car #car-dash .cd-w-city{font-weight:500;font-size:21px;color:#e7c37e;margin-top:2px}
+html.vue-car #car-dash .cd-np{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+html.vue-car #car-dash .cd-np-n{font-weight:700;font-size:28px;color:#fff}
+html.vue-car #car-dash .cd-np-s{font-size:18px;color:#aebbd0;margin-top:2px}
+html.vue-car #car-dash .cd-np-cd{font-weight:900;font-size:34px;color:#e7c37e;direction:rtl;white-space:nowrap}
+html.vue-car #car-dash .cd-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+html.vue-car #car-dash .cd-row+.cd-row{border-top:1px solid #ffffff16}
+html.vue-car #car-dash .cd-sub{padding-top:5px}
+html.vue-car #car-dash .cd-lab{font-weight:500;font-size:18px;color:#9fb0cf;min-width:58px}
+html.vue-car #car-dash .cd-m{font-weight:700;font-size:23px;flex:1;display:flex;align-items:center;gap:8px;justify-content:flex-end}
+html.vue-car #car-dash .cd-m i{font-style:normal;color:#8fa3c4;font-size:18px}
+html.vue-car #car-dash .cd-when{font-size:18px;color:#cdd7e8;direction:rtl}
+html.vue-car #car-dash .cd-score{background:#ffffff14;border-radius:7px;padding:1px 9px;direction:ltr;font-weight:900}
+html.vue-car #car-dash .cl-chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid #ffffff2e;border-radius:7px;padding:2px 7px}
+html.vue-car #car-dash .cl-chip img{height:17px;max-width:46px;object-fit:contain;border-radius:3px;border:1px solid #ffffff22;display:block}
+html.vue-car #car-dash .cl-cn{background:#fff;border-radius:5px;padding:0 6px;font-size:14px;font-weight:900;color:#111;display:inline-block}
+html.vue-car #car-dash .cl-cn-bein{color:#5e2b92}
+html.vue-car #car-dash .cl-nm{font-size:15px;color:#eaf2ff;font-weight:700}
+html.vue-car #car-dash .cd-cd{display:flex;align-items:center;justify-content:space-between;padding:7px 0;font-size:22px}
+html.vue-car #car-dash .cd-cd+.cd-cd{border-top:1px solid #ffffff16}
+html.vue-car #car-dash .cd-cd span{font-weight:500;color:#e9eefb}
+html.vue-car #car-dash .cd-cd b{font-weight:900;color:#e7c37e;direction:rtl}
+html.vue-car #car-dash .cd-cd small{font-weight:500;font-size:15px;color:#aebbd0}

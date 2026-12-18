@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="88" fill="#111821"/>
+  <path d="M92 111h328v214H92z" fill="#11b77a" rx="34"/>
+  <path d="m166 273 78-104h54l-78 104zm102 0 78-104h40l-78 104z" fill="#fff"/>
+  <path d="M184 373h144" stroke="#11b77a" stroke-linecap="round" stroke-width="24"/>
+  <text x="256" y="449" fill="#fff" font-family="Arial,sans-serif" font-size="54" font-weight="700" text-anchor="middle">stc tv</text>
+</svg>

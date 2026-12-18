@@ -1,0 +1,21 @@
+{
+  "id": "sa.tlfzyonk.general",
+  "version": "1.60.21",
+  "vendor": "tlfzyonk",
+  "type": "web",
+  "main": "index.html",
+  "title": "VUE",
+  "icon": "vue-icon.png",
+  "largeIcon": "vue-icon-large.png",
+  "bgColor": "#070a1d",
+  "resolution": "1920x1080",
+  "requiredACG": [
+    "application.launcher",
+    "application.query",
+    "audio.operation"
+  ],
+  "screenSaverProperties": {
+    "preferredType": 2
+  },
+  "disableBackHistoryAPI": true
+}

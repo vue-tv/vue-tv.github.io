@@ -1,0 +1,29 @@
+/* VUE news box + general page layout. Loaded in <head> so the final layout shows from the first frame. */
+#vue-news{position:absolute;left:50%;top:584px;width:1200px;margin-left:-600px;height:112px;z-index:7;direction:rtl;font-family:'Thmanyah Sans',sans-serif;border-radius:22px;background:rgba(6,10,26,.66);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden;text-align:center}
+#vue-news{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#vue-news .vn-chip{position:relative;flex:none;display:inline-block;padding:3px 20px;border-radius:12px;background:linear-gradient(90deg,#b8862b,#e7b84a);color:#1b1404;font-size:22px;font-weight:900;line-height:1.3;white-space:nowrap;cursor:pointer}
+#vue-news .vn-view{position:relative;flex:none;width:calc(100% - 56px);height:112px;overflow:hidden}
+#vue-news .vn-track{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:1;transition:opacity .5s linear}
+#vue-news .vn-track.vn-out{opacity:0}
+#vue-news .vn-item{display:block;max-width:100%;box-sizing:border-box;padding:0 14px;font-size:30px;font-weight:600;line-height:46px;color:#f1f4ff;white-space:nowrap}
+#vue-news .vn-track.vn-long .vn-item{font-size:26px;line-height:38px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:2px 14px}
+#vue-news .vn-item i{font-style:normal;color:#ff5a5f;font-weight:900}
+#vue-news .vn-src{display:block;font-size:19px;font-weight:600;line-height:26px;color:#e7b84a;white-space:nowrap;opacity:.9}
+#vue-news.vn-focus{border-color:#31d7ff;box-shadow:0 0 0 3px #31d7ff,0 10px 30px rgba(0,0,0,.4)}
+#vue-news.vn-focus .vn-chip{background:#31d7ff;color:#04121a}
+#vue-news.vn-breaking{border-color:rgba(255,70,70,.85)!important;background:rgba(48,6,10,.72)!important}
+#vue-news.vn-breaking .vn-chip{background:#d91e2a;color:#fff}
+#vue-news.vn-breaking .vn-chip:before{content:'';display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#fff;vertical-align:middle}
+html:not(.vue-kids-mode) #home #apps-row{top:auto!important;bottom:34px!important}
+#home #home-widget,#home #home-match,#home #home-location-city{display:none!important}
+html:not(.vue-kids-mode) #home .home-message,html:not(.vue-kids-mode) #home .home-prayers{margin-top:62px!important}
+#vn-wx{display:inline-flex;align-items:center;gap:8px;margin-inline-start:14px;padding:2px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(8,14,30,.4);color:#e9eef8;font:600 20px 'Thmanyah Sans',sans-serif;line-height:1.35;vertical-align:middle;cursor:pointer;white-space:nowrap}
+#vn-wx.vn-focus{background:#31d7ff;color:#04121a;border-color:#fff;box-shadow:0 0 0 3px #31d7ff}
+#vue-news-picker{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:60;display:grid;place-items:center;background:rgba(3,6,18,.72);direction:rtl;font-family:'Thmanyah Sans',sans-serif}
+#vue-news-picker .vn-card{width:980px;padding:26px;border-radius:28px;background:#0d1433;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#vue-news-picker h3{margin:0 0 14px;color:#fff;font-size:30px;text-align:center}
+#vue-news-picker .vn-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#vue-news-picker button{height:62px;border:0;border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font:800 24px 'Thmanyah Sans',sans-serif}
+#vue-news-picker button.on{background:#e7b84a;color:#1b1404}
+#vue-news-picker button.vn-focus{box-shadow:0 0 0 4px #31d7ff;transform:scale(1.04)}
+html.vue-kids-mode #vue-news{display:none!important}

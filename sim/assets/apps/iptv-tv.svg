@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="88" fill="#111821"/>
+  <rect x="64" y="112" width="384" height="270" rx="42" fill="#1468ef" stroke="#dff4ff" stroke-width="16"/>
+  <path d="m203 188 116 58-116 59z" fill="#fff"/>
+  <path d="m176 76 80 36 80-36" fill="none" stroke="#dff4ff" stroke-linecap="round" stroke-width="17"/>
+  <text x="256" y="454" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="700" text-anchor="middle">IPTV</text>
+</svg>

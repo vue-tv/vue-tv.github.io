@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=1920,height=1080">
+<title>VUE · استراحة شباب</title>
+<style>
+@font-face{font-family:"Thmanyah Sans";src:url("assets/fonts/thmanyahsans-Regular.otf") format("opentype");font-weight:400}
+@font-face{font-family:"Thmanyah Sans";src:url("assets/fonts/thmanyahsans-Bold.otf") format("opentype");font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#140b06;color:#f6e7c8;font-family:"Thmanyah Sans",Tahoma,Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:radial-gradient(1100px 620px at 50% 45%,#5a3a22 0%,#3a2414 55%,#1e120a 100%)}
+#stage:before,#stage:after{content:"";position:absolute;left:0;right:0;height:46px;z-index:1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='46'%3E%3Crect width='72' height='46' fill='%23171010'/%3E%3Crect y='4' width='72' height='6' fill='%23b0242b'/%3E%3Crect y='36' width='72' height='6' fill='%23b0242b'/%3E%3Cpath d='M0 23 18 12 36 23 54 12 72 23 54 34 36 23 18 34Z' fill='%23efe3c8'/%3E%3Cpath d='M18 17 27 23 18 29 9 23Z M54 17 63 23 54 29 45 23Z' fill='%23c98a2b'/%3E%3C/svg%3E") repeat-x}
+#stage:before{top:0}#stage:after{bottom:0}
+.scr{position:absolute;inset:0;display:none}
+.scr.on{display:block}
+h1{font-size:66px;font-weight:700;text-align:center;margin-top:92px;color:#f3d38a;text-shadow:0 3px 10px #000}
+.sub{font-size:28px;color:#cdb38a;text-align:center;margin-top:10px}
+.hint{position:absolute;bottom:64px;left:0;right:0;text-align:center;font-size:24px;color:#bfa57c}
+.focus{box-shadow:0 0 0 4px #f0c55c,0 0 30px #f0c55c88!important;transform:scale(1.05)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:200px;height:84px;padding:0 34px;border-radius:18px;margin:0 12px;font-size:36px;font-weight:700;background:linear-gradient(#7a4a26,#4b2b15);border:2px solid #c99a4a;color:#f6e7c8;transition:transform .12s}
+.btn.off{opacity:.3}
+#menu-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;margin:70px auto 0;width:1560px}
+.tile{width:470px;height:250px;border-radius:22px;background:linear-gradient(160deg,#4a2c17,#2a170b);border:2px solid #c99a4a77;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:transform .15s;box-shadow:0 12px 30px #000a}
+.tile b{direction:ltr;unicode-bidi:isolate;font-size:70px;line-height:1;color:#f3d38a;font-family:Georgia,serif}
+.tile span{font-size:42px;font-weight:700}
+.tile small{font-size:23px;color:#cdb38a}
+#bt-table{position:absolute;left:430px;top:150px;width:1060px;height:600px;border-radius:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%237d1a1f'/%3E%3Cpath d='M30 6 54 30 30 54 6 30Z' fill='none' stroke='%23a3343a' stroke-width='3'/%3E%3Cpath d='M30 20 40 30 30 40 20 30Z' fill='%235e1216'/%3E%3C/svg%3E");box-shadow:0 0 0 18px #1a1010,0 0 0 24px #efe3c8,0 0 0 40px #b0242b,0 0 0 44px #1a1010,0 30px 60px #000c,inset 0 0 120px #000a}
+.cushion{position:absolute;width:250px;height:70px;border-radius:36px;background:linear-gradient(#a22a30,#6a161b);box-shadow:0 8px 16px #000a,inset 0 0 0 5px #00000033}
+.cushion:after{content:"";position:absolute;left:18px;right:18px;top:28px;height:14px;background:repeating-linear-gradient(90deg,#efe3c8 0 10px,#171010 10px 20px,#c98a2b 20px 30px)}
+.card{position:absolute;width:120px;height:170px;border-radius:10px;background:#fff;box-shadow:0 4px 10px #0009;transition:top .15s,transform .2s}
+.card svg{display:block;width:100%;height:100%}
+.card.back{background:#fff;padding:6px}
+.card.back i{display:block;width:100%;height:100%;border-radius:6px;background:#9e1b24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='M7 0 14 7 7 14 0 7Z' fill='none' stroke='%23f3d9b0' stroke-opacity='.6' stroke-width='1.1'/%3E%3C/svg%3E")}
+.card.sel{top:-36px!important;box-shadow:0 0 0 4px #f0c55c,0 12px 26px #000c}
+.card.no{filter:brightness(.62)}
+.card.drop{animation:drop .28s ease-out}
+@keyframes drop{from{transform:translateY(40px) scale(1.15);opacity:.2}to{transform:none;opacity:1}}
+#bt-hand{position:absolute;bottom:56px;left:50%;height:170px;width:0}
+.seat{position:absolute;font-size:28px;font-weight:700;padding:8px 22px;border-radius:30px;white-space:nowrap;background:linear-gradient(#7a4a26,#4b2b15);border:2px solid #c99a4a;color:#f6e7c8;box-shadow:0 6px 14px #0009}
+.seat.turn{background:linear-gradient(#f0c55c,#c8932c);color:#2a1606;border-color:#fff2c4}
+.bubble{position:absolute;z-index:12;padding:12px 28px;border-radius:24px;background:#fffaf0;color:#2a1606;font-size:40px;font-weight:700;box-shadow:0 8px 20px #000a;white-space:nowrap;animation:pop .25s ease-out}
+.bubble.big{font-size:58px;background:linear-gradient(#ffe39a,#f0b93a)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.panel{position:absolute;top:70px;padding:16px 26px;border-radius:18px;background:#1c110acc;border:2px solid #c99a4a66;font-size:29px;line-height:1.5}
+#bt-score{left:30px}#bt-info{right:30px;text-align:right}
+#bt-bid{position:absolute;left:0;right:0;top:548px;text-align:center;display:none;z-index:6}
+#bt-bid .q{font-size:36px;margin-bottom:22px;text-shadow:0 2px 6px #000}
+#bt-msg{position:absolute;left:0;right:0;top:420px;text-align:center;font-size:38px;font-weight:700;color:#fff3d6;text-shadow:0 2px 8px #000;pointer-events:none;z-index:4}
+#bt-deco{position:absolute;right:120px;bottom:120px;width:300px;height:190px;pointer-events:none}
+#bt-deco2{position:absolute;left:150px;bottom:120px;width:180px;height:120px;pointer-events:none}
+.ov{position:absolute;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:9}
+.ov.on{display:flex}
+.box{min-width:900px;max-width:1300px;padding:50px 60px;border-radius:26px;background:#2a1a0f;border:3px solid #c99a4a;text-align:center;box-shadow:0 20px 60px #000}
+.box h2{font-size:52px;margin-bottom:20px;color:#f3d38a}
+.box p{font-size:30px;line-height:1.7;text-align:right;margin-bottom:30px;white-space:pre-line}
+.bar{position:absolute;top:80px;left:70px;right:70px;display:flex;justify-content:space-between;font-size:32px;font-weight:700}
+.pill{padding:10px 26px;border-radius:30px;background:#1c110acc;border:2px solid #c99a4a55}
+.pill.act{background:linear-gradient(#f0c55c,#c8932c);color:#2a1606}
+.qtext{width:1500px;margin:300px auto 0;min-height:170px;font-size:50px;font-weight:700;line-height:1.5;text-align:center;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 8px #000}
+.opts{width:1400px;margin:30px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.opt{height:112px;border-radius:20px;background:linear-gradient(#4a2c17,#2a170b);border:2px solid #c99a4a77;font-size:38px;font-weight:700;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.opt.ok{background:#1f7a44;border-color:#8ef0b4}.opt.bad{background:#9a1f2e;border-color:#ff9aa6}.opt.gone{visibility:hidden}
+.timer{position:absolute;top:170px;left:50%;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;border:5px solid #f0c55c;font-size:48px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#1c110a}
+.timer.low{border-color:#ff5a6a;color:#ff8a96}
+.tf{display:flex;justify-content:center;gap:80px;margin-top:60px}.tf .opt{width:440px}
+#ld-steps{position:absolute;left:60px;top:170px;width:230px;font-size:24px;line-height:1.55}
+#ld-steps div{padding:0 14px;border-radius:10px;color:#bfa57c}
+#ld-steps div.safe{color:#f3d38a}
+#ld-steps div.cur{background:linear-gradient(#f0c55c,#c8932c);color:#2a1606;font-weight:700}
+#ld-steps div.done{color:#7fd6a0}
+#ld-life{position:absolute;right:60px;top:180px;display:flex;flex-direction:column;gap:16px}
+#ld-life .btn{min-width:240px;height:70px;font-size:28px;margin:0}
+#pl-clues{width:1300px;margin:180px auto 0;min-height:300px}
+#pl-clues div{font-size:36px;line-height:1.5;padding:10px 26px;margin-bottom:10px;border-radius:14px;background:#1c110acc;border-right:6px solid #f0c55c;animation:pop .3s}
+#pl-clues div b{color:#f3d38a}
+/* ---- استراحة: night scene ---- */
+#s-menu{background:linear-gradient(#070b1a 0%,#121733 38%,#2a1a24 70%,#120a08 100%)}
+#ist-scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ist-stars{position:absolute;inset:0 0 45% 0;background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff9 50%,transparent),radial-gradient(1.5px 1.5px at 30% 12%,#fff7 50%,transparent),radial-gradient(2px 2px at 55% 25%,#fffa 50%,transparent),radial-gradient(1.5px 1.5px at 72% 8%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 88% 30%,#fff6 50%,transparent),radial-gradient(1px 1px at 42% 35%,#fff6 50%,transparent),radial-gradient(1px 1px at 18% 40%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 64% 42%,#fff5 50%,transparent)}
+.ist-land{position:absolute;left:0;right:0;bottom:0;width:100%;height:420px}
+.ist-lights{position:absolute;left:0;top:28px;width:100%;height:160px}
+.ist-bulbs{position:absolute;left:0;right:0;top:40px;height:120px;background:radial-gradient(circle,#ffd57a 0 5px,#ffb43066 6px,transparent 14px) 0 0/120px 120px repeat-x;animation:twinkle 2.4s ease-in-out infinite alternate;opacity:.85}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.ist-fire{position:absolute;left:50%;bottom:-40px;width:520px;height:260px;margin-left:-260px}
+.ist-fire i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse at 50% 85%,#ffb347aa,#ff6a1a55 35%,transparent 70%);animation:flick 1.6s ease-in-out infinite alternate}
+.ist-fire i:nth-child(2){animation-duration:1.1s;transform:scale(.8)}
+.ist-fire i:nth-child(3){animation-duration:2.1s;transform:scale(1.2);opacity:.6}
+@keyframes flick{from{opacity:.6}to{opacity:1}}
+.ist-head{position:relative;text-align:center;padding-top:110px}
+.ist-kicker{display:inline-block;padding:6px 18px;border-radius:30px;border:1px solid #ffffff33;font-size:22px;letter-spacing:1px;color:#ffd57a;background:#0006}
+#s-menu h1{margin-top:14px;font-size:84px;font-weight:700;color:#fff;letter-spacing:-1px;text-shadow:0 6px 30px #000,0 0 40px #ffb34733}
+#s-menu .sub{color:#e6d6bb}
+#s-menu #menu-grid{position:relative;margin-top:40px;gap:24px;width:1760px}
+#s-menu .tile{position:relative;width:416px;height:236px;border-radius:26px;background:linear-gradient(160deg,#ffffff14,#ffffff06);border:1px solid #ffffff26;box-shadow:0 16px 40px #000a;backdrop-filter:blur(6px);gap:6px;overflow:hidden}
+#s-menu .tile:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 140px at 50% 0,var(--ac),transparent 70%);opacity:.18}
+#s-menu .tile .t-ic{width:84px;height:84px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#0008;border:1px solid var(--ac);box-shadow:0 0 22px var(--ac)}
+#s-menu .tile .t-ic svg{width:60px;height:60px}
+#s-menu .tile span{font-size:40px;color:#fff}
+#s-menu .tile small{font-size:20px;color:#d9ccb6;padding:0 14px;text-align:center}
+#s-menu .tile em{position:absolute;top:14px;left:16px;font-style:normal;font-size:18px;padding:3px 12px;border-radius:20px;background:#0009;color:var(--ac);border:1px solid var(--ac)}
+#s-menu .tile.focus{box-shadow:0 0 0 4px var(--ac),0 0 40px var(--ac)!important}
+#os-main{width:1500px;margin:190px auto 0;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+#os-main .big{font-size:96px;font-weight:700;color:#fff;text-shadow:0 6px 30px #000}
+#os-main .mid{font-size:44px;font-weight:700}
+#os-main .small{font-size:28px;color:#d9ccb6}
+#os-main .out{color:#ff6b6b}
+#os-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;width:1600px;margin:24px auto 0}
+#os-btns .btn{margin:0;min-width:170px}
+#os-main .scores{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:28px}
+#os-main .scores span{padding:8px 18px;border-radius:14px;background:#0008;border:1px solid #ffffff22}
+/* ---- youthful look: dark navy + neon, no pattern bands ---- */
+#stage{background:radial-gradient(1200px 700px at 50% 25%,#1f2a62 0%,#0e1330 55%,#070914 100%)!important}
+#stage:before,#stage:after{display:none!important}
+body{color:#eef2ff}
+.btn{background:linear-gradient(135deg,#232f6b,#151b40)!important;border:1px solid #ffffff2a!important;color:#fff!important;border-radius:16px!important}
+.opt{background:linear-gradient(135deg,#1e275a,#131838)!important;border:1px solid #ffffff22!important;color:#fff}
+.opt.ok{background:linear-gradient(135deg,#0f9d63,#0b7a4c)!important;border-color:#7dffc4!important}
+.opt.bad{background:linear-gradient(135deg,#d9304a,#9c1f33)!important;border-color:#ff9aa9!important}
+.focus{box-shadow:0 0 0 3px #22d3ee,0 0 34px #22d3ee99!important}
+.pill{background:#ffffff10!important;border:1px solid #ffffff26!important;color:#eef2ff}
+.pill.act{background:linear-gradient(135deg,#22d3ee,#7c5cff)!important;color:#fff!important;border-color:transparent!important}
+.timer{background:#0e1330!important;border-color:#22d3ee!important;color:#fff;box-shadow:0 0 26px #22d3ee55}
+.timer.low{border-color:#ff4d6d!important;color:#ff8fa3;box-shadow:0 0 26px #ff4d6d66}
+.box{background:linear-gradient(160deg,#18204d,#0f1433)!important;border:1px solid #ffffff2e!important;box-shadow:0 30px 80px #000c,0 0 60px #7c5cff22!important}
+.box h2{color:#fff!important}
+.hint{color:#aab4e6!important}
+#ld-steps div.cur{background:linear-gradient(135deg,#22d3ee,#7c5cff)!important;color:#fff!important}
+#ld-steps div.safe{color:#7dd3fc!important}
+#pl-clues div{background:#ffffff0d!important;border-right-color:#22d3ee!important}
+#pl-clues div b{color:#7dd3fc!important}
+#os-main .small{color:#c3cbf5}
+#os-main .scores span{background:#ffffff10;border-color:#ffffff22}
+/* baloot: same table and cards, modern room around it */
+#s-baloot{background:radial-gradient(900px 560px at 50% 45%,#262f6e 0%,#121738 60%,#080a18 100%)!important}
+.panel{background:#0e1330cc!important;border:1px solid #ffffff26!important;color:#eef2ff!important}
+.seat{background:linear-gradient(135deg,#232f6b,#151b40)!important;border:1px solid #ffffff33!important;color:#fff!important}
+.seat.turn{background:linear-gradient(135deg,#22d3ee,#7c5cff)!important;color:#fff!important;border-color:transparent!important}
+#bt-bid .btn,#bt-ov .btn{background:linear-gradient(135deg,#232f6b,#151b40)!important;border:1px solid #ffffff2a!important;color:#fff!important}
+#bt-ov .box{border:1px solid #ffffff2e!important}
+.card.sel{box-shadow:0 0 0 4px #22d3ee,0 12px 26px #000c!important}
+#bt-tt{position:absolute;left:calc(50% + 70px);bottom:244px;width:58px;height:58px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:26px;font-weight:700;color:#fff;background:#0e1330;border:3px solid #22d3ee;box-shadow:0 0 18px #22d3ee88;z-index:6}
+#bt-tt.on{display:flex}
+#bt-tt.low{border-color:#ff4d6d;box-shadow:0 0 18px #ff4d6d99;color:#ff8fa3}
+</style></head>
+<body><div id="stage">
+
+<div class="scr on" id="s-menu">
+  <div id="ist-scene" aria-hidden="true">
+    <div class="ist-stars"></div>
+    <svg class="ist-land" viewBox="0 0 1920 420" preserveAspectRatio="none"><path d="M0 250 Q300 170 620 230 T1240 210 T1920 240 V420 H0Z" fill="#160d0a"/><path d="M0 300 Q420 240 860 300 T1920 290 V420 H0Z" fill="#0d0806"/>
+      <g transform="translate(1290 150)"><path d="M0 150 L40 40 Q170 -10 300 40 L340 150Z" fill="#1d120c"/><path d="M40 40 Q170 -10 300 40" fill="none" stroke="#3a2618" stroke-width="5"/>
+      <path d="M22 96 H318" stroke="#b0242b" stroke-width="7"/><path d="M26 108 H314" stroke="#efe3c8" stroke-width="3" stroke-dasharray="12 8"/><path d="M150 150 V78 H190 V150Z" fill="#f2a24a" opacity=".55"/></g>
+      <g transform="translate(260 205)"><path d="M0 95 L18 20 L36 95Z M60 95 L74 34 L88 95Z" fill="#120b08"/></g></svg>
+    <svg class="ist-lights" viewBox="0 0 1920 160" preserveAspectRatio="none"><path d="M0 30 Q240 120 480 50 T960 60 T1440 50 T1920 40" fill="none" stroke="#2b1d12" stroke-width="3"/></svg>
+    <div class="ist-bulbs"></div>
+    <div class="ist-fire"><i></i><i></i><i></i></div>
+  </div>
+  <div class="ist-head"><div class="ist-kicker">VUE · جلسة الشباب · <span id="ist-day"></span></div><h1>استراحة الشباب</h1><div class="sub">سولف، تحدّى، والعب الورق · كل شي بالريموت</div></div>
+  <div id="menu-grid">
+    <div class="tile" data-go="baloot" style="--ac:#e9b949"><div class="t-ic"><svg viewBox="0 0 64 64"><rect x="10" y="12" width="26" height="38" rx="4" transform="rotate(-12 23 31)" fill="#fff"/><rect x="26" y="12" width="26" height="38" rx="4" transform="rotate(10 39 31)" fill="#fff"/><path d="M39 22c4 6 9 8 9 13 0 3-2 5-5 5-2 0-3-1-4-2 0 2 1 4 3 5h-7c2-1 3-3 3-5-1 1-2 2-4 2-3 0-5-2-5-5 0-5 5-7 10-13Z" fill="#111" transform="rotate(10 39 31)"/></svg></div><span>بلوت</span><small>أنت وخويك ضد اثنين · صن، حكم، مشاريع</small><em>٤ لاعبين</em></div>
+    <div class="tile" data-go="outside" style="--ac:#ff6b6b"><div class="t-ic"><svg viewBox="0 0 64 64"><circle cx="20" cy="24" r="8" fill="#fff"/><circle cx="44" cy="24" r="8" fill="#fff"/><path d="M6 52c2-10 8-15 14-15s12 5 14 15ZM30 52c2-10 8-15 14-15s12 5 14 15Z" fill="#fff"/><circle cx="52" cy="12" r="9" fill="#ff6b6b"/><text x="52" y="16.5" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">؟</text></svg></div><span>برا السالفة</span><small>واحد منكم ما يدري وش السالفة · اكشفوه</small><em>٣–١٠ لاعبين</em></div>
+    <div class="tile" data-go="ladder" style="--ac:#4fc3f7"><div class="t-ic"><svg viewBox="0 0 64 64"><path d="M14 56V8M50 56V8M14 16h36M14 28h36M14 40h36M14 52h36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#4fc3f7"/></svg></div><span>سلّم التحدي</span><small>١٥ سؤال تصعب كل مرة · ٣ وسائل مساعدة</small><em>لاعب واحد</em></div>
+    <div class="tile" data-go="player" style="--ac:#7ee08f"><div class="t-ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="#fff"/><path d="M32 18l8 6-3 10h-10l-3-10Z" fill="#111"/><path d="M24 24l-10 2M40 24l10 2M27 34l-5 10M37 34l5 10" stroke="#111" stroke-width="3"/></svg></div><span>حزّر اللاعب</span><small>تلميحات كروية · كل غلطة تكشف تلميح</small><em>فريقين</em></div>
+    <div class="tile" data-go="quiz" style="--ac:#c792ea"><div class="t-ic"><svg viewBox="0 0 64 64"><path d="M8 14h22v18H18l-6 6v-6H8Z" fill="#fff"/><path d="M56 26H34v18h12l6 6v-6h4Z" fill="#c792ea"/><text x="19" y="28" text-anchor="middle" font-size="14" font-weight="900" fill="#111">؟</text></svg></div><span>تحدي المعلومات</span><small>فريق ضد فريق · السرقة مسموحة</small><em>فريقين</em></div>
+    <div class="tile" data-go="tf" style="--ac:#ffb74d"><div class="t-ic"><svg viewBox="0 0 64 64"><path d="M10 34l9 9 17-20" fill="none" stroke="#7ee08f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 22l16 16M56 22L40 38" stroke="#ff6b6b" stroke-width="7" stroke-linecap="round"/></svg></div><span>صح ولا خطأ</span><small>معلومات تخدعك · ٨ ثواني</small><em>لاعب واحد</em></div>
+    <div class="tile" data-go="who" style="--ac:#f48fb1"><div class="t-ic"><svg viewBox="0 0 64 64"><path d="M32 8a12 12 0 1 1 0 24 12 12 0 0 1 0-24Z" fill="#fff"/><path d="M12 58c2-14 10-20 20-20s18 6 20 20Z" fill="#fff"/><path d="M50 10l8-4-2 9" fill="none" stroke="#f48fb1" stroke-width="4" stroke-linecap="round"/></svg></div><span>مين فينا؟</span><small>أسئلة الجلسة · اختاروا واحد منكم</small><em>٣+ لاعبين</em></div>
+    <div class="tile" data-go="minute" style="--ac:#80deea"><div class="t-ic"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 36V22M26 6h12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M32 36l9 6" stroke="#80deea" stroke-width="5" stroke-linecap="round"/></svg></div><span>تحدي الدقيقة</span><small>تكلم دقيقة كاملة بدون ما توقف</small><em>فردي أو فريقين</em></div>
+  </div>
+  <div class="hint">الأسهم للتنقل · OK للاختيار · رجوع للخروج</div>
+</div>
+
+<div class="scr" id="s-baloot">
+  <div class="cushion" style="left:835px;top:62px"></div>
+  <div class="cushion" style="right:-70px;top:420px;transform:rotate(90deg)"></div>
+  <div class="cushion" style="left:-70px;top:420px;transform:rotate(90deg)"></div>
+  <div id="bt-table"></div>
+  <svg id="bt-deco" viewBox="0 0 300 190" aria-hidden="true">
+    <ellipse cx="150" cy="172" rx="140" ry="16" fill="#0007"/><ellipse cx="150" cy="160" rx="135" ry="26" fill="#b98a3e"/><ellipse cx="150" cy="156" rx="128" ry="22" fill="#d9ae5c"/>
+    <path d="M70 150c0-30 6-62 22-80h26c16 18 22 50 22 80Z" fill="#c9a24a"/><path d="M80 150c0-26 5-54 18-70h14c13 16 18 44 18 70Z" fill="#e3c172"/>
+    <path d="M92 70l-6-14h38l-6 14Z" fill="#b0882f"/><path d="M98 56c0-14 14-22 14-34 0 12 14 20 14 34Z" fill="#d4b05a"/><circle cx="112" cy="20" r="5" fill="#b0882f"/>
+    <path d="M70 110c-26-4-40-18-50-34l8-4c10 12 22 22 42 26Z" fill="#c9a24a"/><path d="M140 92c22 0 26 30 6 40" fill="none" stroke="#b0882f" stroke-width="7"/>
+    <path d="M178 150l6-22h28l6 22Z" fill="#f4ecd8"/><path d="M182 132h32" stroke="#b0242b" stroke-width="4"/><ellipse cx="198" cy="128" rx="15" ry="4" fill="#8a5a1e"/>
+    <path d="M226 156l5-20h24l5 20Z" fill="#f4ecd8"/><path d="M229 140h28" stroke="#b0242b" stroke-width="4"/><ellipse cx="243" cy="136" rx="13" ry="3.5" fill="#8a5a1e"/>
+  </svg>
+  <svg id="bt-deco2" viewBox="0 0 180 120" aria-hidden="true">
+    <ellipse cx="90" cy="98" rx="84" ry="18" fill="#0007"/><ellipse cx="90" cy="88" rx="80" ry="22" fill="#e9dcc0"/><ellipse cx="90" cy="84" rx="66" ry="15" fill="#f6eedc"/>
+    <g fill="#4a2410"><ellipse cx="62" cy="80" rx="13" ry="7"/><ellipse cx="88" cy="76" rx="13" ry="7"/><ellipse cx="114" cy="80" rx="13" ry="7"/><ellipse cx="76" cy="88" rx="13" ry="7"/><ellipse cx="102" cy="88" rx="13" ry="7"/></g>
+  </svg>
+  <div class="seat" id="seat2" style="left:50%;top:136px;transform:translateX(-50%)">فهد · شريكك</div>
+  <div class="seat" id="seat1" style="right:40px;top:610px">سعد</div>
+  <div class="seat" id="seat3" style="left:40px;top:610px">ناصر</div>
+  <div class="seat" id="seat0" style="left:50%;bottom:250px;transform:translateX(-50%)">أنت</div>
+  <div id="bt-tt" aria-hidden="true"><b></b></div>
+  <div id="bt-cards"></div>
+  <div id="bt-hand"></div>
+  <div class="panel" id="bt-score"></div>
+  <div class="panel" id="bt-info"></div>
+  <div id="bt-msg"></div>
+  <div id="bt-bubbles"></div>
+  <div id="bt-bid"><div class="q" id="bt-bidq"></div><div id="bt-bidb"></div></div>
+  <div class="ov" id="bt-ov"><div class="box"><h2 id="bt-ovh"></h2><p id="bt-ovp"></p><span class="btn focus" id="bt-ovb">متابعة</span></div></div>
+</div>
+
+<div class="scr" id="s-outside">
+  <div class="bar"><span class="pill" id="os-a"></span><span class="pill" id="os-b"></span><span class="pill" id="os-c"></span></div>
+  <div id="os-main"></div>
+  <div id="os-btns"></div>
+  <div class="hint" id="os-h"></div>
+</div>
+
+<div class="scr" id="s-ladder">
+  <div id="ld-steps"></div>
+  <div id="ld-life"><span class="btn" id="ld-5050">حذف إجابتين</span><span class="btn" id="ld-swap">بدّل السؤال</span><span class="btn" id="ld-stop">انسحب بنقاطك</span></div>
+  <div class="timer" id="ld-timer">30</div>
+  <div class="qtext" id="ld-q" style="width:1200px"></div>
+  <div class="opts" id="ld-o" style="width:1200px"></div>
+  <div class="hint" id="ld-h">الأسهم للتنقل بين الإجابات والوسائل المساعدة · OK للاختيار</div>
+</div>
+
+<div class="scr" id="s-player">
+  <div class="bar"><span class="pill" id="pl-t0"></span><span class="pill" id="pl-n"></span><span class="pill" id="pl-t1"></span></div>
+  <div id="pl-clues"></div>
+  <div class="opts" id="pl-o" style="margin-top:20px"></div>
+  <div class="hint" id="pl-h"></div>
+</div>
+
+<div class="scr" id="s-quiz">
+  <div class="bar"><span class="pill" id="qz-t0"></span><span class="pill" id="qz-n"></span><span class="pill" id="qz-t1"></span></div>
+  <div class="timer" id="qz-timer">15</div>
+  <div class="qtext" id="qz-q"></div>
+  <div class="opts" id="qz-o"></div>
+  <div class="hint" id="qz-h"></div>
+</div>
+
+<div class="scr" id="s-tf">
+  <div class="bar"><span class="pill" id="tf-s"></span><span class="pill" id="tf-n"></span><span class="pill" id="tf-k"></span></div>
+  <div class="timer" id="tf-timer">8</div>
+  <div class="qtext" id="tf-q"></div>
+  <div class="tf"><div class="opt" data-a="1">صح ✓</div><div class="opt" data-a="0">خطأ ✗</div></div>
+  <div class="hint" id="tf-h">اختر بالأسهم واضغط OK</div>
+</div>
+
+<div class="ov" id="pick"><div class="box"><h2 id="pick-h"></h2><p id="pick-p"></p><div id="pick-b"></div></div></div>
+</div>
+<script src="assets/youth/youth.js"></script>
+<script id="vue-webos-saver-veto">
+/* LG: keep the TV's own screen saver (black clock) away while VUE is on screen. */
+(function () {
+  var NAME = "sa.tlfzyonk.general", URI = "luna://com.webos.service.tvpower/power/";
+  if (!window.PalmServiceBridge) return;
+  function answer(ts) { try { var b = new PalmServiceBridge(); window.__vueSaverReply = b; b.call(URI + "responseScreenSaverRequest", JSON.stringify({ clientName: NAME, ack: !!document.hidden, timestamp: ts })); } catch (e) {} }
+  function register() { try { var s = new PalmServiceBridge(); s.onservicecallback = function (m) { var r; try { r = JSON.parse(m); } catch (e) { return; } if (r && r.timestamp && (!r.state || r.state === "Active")) answer(r.timestamp); };
+    s.call(URI + "registerScreenSaverRequest", JSON.stringify({ subscribe: true, clientName: NAME })); window.__vueSaverSub = s; } catch (e) {} }
+  register(); setInterval(register, 15 * 60 * 1000);
+})();
+</script>
+</body></html>
