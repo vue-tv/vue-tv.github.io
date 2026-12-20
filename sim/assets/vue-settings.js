@@ -95,6 +95,9 @@
     ".vs-sw:after{content:'';position:absolute;top:5px;right:5px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008;transition:right .2s}" +
     ".vs-sw.on{background:linear-gradient(135deg,#22d3ee,#7c5cff)}.vs-sw.on:after{right:43px}" +
     ".vs-ctl{flex:none;display:flex;align-items:center;gap:14px}" +
+    ".vs-del{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #ff6b6b66;background:#ff5a5a22;color:#ff9b9b;font-size:22px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}" +
+    ".vs-del:hover,.vs-del:focus{background:#ff5a5a3a;border-color:#ff6b6b;color:#fff;outline:none}" +
+    "html:not(.vue-car) .vs-del{width:32px;height:32px;font-size:17px}" +
     ".vs-step{display:flex;align-items:center;gap:8px;padding:4px;border-radius:16px;background:#ffffff14}" +
     ".vs-step i{font-style:normal;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:#ffffff1c;cursor:pointer}" +
     ".vs-step span{min-width:150px;text-align:center;font-size:24px}" +
@@ -168,7 +171,7 @@
   function setLeagueCount(n) { n = Math.max(0, Math.min(2, n)); set("usport-league-count", String(n)); var s = leagueSlots(); if (s.length > n) s = s.slice(0, n); set("usport-leagues", JSON.stringify(s)); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} }
   function removeSlot(i) { var s = leagueSlots(); if (i < 0 || i >= s.length) { setLeagueCount(leagueCount() - 1); return; } s.splice(i, 1); set("usport-leagues", JSON.stringify(s)); set("usport-league-count", String(s.length)); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} }
   function leagueShortName(id) { var m = { "ksa.1": "دوري روشن", "esp.1": "الدوري الإسباني", "eng.1": "الدوري الإنجليزي", "ita.1": "الدوري الإيطالي", "ger.1": "الدوري الألماني", "fra.1": "الدوري الفرنسي" }; return m[id] || id || ""; }
-  function slotLabel(i) { var s = leagueSlots()[i]; if (s && s.teamName) return s.teamName + " · " + (s.leagueName || leagueShortName(s.league)) + " · ◀ للحذف"; return "اضغط لاختيار الدوري والفريق"; }
+  function slotLabel(i) { var s = leagueSlots()[i]; if (s && s.teamName) return s.teamName + " · " + (s.leagueName || leagueShortName(s.league)) + " · اضغط للتغيير"; return "اضغط لاختيار الدوري والفريق"; }
   function favTeam1() { try { var v = JSON.parse(get("general-favorite-team", "null")) || JSON.parse(get("favorite-team", "null")); return (v && v.teamName) ? v : null; } catch (e) { return null; } }
   function favTeam2() { try { var v = JSON.parse(get("general-favorite-team2", "null")); return (v && v.teamName) ? v : null; } catch (e) { return null; } }
   // «الوضع الخفيف» was removed: cutting the soft fades made screens look like they switched off and on.
@@ -520,11 +523,11 @@
         var L = [{ id: "sface:team", t: "بطاقة فريقك المفضّل", s: on1 ? "فريقك المفضّل (وفريق ثاني) على الرئيسية · ظاهر" : "مخفية من بطاقة الرياضة", sw: on1 }];
         if (on1) {
           var f1 = favTeam1(), f2 = favTeam2();
-          L.push({ id: "favteam", t: "فريقك المفضّل الأول", s: f1 ? (f1.teamName + " · " + leagueShortName(f1.league) + " · ◀ للحذف") : "اختر دوريك وفريقك المفضّل" });
-          if (f1) L.push({ id: "favteam2", t: "＋ فريق مفضّل ثاني", s: f2 ? (f2.teamName + " · " + leagueShortName(f2.league) + " · ◀ للحذف") : "اختر فريقًا ثانيًا من أي دوري" });
+          L.push({ id: "favteam", t: "فريقك المفضّل الأول", s: f1 ? (f1.teamName + " · " + leagueShortName(f1.league) + " · اضغط للتغيير") : "اختر دوريك وفريقك المفضّل", del: !!f1 });
+          if (f1) L.push({ id: "favteam2", t: "＋ فريق مفضّل ثاني", s: f2 ? (f2.teamName + " · " + leagueShortName(f2.league) + " · اضغط للتغيير") : "اختر فريقًا ثانيًا من أي دوري", del: !!f2 });
         }
         L.push({ id: "lgcount", t: "دوريات إضافية على الرئيسية", s: "كم دوري يتبدّل مع فريقك (٠ إلى ٢)، لكل دوري تختار فريقًا", step: ar(leagueCount()), stepId: "lgcount" });
-        var c = leagueCount(); for (var i = 0; i < c; i++) L.push({ id: "lgslot:" + i, t: "الدوري " + ar(i + 1), s: slotLabel(i) });
+        var c = leagueCount(); for (var i = 0; i < c; i++) { var fs = leagueSlots()[i]; L.push({ id: "lgslot:" + i, t: "الدوري " + ar(i + 1), s: slotLabel(i), del: !!(fs && fs.teamName) }); }
         return L;
       })() : null,
       HAS_ALERTS ? (function () { var st = alertState(), ok = !!st.allowed; return [
@@ -553,10 +556,12 @@
       var ctl = "";
       if (r.sw !== undefined) ctl = '<div class="vs-ctl">' + (r.step ? '<div class="vs-step"><i data-d="1">‹</i><span>' + r.step + '</span><i data-d="-1">›</i></div>' : "") + '<div class="vs-sw' + (r.sw ? " on" : "") + '"></div></div>';
       if (r.seg !== undefined) ctl = '<div class="vs-ctl"><div class="vs-seg">' + LIGHT_NAMES.map(function (n, k) { return '<i data-l="' + k + '"' + (k === r.seg ? ' class="on"' : "") + ">" + n + "</i>"; }).join("") + "</div></div>";
+      if (r.del) ctl = '<button type="button" class="vs-del" data-del="1" aria-label="حذف">✕</button>' + ctl;
       if (r.html) { e.innerHTML = r.html; e.className += " vs-html"; e.onclick = function () { idx = i; act(); }; box.appendChild(e); return; }
       e.innerHTML = "<div><b>" + r.t + "</b>" + (r.s ? "<small>" + r.s + "</small>" : "") + "</div>" + ctl;
       e.onclick = function (ev) {
-        idx = i; var t = ev.target, d = t && t.getAttribute && t.getAttribute("data-d"), l = t && t.getAttribute && t.getAttribute("data-l");
+        idx = i; var t = ev.target, d = t && t.getAttribute && t.getAttribute("data-d"), l = t && t.getAttribute && t.getAttribute("data-l"), x = t && t.getAttribute && t.getAttribute("data-del");
+        if (x) { deleteRow(rows[idx]); return; }
         if (l !== null && l !== undefined && l !== "") { setLight(+l); return; }
         if (d) { if (rows[idx] && rows[idx].stepId === "lgcount") stepLeagueCount(+d); else stepTime(+d); return; } act();
       }; box.appendChild(e);
@@ -667,6 +672,13 @@
     set("vue-saver-secs", String(STEPS[i])); if (typeof window.resetIdle === "function") window.resetIdle(); build();
   }
   function stepLeagueCount(dir) { setLeagueCount(leagueCount() + (dir > 0 ? 1 : -1)); note(""); build(); }
+  function deleteRow(r) {
+    if (!r) return;
+    if (r.id === "favteam") { if (typeof window.VUE_CLEAR_FAV === "function") window.VUE_CLEAR_FAV(1); note("تم حذف الفريق الأول"); }
+    else if (r.id === "favteam2") { if (typeof window.VUE_CLEAR_FAV === "function") window.VUE_CLEAR_FAV(2); note("تم حذف الفريق الثاني"); }
+    else if (r.id && r.id.indexOf("lgslot:") === 0) { removeSlot(+r.id.slice(7)); note("تم حذف الدوري"); }
+    build();
+  }
   function openPanel() { open = true; idx = 0; view = "main"; note(""); build(); applyLight(); panel.classList.add("open"); gearFocus = false; gear.classList.remove("focused"); }
   function close() { open = false; applyLight(); panel.classList.remove("open"); if (typeof window.resetIdle === "function") window.resetIdle(); }
   function refresh() { if (open) build(); }   // came back from the device's Home settings
@@ -678,12 +690,7 @@
   function key(k) {   // true = handled here
     if (open) {
       if (k === 27 || k === 461 || k === 8) { close(); return true; }
-      if (k === 37 && rows[idx]) {
-        var rid = rows[idx].id;
-        if (rid === "favteam" && favTeam1()) { if (typeof window.VUE_CLEAR_FAV === "function") window.VUE_CLEAR_FAV(1); note("تم حذف الفريق الأول"); build(); return true; }
-        if (rid === "favteam2" && favTeam2()) { if (typeof window.VUE_CLEAR_FAV === "function") window.VUE_CLEAR_FAV(2); note("تم حذف الفريق الثاني"); build(); return true; }
-        if (rid && rid.indexOf("lgslot:") === 0) { removeSlot(+rid.slice(7)); note("تم حذف الدوري"); build(); return true; }
-      }
+      if (k === 37 && rows[idx] && rows[idx].del) { deleteRow(rows[idx]); return true; }
       if ((k === 37 || k === 39) && rows[idx] && rows[idx].id !== "saver" && rows[idx].id !== "light" && rows[idx].id !== "lgcount") { geoMove(k); return true; }
       if (k === 38 || k === 40) { geoMove(k); return true; } else if (k === 13) { act(); return true; }
       else if ((k === 37 || k === 39) && rows[idx] && rows[idx].id === "lgcount") { stepLeagueCount(k === 37 ? 1 : -1); return true; }

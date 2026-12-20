@@ -700,22 +700,33 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
 #home .usport .um .when{white-space:nowrap!important}
 #home .usport .um .chipc{background:rgba(255,255,255,.08)!important;border:1px solid #ffffff26!important;border-radius:7px!important;padding:1px 8px!important}
 #home .usport .um .chipc .nm{font-weight:700!important;font-size:15px!important;color:#e9eefb!important}
-/* favorite block: two featured teams, logos on top, bigger type */
-#home .usport .ufx-big{justify-content:center!important;gap:14px!important}
-#home .usport .umb{background:linear-gradient(90deg,rgba(229,189,121,.20),rgba(229,189,121,.06))!important;border:1px solid #e5bd7977!important;border-radius:16px!important;box-shadow:0 0 0 1px #e5bd7922 inset!important;padding:13px 12px 11px!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important}
-#home .usport .umb-row{display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:20px!important;width:100%!important}
-#home .usport .umb-side{display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;flex:1 1 0!important;min-width:0!important}
-#home .usport .umb-logo{width:52px!important;height:52px!important;object-fit:contain!important;border-radius:50%!important;background:#ffffff16!important;flex:none!important}
-#home .usport .umb-logo.umb-ph{background:#ffffff0d!important}
-#home .usport .umb-name{font-size:27px!important;font-weight:800!important;color:#fff8ea!important;text-shadow:0 1px 6px #0008!important;text-align:center!important;line-height:1.12!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-#home .usport .umb-vs{align-self:center!important;margin-top:16px!important;color:#e5bd79!important;font-size:21px!important;font-weight:600!important;flex:none!important}
-#home .usport .umb-meta{display:flex!important;align-items:center!important;gap:7px!important;color:#d7c397!important;font-size:17.5px!important;font-weight:600!important}
-#home .usport .umb-dot{opacity:.55!important}
-#home .usport .umb-chan{color:#e9eefb!important;background:#ffffff16!important;border:1px solid #ffffff2b!important;border-radius:7px!important;padding:1px 9px!important;font-size:15px!important;font-weight:700!important}
-#home .usport .umb-none{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;padding:16px!important;background:rgba(255,255,255,.05)!important;border:1px dashed #ffffff2b!important;border-radius:16px!important}
+/* favorite block: featured teams, logos on top. Blocks share the card height (flex) so they auto-fit and never clip. */
+#home .usport .ufx-big{justify-content:stretch!important;gap:12px!important}
+#home .usport .umb{flex:1 1 0!important;min-height:0!important;overflow:hidden!important;background:linear-gradient(90deg,rgba(229,189,121,.20),rgba(229,189,121,.06))!important;border:1px solid #e5bd7977!important;border-radius:16px!important;box-shadow:0 0 0 1px #e5bd7922 inset!important;padding:8px 12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+#home .usport .umb-row{display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:18px!important;width:100%!important}
+#home .usport .umb-side{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;flex:1 1 0!important;min-width:0!important}
+#home .usport .umb-logo-slot{flex:none!important;border-radius:50%!important;background:#ffffff14!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#home .usport .umb-logo{width:100%!important;height:100%!important;object-fit:contain!important}
+#home .usport .umb-name{font-weight:800!important;color:#fff8ea!important;text-shadow:0 1px 6px #0008!important;text-align:center!important;line-height:1.1!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+#home .usport .umb-vs{align-self:center!important;color:#e5bd79!important;font-weight:600!important;flex:none!important}
+#home .usport .umb-meta{display:flex!important;align-items:center!important;flex-wrap:wrap!important;justify-content:center!important;gap:6px!important;color:#d7c397!important;font-weight:600!important}
+#home .usport .umb-dot{opacity:.5!important}
+#home .usport .umb-left{color:#f0d49a!important;font-weight:800!important}
+#home .usport .umb-chan{color:#e9eefb!important;background:#ffffff16!important;border:1px solid #ffffff2b!important;border-radius:7px!important;padding:1px 9px!important;font-weight:700!important}
+#home .usport .ufx-big.one .umb-logo-slot{width:58px!important;height:58px!important}
+#home .usport .ufx-big.one .umb-name{font-size:29px!important}
+#home .usport .ufx-big.one .umb-vs{font-size:22px!important;margin-top:18px!important}
+#home .usport .ufx-big.one .umb-meta{font-size:18px!important}
+#home .usport .ufx-big.one .umb-chan{font-size:16px!important}
+#home .usport .ufx-big.two .umb-logo-slot{width:42px!important;height:42px!important}
+#home .usport .ufx-big.two .umb-name{font-size:23px!important}
+#home .usport .ufx-big.two .umb-vs{font-size:18px!important;margin-top:11px!important}
+#home .usport .ufx-big.two .umb-meta{font-size:15px!important}
+#home .usport .ufx-big.two .umb-chan{font-size:14px!important;padding:0 7px!important}
+#home .usport .umb-none{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:12px!important;background:rgba(255,255,255,.05)!important;border:1px dashed #ffffff2b!important;border-radius:16px!important}
 #home .usport .umb-none .umb-name{font-size:22px!important;color:#fff!important}
 #home .usport .umb-none .umb-sub{font-size:16px!important;color:#9fb0cf!important}
-#home .usport .umb-add{text-align:center!important;color:#9fb0cf!important;font-size:16px!important;padding:2px!important}
+#home .usport .umb-add{flex:none!important;text-align:center!important;color:#9fb0cf!important;font-size:16px!important;padding:2px!important}
 </style>
 <section id="home">
  <header><div id="head-date"><div class="home-time" id="home-clock">--:--</div><div id="greg-head">—</div><div class="head-hijri" id="hijri-head">—</div></div></header>
@@ -885,18 +896,19 @@ function uFaceList(face){if(face.indexOf("lg")===0)return uSlotFaceList(uLeagueS
 function uFaceEmpty(face){if(face.indexOf("lg")===0){var sl=uLeagueSlots()[+face.slice(2)];return"لا توجد مباريات قادمة في "+(sl?uSlotLeagueShort(sl.league):"الدوري")+" الآن"}return hasFavoriteTeam?"لا توجد مباريات قادمة معلنة لفريقك الآن":"اختر فريقك المفضّل من الإعدادات ⚙"}
 function umSide(nm,lg){return '<span class="umt">'+(lg?'<img class="lg" src="'+lg+'" alt="">':'')+'<span>'+nm+'</span></span>'}
 function favMatch(fav,primary){if(!fav)return null;if(primary){var tl=uTeamList();if(tl&&tl.length)return tl[0]}var lg=uLgList(fav.league),tn=String(fav.teamName||"").toLowerCase();function hit(x){x=String(x||"").toLowerCase();return !!x&&(x.indexOf(tn)>=0||tn.indexOf(x)>=0)}for(var i=0;i<lg.length;i++){var m=lg[i];if(hit(m.home)||hit(m.away)||hit(arabicTeam(m.home))||hit(arabicTeam(m.away)))return m}return null}
-function umbSide(nm,lg){return '<span class="umb-side">'+(lg?'<img class="umb-logo" src="'+lg+'" alt="">':'<span class="umb-logo umb-ph"></span>')+'<span class="umb-name">'+nm+'</span></span>'}
-function umbMeta(m){var w=uWhen(m.date),c=uChanName(m.league);return '<span class="umb-when">'+w+'</span>'+(c?'<span class="umb-dot">·</span><span class="umb-chan">'+c+'</span>':'')}
+function umbSide(nm,lg){return '<span class="umb-side"><span class="umb-logo-slot">'+(lg?'<img class="umb-logo" src="'+lg+'" alt="">':'')+'</span><span class="umb-name">'+nm+'</span></span>'}
+function uLeft(d){var dt=new Date(d),diff=dt.getTime()-Date.now();if(isNaN(dt.getTime())||diff<=0)return"";var mins=Math.round(diff/60000),hrs=Math.floor(mins/60),days=Math.floor(hrs/24);if(uEN()){if(days>=1)return"in "+days+"d";if(hrs>=1)return"in "+hrs+"h "+(mins%60)+"m";return"in "+mins+"m"}if(days>=1)return"باقي "+ar(days)+" يوم";if(hrs>=1)return"باقي "+ar(hrs)+" س"+(mins%60?" "+ar(mins%60)+" د":"");return"باقي "+ar(mins)+" د"}
+function umbMeta(m){var lf=uLeft(m.date),w=uWhen(m.date),c=uChanName(m.league),h="";if(lf)h+='<span class="umb-left">'+lf+'</span><span class="umb-dot">·</span>';h+='<span class="umb-when">'+w+'</span>';if(c)h+='<span class="umb-chan">'+c+'</span>';return h}
 function umBig(fav,m){if(!m)return '<div class="umb umb-none"><span class="umb-name">'+tName(fav.teamName)+'</span><span class="umb-sub">'+(uEN()?"No upcoming match":"لا توجد مباراة قادمة الآن")+'</span></div>';var hl=m.homeLogo||officialClubLogo(m.home)||"",al=m.awayLogo||officialClubLogo(m.away)||"";return '<div class="umb"><div class="umb-row">'+umbSide(tName(m.home),hl)+'<span class="umb-vs">×</span>'+umbSide(tName(m.away),al)+'</div><div class="umb-meta">'+umbMeta(m)+'</div></div>'}
 function favFaceHtml(){var f1=(typeof hasFavoriteTeam!=="undefined"&&hasFavoriteTeam)?favoriteTeam:null,f2=uFav2(),items=[];if(f1)items.push([f1,favMatch(f1,true)]);if(f2)items.push([f2,favMatch(f2,false)]);if(!items.length)return '<div class="um-empty">'+(uEN()?"Choose your favorite team in Settings ⚙":"اختر فريقك المفضّل من الإعدادات ⚙")+'</div>';var h="";for(var i=0;i<items.length;i++)h+=umBig(items[i][0],items[i][1]);if(items.length===1)h+='<div class="umb-add">'+(uEN()?"＋ Add a second favorite team from Settings":"＋ أضف فريقًا مفضّلًا ثانيًا من الإعدادات")+'</div>';return h}
 function umRow(m,fav){var home=tName(m.home),away=tName(m.away||"—"),hl=m.homeLogo||officialClubLogo(m.home)||"",al=m.awayLogo||officialClubLogo(m.away)||"";return '<div class="um'+(fav?" fav":"")+'">'+(fav?'<span class="umheart">♥</span>':'')+'<span class="tm">'+umSide(home,hl)+'<span class="vs">×</span>'+umSide(away,al)+'</span><span class="rt"><span class="when">'+uWhen(m.date)+'</span>'+uChip(m.league)+'</span></div>'}
-function renderUnifiedSport(){var box=$("ufx");if(!box)return;var FS=uFaces(),usp=$("usport"),mid=$("umid");if(FS.indexOf(sportFace)<0)sportFace=FS[0]||"team";var uoff=!FS.length;if(usp)usp.classList.toggle("usport-off",uoff);if(mid)mid.classList.toggle("umid-solo",uoff);var uhn=$("usport-hint");if(uhn)uhn.style.display=FS.length>1?"":"none";if(uoff)return;uSportDots();var face=sportFace,html="",big=(face==="team");
- if(big){html=favFaceHtml();}
+function renderUnifiedSport(){var box=$("ufx");if(!box)return;var FS=uFaces(),usp=$("usport"),mid=$("umid");if(FS.indexOf(sportFace)<0)sportFace=FS[0]||"team";var uoff=!FS.length;if(usp)usp.classList.toggle("usport-off",uoff);if(mid)mid.classList.toggle("umid-solo",uoff);var uhn=$("usport-hint");if(uhn)uhn.style.display=FS.length>1?"":"none";if(uoff)return;uSportDots();var face=sportFace,html="",big=(face==="team"),bigN=0;
+ if(big){var _f1=(typeof hasFavoriteTeam!=="undefined"&&hasFavoriteTeam)?1:0,_f2=uFav2()?1:0;bigN=_f1+_f2;html=favFaceHtml();}
  else{var list=uFaceList(face).slice(0,3),favIdx=uFeaturedIdx(face,list);
  if(!list.length){html='<div class="um-empty">'+uFaceEmpty(face)+'</div>';}
  else {for(var i=0;i<list.length;i++)html+=umRow(list[i],i===favIdx);for(var p=list.length;p<3;p++)html+='<div class="um ph"></div>';}}
- var cls=big?"ufx ufx-big":"ufx";
- if(box.__vh!==face+"|"+html){box.__vh=face+"|"+html;box.className=cls;box.innerHTML=html;var lgs=box.querySelectorAll("img.lg,img.umb-logo");for(var k=0;k<lgs.length;k++)lgs[k].onerror=function(){this.style.display="none"}}}
+ var cls=big?("ufx ufx-big "+(bigN>=2?"two":"one")):"ufx";
+ if(box.__vh!==cls+"|"+face+"|"+html){box.__vh=cls+"|"+face+"|"+html;box.className=cls;box.innerHTML=html;var lgs=box.querySelectorAll("img.lg,img.umb-logo");for(var k=0;k<lgs.length;k++)lgs[k].onerror=function(){this.style.display="none"}}}
 function uModalOpen(){var ids=["team-picker","city-picker","league-picker"];for(var i=0;i<ids.length;i++){var el=$(ids[i]);if(el&&(""+el.className).indexOf("open")!==-1)return true}return false}
 function sportRotate(){if((typeof idleSaverActive!=="undefined"&&idleSaverActive)||(typeof firstRunOpen!=="undefined"&&firstRunOpen)||uModalOpen())return;var fs=uFaces();if(fs.length<2){renderUnifiedSport();return}var i=fs.indexOf(sportFace);if(i<0)i=0;sportFace=fs[(i+1)%fs.length];renderUnifiedSport()}
 function startSportRotate(){clearInterval(sportRotTimer);sportRotTimer=setInterval(sportRotate,9000)}
