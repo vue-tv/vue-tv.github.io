@@ -1,19 +1,19 @@
 {
   "product": "VUE",
   "schemaVersion": 1,
-  "revision": "p147993-39c5d2ae",
-  "updatedAt": "2026-12-19T05:03:39+00:00",
+  "revision": "p147994-fb7c8dda",
+  "updatedAt": "2026-12-20T04:54:06+00:00",
   "backgrounds": [
-    "/assets/content/backgrounds/saudi-jeddah-corniche-2.jpg",
-    "/assets/content/backgrounds/riyadh-kingdom-centre.jpg",
-    "/assets/content/backgrounds/saudi-riyadh-kafd.jpg",
-    "/assets/content/backgrounds/abha-asir.jpg",
     "/assets/content/backgrounds/diriyah-turaif.jpg",
-    "/assets/content/backgrounds/jeddah-albalad.jpg"
+    "/assets/content/backgrounds/saudi-riyadh-kafd.jpg",
+    "/assets/content/backgrounds/riyadh-kingdom-centre.jpg",
+    "/assets/content/backgrounds/saudi-riyadh-skyline.jpg",
+    "/assets/content/backgrounds/jeddah-albalad.jpg",
+    "/assets/content/backgrounds/abha-asir.jpg"
   ],
   "sportBackgrounds": [
     "/assets/content/backgrounds/sport-calm-pitch.jpg",
-    "/assets/content/backgrounds/stadium-night-match.jpg",
-    "/assets/content/backgrounds/stadium-king-fahd.jpg"
+    "/assets/content/backgrounds/stadium-king-fahd.jpg",
+    "/assets/content/backgrounds/stadium-night-match.jpg"
   ]
 }
