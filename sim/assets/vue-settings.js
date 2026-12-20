@@ -161,6 +161,12 @@
   // Stored as "1" = off, so index.html's store() reads JSON 1 (truthy) and drops that face.
   function sportFaceOn(which) { return get("usport-off-" + which, "0") !== "1"; }
   function sportCardAvailable() { return pageMode() === "general" && !!document.getElementById("usport"); }
+  // Extra leagues on the home sport card: the user picks how many (0..3) rotate alongside their favourite team,
+  // and a league + team for each. Stored as JSON in "usport-leagues"; index.html renders one face per filled slot.
+  function leagueSlots() { try { var v = JSON.parse(get("usport-leagues", "[]")); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function leagueCount() { var n = +get("usport-league-count", ""); var filled = leagueSlots().filter(function (x) { return x && x.teamName; }).length; if (!n && filled) n = filled; return Math.max(0, Math.min(3, n || 0)); }
+  function setLeagueCount(n) { n = Math.max(0, Math.min(3, n)); set("usport-league-count", String(n)); var s = leagueSlots(); if (s.length > n) s = s.slice(0, n); set("usport-leagues", JSON.stringify(s)); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} }
+  function slotLabel(i) { var s = leagueSlots()[i]; if (s && s.teamName) return s.teamName + " · " + (s.leagueName || s.league); return "اضغط لاختيار الدوري والفريق"; }
   // «الوضع الخفيف» was removed: cutting the soft fades made screens look like they switched off and on.
   function liteOn() { return false; }
   function applyParts() {
@@ -505,10 +511,13 @@
       { id: "saver", t: "شاشة التوقف", s: on ? "تطلع إذا ما لمست الريموت · غيّر الوقت بالأسهم ◀ ▶" : "مطفية", sw: on, step: on ? stepLabel(secs) : null },
       { id: "quran", t: "صوت القرآن في شاشة التوقف", s: "تلاوة هادية من إذاعة القرآن الكريم", sw: q },
       (PARTS[pageMode()] || []).map(function (p) { return { id: "part:" + p[0], t: p[1], s: partOn(p[0]) ? p[2] + " · ظاهر" : p[2] + " · مخفي", sw: partOn(p[0]) }; }),
-      sportCardAvailable() ? [
-        { id: "sface:team", t: "دوري فريقك المفضّل", s: sportFaceOn("team") ? "مباراة فريقك ومباريات دوريه · ظاهر" : "مخفي من بطاقة الرياضة", sw: sportFaceOn("team") },
-        { id: "sface:league2", t: "الدوريات العالمية", s: sportFaceOn("league2") ? "الإسباني والإنجليزي ودوري أبطال أوروبا… · ظاهر" : "مخفي من بطاقة الرياضة", sw: sportFaceOn("league2") }
-      ] : null,
+      sportCardAvailable() ? (function () {
+        var L = [{ id: "sface:team", t: "فريقك المفضّل", s: sportFaceOn("team") ? "مباراة فريقك ومباريات دوريه · ظاهر" : "مخفي من بطاقة الرياضة", sw: sportFaceOn("team") }];
+        if (sportFaceOn("team")) L.push({ id: "favteam", t: "غيّر فريقك المفضّل", s: "اختر دوري فريقك وفريقك المفضّل" });
+        L.push({ id: "lgcount", t: "دوريات إضافية على الرئيسية", s: "كم دوري يتبدّل مع فريقك (٠ إلى ٣)، لكل دوري تختار فريقًا", step: ar(leagueCount()), stepId: "lgcount" });
+        var c = leagueCount(); for (var i = 0; i < c; i++) L.push({ id: "lgslot:" + i, t: "الدوري " + ar(i + 1), s: slotLabel(i) });
+        return L;
+      })() : null,
       HAS_ALERTS ? (function () { var st = alertState(), ok = !!st.allowed; return [
         { id: "palert", t: "تنبيه وقت الصلاة فوق أي تطبيق", s: ok ? "يطلع في الزاوية اليمين حتى لو شغّال يوتيوب أو فيديو" : "يحتاج إذن «الظهور فوق التطبيقات» · اضغط للسماح", sw: ok && st.alerts !== false },
         { id: "adhkar", t: "أذكار الصباح والمساء", s: ok ? "يسألك ٦ الصبح و٥ العصر: تبي تسمع الأذكار؟ (دقيقة ونص)" : "يحتاج إذن «الظهور فوق التطبيقات» · اضغط للسماح", sw: ok && st.adhkar !== false },
@@ -540,7 +549,7 @@
       e.onclick = function (ev) {
         idx = i; var t = ev.target, d = t && t.getAttribute && t.getAttribute("data-d"), l = t && t.getAttribute && t.getAttribute("data-l");
         if (l !== null && l !== undefined && l !== "") { setLight(+l); return; }
-        if (d) { stepTime(+d); return; } act();
+        if (d) { if (rows[idx] && rows[idx].stepId === "lgcount") stepLeagueCount(+d); else stepTime(+d); return; } act();
       }; box.appendChild(e);
     });
     var fr = box.children[idx]; if (fr && fr.scrollIntoView) try { fr.scrollIntoView({ block: "nearest" }); } catch (e) {}
@@ -591,6 +600,9 @@
     if (r.id === "saver") { set("vue-saver-on", saverOn() ? "0" : "1"); if (!saverOn() && window.idleSaverActive && typeof window.stopIdleSaver === "function") try { window.stopIdleSaver(); } catch (e) {} set("vue-saver-secs", String(saverSecs())); if (typeof window.resetIdle === "function") window.resetIdle(); note(""); build(); return; }
     if (r.id.indexOf("part:") === 0) { var pid = r.id.slice(5); set(partKey(pid), partOn(pid) ? "0" : "1"); applyParts(); build(); return; }
     if (r.id.indexOf("sface:") === 0) { var sfw = r.id.slice(6); set("usport-off-" + sfw, sportFaceOn(sfw) ? "1" : "0"); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} build(); return; }
+    if (r.id === "lgcount") { stepLeagueCount(1); return; }
+    if (r.id === "favteam") { close(); setTimeout(function () { if (typeof window.VUE_CHANGE_FAV_TEAM === "function") window.VUE_CHANGE_FAV_TEAM(); else if (typeof window.openTeamPicker === "function") window.openTeamPicker(); }, 250); return; }
+    if (r.id.indexOf("lgslot:") === 0) { var si = +r.id.slice(7); close(); setTimeout(function () { if (typeof window.VUE_PICK_LEAGUE_TEAM === "function") window.VUE_PICK_LEAGUE_TEAM(si); }, 250); return; }
     if (r.id === "palert" || r.id === "adhkar") {
       var st = alertState();
       if (!st.allowed) { askOverlay(); return; }
@@ -644,6 +656,7 @@
     var i = STEPS.indexOf(saverSecs()); i = Math.max(0, Math.min(STEPS.length - 1, i + dir));
     set("vue-saver-secs", String(STEPS[i])); if (typeof window.resetIdle === "function") window.resetIdle(); build();
   }
+  function stepLeagueCount(dir) { setLeagueCount(leagueCount() + (dir > 0 ? 1 : -1)); note(""); build(); }
   function openPanel() { open = true; idx = 0; view = "main"; note(""); build(); applyLight(); panel.classList.add("open"); gearFocus = false; gear.classList.remove("focused"); }
   function close() { open = false; applyLight(); panel.classList.remove("open"); if (typeof window.resetIdle === "function") window.resetIdle(); }
   function refresh() { if (open) build(); }   // came back from the device's Home settings
@@ -655,8 +668,9 @@
   function key(k) {   // true = handled here
     if (open) {
       if (k === 27 || k === 461 || k === 8) { close(); return true; }
-      if ((k === 37 || k === 39) && rows[idx] && rows[idx].id !== "saver" && rows[idx].id !== "light") { geoMove(k); return true; }
+      if ((k === 37 || k === 39) && rows[idx] && rows[idx].id !== "saver" && rows[idx].id !== "light" && rows[idx].id !== "lgcount") { geoMove(k); return true; }
       if (k === 38 || k === 40) { geoMove(k); return true; } else if (k === 13) { act(); return true; }
+      else if ((k === 37 || k === 39) && rows[idx] && rows[idx].id === "lgcount") { stepLeagueCount(k === 37 ? 1 : -1); return true; }
       else if ((k === 37 || k === 39) && rows[idx] && rows[idx].id === "saver") { stepTime(k === 37 ? 1 : -1); return true; }
       else if ((k === 37 || k === 39) && rows[idx] && rows[idx].id === "light") { setLight(lightLevel() + (k === 37 ? 1 : -1)); return true; }   // ◀ = darker (RTL) else return true;
       build(); return true;
