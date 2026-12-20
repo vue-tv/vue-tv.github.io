@@ -181,6 +181,8 @@
     all.forEach(function (id) { html.classList.remove("vue-hide-" + id); });
     list.forEach(function (p) { if (!partOn(p[0])) html.classList.add("vue-hide-" + p[0]); });
     html.classList.toggle("vue-lite-mode", liteOn());
+    // General home: when the whole left column (verse + prayer) is hidden, centre the sport card.
+    if (pageMode() === "general") html.classList.toggle("vue-col-empty", html.classList.contains("vue-hide-verse") && html.classList.contains("vue-hide-prayer"));
     setTimeout(layoutParts, 0);
   }
   // When boxes are hidden, the boxes that stay move together into the middle of the free space
@@ -190,6 +192,8 @@
     if (layoutBusy) return; layoutBusy = true;
     try {
       var html = document.documentElement, sport = pageMode() === "sport", q = function (sel) { return document.querySelector(sel); };
+      // General home now reflows via flexbox + CSS collapse (see partCss); no manual margin math needed.
+      if (pageMode() === "general") return;
       var rows = sport
         ? [[{ id: "match", el: q("#home-match") }], [{ id: "leagues", el: q("#home .leagues-stack") }, { id: "lnews", el: q("#highlights-board") }]]
         : [[{ id: "verse", el: q("#home .home-message") }], [{ id: "prayer", el: q("#home .home-prayers") }], [{ id: "news", el: q("#vue-news") }]];
@@ -230,8 +234,14 @@
   setTimeout(layoutParts, 2500); setTimeout(layoutParts, 7000);
   var partCss = document.createElement("style"); partCss.id = "vue-parts-css";
   partCss.textContent =
-    "html.vue-hide-verse #home .home-message,html.vue-hide-news #vue-news,html.vue-hide-prayer #home .home-prayers,html.vue-hide-leagues #home .leagues-stack,html.vue-hide-match #home-match,html.vue-hide-lnews #highlights-board" +
+    "#home .uverse,#home .uprayers{max-height:640px;overflow:hidden;transition:max-height .42s ease,opacity .3s ease,margin .42s ease,padding .42s ease,border-width .42s ease}" +
+    "html.vue-hide-verse #home .uverse,html.vue-hide-prayer #home .uprayers" +
+    "{max-height:0!important;opacity:0!important;margin-top:0!important;padding-top:0!important;padding-bottom:0!important;border-width:0!important;pointer-events:none!important}" +
+    "html.vue-hide-news #home #vue-news,html.vue-hide-leagues #home .leagues-stack,html.vue-hide-match #home-match,html.vue-hide-lnews #highlights-board" +
     "{opacity:0!important;visibility:hidden!important;pointer-events:none!important}" +
+    "html.vue-col-empty #home .umid{justify-content:center!important}" +
+    "html.vue-col-empty #home .umid .ucol{display:none!important}" +
+    "html.vue-col-empty #home .umid .usport{width:680px!important}" +
     "html.vue-lite-mode *,html.vue-lite-mode *::before,html.vue-lite-mode *::after{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;filter:none!important}" +
     "html.vue-lite-mode .wall{transition:opacity 1.4s ease!important}";
   document.head.appendChild(partCss);
@@ -520,14 +530,12 @@
       (PARTS[pageMode()] || []).map(function (p) { return { id: "part:" + p[0], t: p[1], s: partOn(p[0]) ? p[2] + " · ظاهر" : p[2] + " · مخفي", sw: partOn(p[0]) }; }),
       sportCardAvailable() ? (function () {
         var on1 = sportFaceOn("team");
-        var L = [{ id: "sface:team", t: "بطاقة فريقك المفضّل", s: on1 ? "فريقك المفضّل (وفريق ثاني) على الرئيسية · ظاهر" : "مخفية من بطاقة الرياضة", sw: on1 }];
+        var L = [{ id: "sface:team", t: "بطاقة فريقك المفضّل", s: on1 ? "فريقاك المفضّلان ودورياهما يتبدّلان على الرئيسية · ظاهر" : "مخفية من بطاقة الرياضة", sw: on1 }];
         if (on1) {
           var f1 = favTeam1(), f2 = favTeam2();
-          L.push({ id: "favteam", t: "فريقك المفضّل الأول", s: f1 ? (f1.teamName + " · " + leagueShortName(f1.league) + " · اضغط للتغيير") : "اختر دوريك وفريقك المفضّل", del: !!f1 });
-          if (f1) L.push({ id: "favteam2", t: "＋ فريق مفضّل ثاني", s: f2 ? (f2.teamName + " · " + leagueShortName(f2.league) + " · اضغط للتغيير") : "اختر فريقًا ثانيًا من أي دوري", del: !!f2 });
+          L.push({ id: "favteam", t: "فريقك المفضّل الأول", s: f1 ? (f1.teamName + " · " + leagueShortName(f1.league) + " · دوريه يظهر في بلوك خلفه") : "اختر دوريك وفريقك المفضّل", del: !!f1 });
+          L.push({ id: "favteam2", t: "＋ فريق مفضّل ثاني", s: f2 ? (f2.teamName + " · " + leagueShortName(f2.league) + " · دوريه يظهر في بلوك خلفه") : "اختر فريقًا ثانيًا من أي دوري", del: !!f2 });
         }
-        L.push({ id: "lgcount", t: "دوريات إضافية على الرئيسية", s: "كم دوري يتبدّل مع فريقك (٠ إلى ٢)، لكل دوري تختار فريقًا", step: ar(leagueCount()), stepId: "lgcount" });
-        var c = leagueCount(); for (var i = 0; i < c; i++) { var fs = leagueSlots()[i]; L.push({ id: "lgslot:" + i, t: "الدوري " + ar(i + 1), s: slotLabel(i), del: !!(fs && fs.teamName) }); }
         return L;
       })() : null,
       HAS_ALERTS ? (function () { var st = alertState(), ok = !!st.allowed; return [
