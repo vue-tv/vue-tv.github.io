@@ -161,12 +161,16 @@
   // Stored as "1" = off, so index.html's store() reads JSON 1 (truthy) and drops that face.
   function sportFaceOn(which) { return get("usport-off-" + which, "0") !== "1"; }
   function sportCardAvailable() { return pageMode() === "general" && !!document.getElementById("usport"); }
-  // Extra leagues on the home sport card: the user picks how many (0..3) rotate alongside their favourite team,
+  // Extra leagues on the home sport card: the user picks how many (0..2) rotate alongside their favourite teams,
   // and a league + team for each. Stored as JSON in "usport-leagues"; index.html renders one face per filled slot.
   function leagueSlots() { try { var v = JSON.parse(get("usport-leagues", "[]")); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
-  function leagueCount() { var n = +get("usport-league-count", ""); var filled = leagueSlots().filter(function (x) { return x && x.teamName; }).length; if (!n && filled) n = filled; return Math.max(0, Math.min(3, n || 0)); }
-  function setLeagueCount(n) { n = Math.max(0, Math.min(3, n)); set("usport-league-count", String(n)); var s = leagueSlots(); if (s.length > n) s = s.slice(0, n); set("usport-leagues", JSON.stringify(s)); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} }
-  function slotLabel(i) { var s = leagueSlots()[i]; if (s && s.teamName) return s.teamName + " · " + (s.leagueName || s.league); return "اضغط لاختيار الدوري والفريق"; }
+  function leagueCount() { var n = +get("usport-league-count", ""); var filled = leagueSlots().filter(function (x) { return x && x.teamName; }).length; if (!n && filled) n = filled; return Math.max(0, Math.min(2, n || 0)); }
+  function setLeagueCount(n) { n = Math.max(0, Math.min(2, n)); set("usport-league-count", String(n)); var s = leagueSlots(); if (s.length > n) s = s.slice(0, n); set("usport-leagues", JSON.stringify(s)); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} }
+  function removeSlot(i) { var s = leagueSlots(); if (i < 0 || i >= s.length) { setLeagueCount(leagueCount() - 1); return; } s.splice(i, 1); set("usport-leagues", JSON.stringify(s)); set("usport-league-count", String(s.length)); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} }
+  function leagueShortName(id) { var m = { "ksa.1": "دوري روشن", "esp.1": "الدوري الإسباني", "eng.1": "الدوري الإنجليزي", "ita.1": "الدوري الإيطالي", "ger.1": "الدوري الألماني", "fra.1": "الدوري الفرنسي" }; return m[id] || id || ""; }
+  function slotLabel(i) { var s = leagueSlots()[i]; if (s && s.teamName) return s.teamName + " · " + (s.leagueName || leagueShortName(s.league)) + " · ◀ للحذف"; return "اضغط لاختيار الدوري والفريق"; }
+  function favTeam1() { try { var v = JSON.parse(get("general-favorite-team", "null")) || JSON.parse(get("favorite-team", "null")); return (v && v.teamName) ? v : null; } catch (e) { return null; } }
+  function favTeam2() { try { var v = JSON.parse(get("general-favorite-team2", "null")); return (v && v.teamName) ? v : null; } catch (e) { return null; } }
   // «الوضع الخفيف» was removed: cutting the soft fades made screens look like they switched off and on.
   function liteOn() { return false; }
   function applyParts() {
@@ -512,9 +516,14 @@
       { id: "quran", t: "صوت القرآن في شاشة التوقف", s: "تلاوة هادية من إذاعة القرآن الكريم", sw: q },
       (PARTS[pageMode()] || []).map(function (p) { return { id: "part:" + p[0], t: p[1], s: partOn(p[0]) ? p[2] + " · ظاهر" : p[2] + " · مخفي", sw: partOn(p[0]) }; }),
       sportCardAvailable() ? (function () {
-        var L = [{ id: "sface:team", t: "فريقك المفضّل", s: sportFaceOn("team") ? "مباراة فريقك ومباريات دوريه · ظاهر" : "مخفي من بطاقة الرياضة", sw: sportFaceOn("team") }];
-        if (sportFaceOn("team")) L.push({ id: "favteam", t: "غيّر فريقك المفضّل", s: "اختر دوري فريقك وفريقك المفضّل" });
-        L.push({ id: "lgcount", t: "دوريات إضافية على الرئيسية", s: "كم دوري يتبدّل مع فريقك (٠ إلى ٣)، لكل دوري تختار فريقًا", step: ar(leagueCount()), stepId: "lgcount" });
+        var on1 = sportFaceOn("team");
+        var L = [{ id: "sface:team", t: "بطاقة فريقك المفضّل", s: on1 ? "فريقك المفضّل (وفريق ثاني) على الرئيسية · ظاهر" : "مخفية من بطاقة الرياضة", sw: on1 }];
+        if (on1) {
+          var f1 = favTeam1(), f2 = favTeam2();
+          L.push({ id: "favteam", t: "فريقك المفضّل الأول", s: f1 ? (f1.teamName + " · " + leagueShortName(f1.league) + " · ◀ للحذف") : "اختر دوريك وفريقك المفضّل" });
+          if (f1) L.push({ id: "favteam2", t: "＋ فريق مفضّل ثاني", s: f2 ? (f2.teamName + " · " + leagueShortName(f2.league) + " · ◀ للحذف") : "اختر فريقًا ثانيًا من أي دوري" });
+        }
+        L.push({ id: "lgcount", t: "دوريات إضافية على الرئيسية", s: "كم دوري يتبدّل مع فريقك (٠ إلى ٢)، لكل دوري تختار فريقًا", step: ar(leagueCount()), stepId: "lgcount" });
         var c = leagueCount(); for (var i = 0; i < c; i++) L.push({ id: "lgslot:" + i, t: "الدوري " + ar(i + 1), s: slotLabel(i) });
         return L;
       })() : null,
@@ -602,6 +611,7 @@
     if (r.id.indexOf("sface:") === 0) { var sfw = r.id.slice(6); set("usport-off-" + sfw, sportFaceOn(sfw) ? "1" : "0"); if (typeof window.VUE_SPORT_REFRESH === "function") try { window.VUE_SPORT_REFRESH(); } catch (e) {} build(); return; }
     if (r.id === "lgcount") { stepLeagueCount(1); return; }
     if (r.id === "favteam") { close(); setTimeout(function () { if (typeof window.VUE_CHANGE_FAV_TEAM === "function") window.VUE_CHANGE_FAV_TEAM(); else if (typeof window.openTeamPicker === "function") window.openTeamPicker(); }, 250); return; }
+    if (r.id === "favteam2") { close(); setTimeout(function () { if (typeof window.VUE_PICK_FAV2 === "function") window.VUE_PICK_FAV2(); }, 250); return; }
     if (r.id.indexOf("lgslot:") === 0) { var si = +r.id.slice(7); close(); setTimeout(function () { if (typeof window.VUE_PICK_LEAGUE_TEAM === "function") window.VUE_PICK_LEAGUE_TEAM(si); }, 250); return; }
     if (r.id === "palert" || r.id === "adhkar") {
       var st = alertState();
@@ -668,6 +678,12 @@
   function key(k) {   // true = handled here
     if (open) {
       if (k === 27 || k === 461 || k === 8) { close(); return true; }
+      if (k === 37 && rows[idx]) {
+        var rid = rows[idx].id;
+        if (rid === "favteam" && favTeam1()) { if (typeof window.VUE_CLEAR_FAV === "function") window.VUE_CLEAR_FAV(1); note("تم حذف الفريق الأول"); build(); return true; }
+        if (rid === "favteam2" && favTeam2()) { if (typeof window.VUE_CLEAR_FAV === "function") window.VUE_CLEAR_FAV(2); note("تم حذف الفريق الثاني"); build(); return true; }
+        if (rid && rid.indexOf("lgslot:") === 0) { removeSlot(+rid.slice(7)); note("تم حذف الدوري"); build(); return true; }
+      }
       if ((k === 37 || k === 39) && rows[idx] && rows[idx].id !== "saver" && rows[idx].id !== "light" && rows[idx].id !== "lgcount") { geoMove(k); return true; }
       if (k === 38 || k === 40) { geoMove(k); return true; } else if (k === 13) { act(); return true; }
       else if ((k === 37 || k === 39) && rows[idx] && rows[idx].id === "lgcount") { stepLeagueCount(k === 37 ? 1 : -1); return true; }
