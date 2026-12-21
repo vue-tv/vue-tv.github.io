@@ -703,8 +703,8 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
 /* favorite block: featured teams, logos on top. Blocks share the card height (flex) so they auto-fit and never clip. */
 #home .usport .ufx-big{justify-content:stretch!important;gap:12px!important}
 #home .usport .umb{flex:1 1 0!important;min-height:0!important;overflow:hidden!important;background:linear-gradient(90deg,rgba(229,189,121,.20),rgba(229,189,121,.06))!important;border:1px solid #e5bd7977!important;border-radius:16px!important;box-shadow:0 0 0 1px #e5bd7922 inset!important;padding:8px 12px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important}
-#home .usport .umb-row{display:flex!important;align-items:flex-start!important;justify-content:center!important;gap:18px!important;width:100%!important}
-#home .usport .umb-side{display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;flex:1 1 0!important;min-width:0!important}
+#home .usport .umb-row{display:flex!important;align-items:center!important;justify-content:center!important;gap:16px!important;width:100%!important}
+#home .usport .umb-side{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important;flex:1 1 0!important;min-width:0!important;justify-content:center!important}
 #home .usport .umb-logo-slot{flex:none!important;border-radius:50%!important;background:#ffffff14!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
 #home .usport .umb-logo{width:100%!important;height:100%!important;object-fit:contain!important}
 #home .usport .umb-name{font-weight:800!important;color:#fff8ea!important;text-shadow:0 1px 6px #0008!important;text-align:center!important;line-height:1.1!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
@@ -713,16 +713,25 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
 #home .usport .umb-dot{opacity:.5!important}
 #home .usport .umb-left{color:#f0d49a!important;font-weight:800!important}
 #home .usport .umb-chan{color:#e9eefb!important;background:#ffffff16!important;border:1px solid #ffffff2b!important;border-radius:7px!important;padding:1px 9px!important;font-weight:700!important}
-#home .usport .ufx-big.one .umb-logo-slot{width:58px!important;height:58px!important}
-#home .usport .ufx-big.one .umb-name{font-size:29px!important}
-#home .usport .ufx-big.one .umb-vs{font-size:22px!important;margin-top:18px!important}
+#home .usport .ufx-big.one .umb-logo-slot{width:50px!important;height:50px!important}
+#home .usport .ufx-big.one .umb-name{font-size:28px!important}
+#home .usport .ufx-big.one .umb-vs{font-size:22px!important}
 #home .usport .ufx-big.one .umb-meta{font-size:18px!important}
 #home .usport .ufx-big.one .umb-chan{font-size:16px!important}
-#home .usport .ufx-big.two .umb-logo-slot{width:42px!important;height:42px!important}
-#home .usport .ufx-big.two .umb-name{font-size:23px!important}
-#home .usport .ufx-big.two .umb-vs{font-size:18px!important;margin-top:11px!important}
+#home .usport .ufx-big.two .umb-logo-slot{width:40px!important;height:40px!important}
+#home .usport .ufx-big.two .umb-name{font-size:22px!important}
+#home .usport .ufx-big.two .umb-vs{font-size:18px!important}
 #home .usport .ufx-big.two .umb-meta{font-size:15px!important}
 #home .usport .ufx-big.two .umb-chan{font-size:14px!important;padding:0 7px!important}
+/* league face: 5 compact match rows that share the card height */
+#home .usport .ufx-lg{gap:7px!important}
+#home .usport .ufx-lg .um{flex:1 1 0!important;min-height:0!important;padding:6px 14px!important}
+#home .usport .ufx-lg .um .tm{font-size:19px!important;gap:8px!important}
+#home .usport .ufx-lg .um .tm .lg{width:26px!important;height:26px!important}
+#home .usport .ufx-lg .um .when{font-size:15.5px!important}
+#home .usport .ufx-lg .um .rt{gap:3px!important}
+#home .usport .ufx-lg .um.fav{background:linear-gradient(90deg,rgba(229,189,121,.22),rgba(229,189,121,.06))!important;border-color:#e5bd7988!important}
+#home .usport .ufx-lg .um.fav .tm{color:#fff6e3!important}
 #home .usport .umb-none{flex:1 1 0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:12px!important;background:rgba(255,255,255,.05)!important;border:1px dashed #ffffff2b!important;border-radius:16px!important}
 #home .usport .umb-none .umb-name{font-size:22px!important;color:#fff!important}
 #home .usport .umb-none .umb-sub{font-size:16px!important;color:#9fb0cf!important}
@@ -750,18 +759,25 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
  <div class="footer"><div class="key-hint">◀ ▶ للتنقّل <b>·</b> ▲ ▼ لتبديل الصف <b>·</b> OK للفتح <b>·</b> INFO الصلاة والطقس</div></div>
  <div id="author-signature" aria-hidden="true">تطوير وبرمجة: أحمد بن سعيد iaoili@</div>
 <style id="adhkar-css">
-#adhkar-dock{position:fixed;left:26px;top:150px;z-index:70;display:flex;flex-direction:column;gap:14px;direction:ltr}
+#adhkar-dock{position:fixed;left:26px;top:150px;z-index:70;display:flex;flex-direction:column;gap:16px;direction:ltr}
+#adhkar-dock .adk-group{position:relative;display:flex;flex-direction:column;align-items:flex-start}
 #adhkar-dock .adk-mic{position:relative;display:flex;align-items:center;height:48px;border:0;background:transparent;padding:0;cursor:pointer}
-#adhkar-dock .adk-ic{width:48px;height:48px;flex:none;border-radius:50%;background:rgba(12,18,28,.6);border:1px solid #ffffff2b;display:flex;align-items:center;justify-content:center;color:#e9c77d;z-index:2;opacity:.62;box-shadow:0 6px 18px #0005;transition:opacity .3s ease,transform .3s ease}
-#adhkar-dock .adk-mic:hover .adk-ic,#adhkar-dock .adk-mic:focus .adk-ic,#adhkar-dock .adk-mic.show .adk-ic{opacity:1}
+#adhkar-dock .adk-ic{width:48px;height:48px;flex:none;border-radius:50%;background:rgba(12,18,28,.6);border:1px solid #ffffff2b;display:flex;align-items:center;justify-content:center;color:#e9c77d;z-index:3;opacity:.62;box-shadow:0 6px 18px #0005;transition:opacity .3s ease,transform .3s ease}
+#adhkar-dock .adk-group:hover .adk-ic,#adhkar-dock .adk-group:focus-within .adk-ic,#adhkar-dock .adk-mic.show .adk-ic{opacity:1;transform:scale(1.04)}
 #adhkar-dock .adk-ic svg{width:24px;height:24px}
-#adhkar-dock .adk-bar{max-width:0;overflow:hidden;white-space:nowrap;height:40px;display:flex;align-items:center;background:rgba(12,18,28,.8);border:1px solid #ffffff20;border-left:0;border-radius:0 20px 20px 0;margin-left:-22px;padding-left:26px;opacity:0;transition:max-width .5s ease,opacity .4s ease}
+#adhkar-dock .adk-bar{position:absolute;left:34px;top:4px;max-width:0;overflow:hidden;white-space:nowrap;height:40px;display:flex;align-items:center;background:rgba(12,18,28,.8);border:1px solid #ffffff20;border-left:0;border-radius:0 20px 20px 0;padding-left:20px;opacity:0;transition:max-width .5s ease,opacity .4s ease;pointer-events:none;z-index:2}
 #adhkar-dock .adk-mic.show .adk-bar{max-width:360px;opacity:1}
-#adhkar-dock .adk-txt{font-size:18.5px;color:#f1e6c8;padding:0 18px 0 2px;direction:rtl;text-shadow:0 2px 8px #000a}
+#adhkar-dock .adk-group:hover .adk-bar{opacity:0!important;max-width:0!important}
+#adhkar-dock .adk-txt{font-size:18px;color:#f1e6c8;padding:0 16px 0 2px;direction:rtl;text-shadow:0 2px 8px #000a}
+#adhkar-dock .adk-menu{position:absolute;left:58px;top:-2px;display:flex;flex-direction:column;gap:9px;opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:6}
+#adhkar-dock .adk-group:hover .adk-menu,#adhkar-dock .adk-group:focus-within .adk-menu,#adhkar-dock .adk-group.open-menu .adk-menu{opacity:1;transform:none;pointer-events:auto}
+#adhkar-dock .adk-opt{display:flex;align-items:center;gap:10px;direction:rtl;background:rgba(12,18,28,.9);border:1px solid #ffffff22;border-radius:14px;padding:9px 18px;color:#f1e6c8;font-size:19px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px #0007}
+#adhkar-dock .adk-opt:hover,#adhkar-dock .adk-opt:focus{border-color:#e9c77d99;background:rgba(24,32,46,.96);outline:none}
+#adhkar-dock .adk-emo{font-size:21px;line-height:1}
 #adhkar-overlay{position:fixed;inset:0;z-index:240;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(2,4,8,.8);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 #adhkar-overlay.open{display:flex;animation:adkFade .35s ease}
 @keyframes adkFade{from{opacity:0}to{opacity:1}}
-#adhkar-overlay .adk-ov-tag{font-size:25px;font-weight:700;color:#0b0f17;background:linear-gradient(135deg,#f3d791,#e3b865);padding:7px 30px;border-radius:999px;box-shadow:0 8px 24px #0006}
+#adhkar-overlay .adk-ov-tag{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:700;color:#0b0f17;background:linear-gradient(135deg,#f3d791,#e3b865);padding:7px 30px;border-radius:999px;box-shadow:0 8px 24px #0006}
 #adhkar-overlay .adk-ov-card{width:min(1120px,84vw);max-height:64vh;overflow:auto;background:rgba(10,15,24,.6);border:1px solid #ffffff22;border-radius:26px;padding:34px 46px;text-align:center;box-shadow:0 30px 80px #0007}
 #adhkar-overlay .adk-ov-title{font-size:29px;font-weight:700;color:#fff;margin-bottom:20px}
 #adhkar-overlay .adk-ln{font-size:27px;line-height:2;color:#e9e2d2;margin:0 auto 10px;max-width:980px;transition:color .3s ease,text-shadow .3s ease}
@@ -770,53 +786,79 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
 @media(max-width:1500px){#adhkar-dock{top:128px;left:18px}#adhkar-overlay .adk-ln{font-size:24px}}
 </style>
 <div id="adhkar-dock">
- <button type="button" class="adk-mic" id="adk-mic-adhkar" aria-label="أذكار الصباح والمساء"><span class="adk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span><span class="adk-bar"><span class="adk-txt">للاستماع لأذكار الصباح والمساء</span></span></button>
- <button type="button" class="adk-mic" id="adk-mic-home" aria-label="تحصين المنزل"><span class="adk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span class="adk-bar"><span class="adk-txt">للاستماع لتحصين المنزل</span></span></button>
+ <div class="adk-group" id="adk-grp-adhkar">
+  <button type="button" class="adk-mic" id="adk-mic-adhkar" aria-label="أذكار الصباح والمساء"><span class="adk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></span><span class="adk-bar"><span class="adk-txt">أذكار الصباح والمساء · مرّر للاستماع</span></span></button>
+  <div class="adk-menu" role="menu" aria-label="أذكار">
+   <button type="button" class="adk-opt" data-kind="sabah" role="menuitem"><span class="adk-emo">☀️</span><span>أذكار الصباح</span></button>
+   <button type="button" class="adk-opt" data-kind="masa" role="menuitem"><span class="adk-emo">🌙</span><span>أذكار المساء</span></button>
+  </div>
+ </div>
+ <div class="adk-group" id="adk-grp-home">
+  <button type="button" class="adk-mic" id="adk-mic-home" aria-label="تحصين المنزل"><span class="adk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.3-2.9 7.6-7 8.8C7.9 18.6 5 15.3 5 11V6z"/><path d="M9.5 11.5l1.8 1.8 3.4-3.6"/></svg></span><span class="adk-bar"><span class="adk-txt">تحصين المنزل · مرّر للاستماع</span></span></button>
+  <div class="adk-menu" role="menu" aria-label="تحصين المنزل">
+   <button type="button" class="adk-opt" data-kind="home" role="menuitem"><span class="adk-emo">🛡️</span><span>تحصين المنزل</span></button>
+  </div>
+ </div>
 </div>
-<div id="adhkar-overlay" aria-hidden="true"><div class="adk-ov-tag" id="adk-ov-tag">صباح</div><div class="adk-ov-card"><div class="adk-ov-title" id="adk-ov-title"></div><div id="adk-ov-body"></div><div class="adk-ov-hint">اضغط في أي مكان لإيقاف التلاوة</div></div></div>
+<div id="adhkar-overlay" aria-hidden="true"><div class="adk-ov-tag" id="adk-ov-tag"><span id="adk-ov-emo">☀️</span><span id="adk-ov-tagtx">صباح</span></div><div class="adk-ov-card"><div class="adk-ov-title" id="adk-ov-title"></div><div id="adk-ov-body"></div><div class="adk-ov-hint">اضغط في أي مكان للإيقاف والإغلاق</div></div></div>
 <script>
 (function(){
  var dock=document.getElementById("adhkar-dock");if(!dock)return;
- var ov=document.getElementById("adhkar-overlay"),ovTag=document.getElementById("adk-ov-tag"),ovTitle=document.getElementById("adk-ov-title"),ovBody=document.getElementById("adk-ov-body");
- var m1=document.getElementById("adk-mic-adhkar"),m2=document.getElementById("adk-mic-home");
+ var ov=document.getElementById("adhkar-overlay"),ovTagTx=document.getElementById("adk-ov-tagtx"),ovEmo=document.getElementById("adk-ov-emo"),ovTitle=document.getElementById("adk-ov-title"),ovBody=document.getElementById("adk-ov-body");
+ var grpA=document.getElementById("adk-grp-adhkar"),micA=document.getElementById("adk-mic-adhkar"),micH=document.getElementById("adk-mic-home");
  var AYAH="اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ";
- var ADHKAR={title:"أذكار الصباح والمساء",lines:[
+ var SABAH={title:"أذكار الصباح",tag:"صباح",emo:"☀️",audio:"assets/adhkar/sabah.mp3",lines:[
   "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
   AYAH,
-  "قُلْ هُوَ اللَّهُ أَحَدٌ، اللَّهُ الصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
   "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
   "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+  "أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَكَلِمَةِ الْإِخْلَاصِ، وَدِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَمِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا",
   "سَيِّدُ الاسْتِغْفَارِ: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ",
-  "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
-  "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
-  "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ"
+  "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+  "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ (سبعًا)",
+  "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (مئة مرة)"
  ]};
- var HOME={title:"تحصين المنزل",lines:[
-  "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ",
+ var MASA={title:"أذكار المساء",tag:"مساء",emo:"🌙",audio:"assets/adhkar/masa.mp3",lines:[
+  "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+  AYAH,
+  "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
+  "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+  "أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَكَلِمَةِ الْإِخْلَاصِ، وَدِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَمِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا",
+  "سَيِّدُ الاسْتِغْفَارِ: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ",
+  "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ (ثلاثًا)",
+  "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ (سبعًا)",
+  "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ (مئة مرة)"
+ ]};
+ var HOME={title:"تحصين المنزل",tag:"تحصين المنزل",emo:"🛡️",audio:"assets/adhkar/home.mp3",lines:[
+  "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ (ثلاثًا)",
   "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
   AYAH,
-  "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، مِنْ شَرِّ مَا خَلَقَ، وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ، وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ",
-  "قُلْ أَعُوذُ بِرَبِّ النَّاسِ، مَلِكِ النَّاسِ، إِلَٰهِ النَّاسِ، مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",
+  "قُلْ هُوَ اللَّهُ أَحَدٌ · قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ · قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
   "«لَا تَجْعَلُوا بُيُوتَكُمْ مَقَابِرَ؛ إِنَّ الشَّيْطَانَ يَنْفِرُ مِنَ الْبَيْتِ الَّذِي تُقْرَأُ فِيهِ سُورَةُ الْبَقَرَةِ»",
   "اللَّهُمَّ احْفَظْ بَيْتِي وَأَهْلِي مِنْ كُلِّ سُوءٍ، وَأَحِطْهُمْ بِحِفْظِكَ وَرِعَايَتِكَ"
  ]};
+ var byKind={sabah:SABAH,masa:MASA,home:HOME};
  function teaser(){
   if(document.hidden||ov.classList.contains("open"))return;
   if(typeof idleSaverActive!=="undefined"&&idleSaverActive)return;
-  m1.classList.add("show");setTimeout(function(){m1.classList.remove("show")},4600);
-  setTimeout(function(){if(!ov.classList.contains("open")){m2.classList.add("show");setTimeout(function(){m2.classList.remove("show")},4600)}},2200);
+  micA.classList.add("show");setTimeout(function(){micA.classList.remove("show")},4600);
+  setTimeout(function(){if(!ov.classList.contains("open")){micH.classList.add("show");setTimeout(function(){micH.classList.remove("show")},4600)}},2200);
  }
  setTimeout(teaser,3500);setInterval(teaser,20000);
- function timeTag(){var h=new Date().getHours();return (h>=4&&h<12)?"صباح":"مساء"}
- var speech=("speechSynthesis"in window)?window.speechSynthesis:null,guard=0;
+ var speech=("speechSynthesis"in window)?window.speechSynthesis:null,audioEl=null,guard=0;
  function pickVoice(){if(!speech)return null;var vs=speech.getVoices()||[];return vs.filter(function(v){return /^ar/i.test(v.lang||"")})[0]||null}
  function highlight(i){var ls=ovBody.querySelectorAll(".adk-ln"),cur=null;for(var k=0;k<ls.length;k++){var on=k===i;ls[k].classList.toggle("on",on);if(on)cur=ls[k]}if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}}
  function doRecite(lines,g){if(!speech||g!==guard)return;try{speech.cancel()}catch(e){}var v=pickVoice();lines.forEach(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang="ar-SA";if(v)u.voice=v;u.rate=.84;u.pitch=1;u.onstart=function(){if(g===guard)highlight(i)};try{speech.speak(u)}catch(e){}})}
- function reciteOnce(lines){guard++;var g=guard;if(!speech)return;if(pickVoice()){doRecite(lines,g);return}var done=false;function go(){if(done||g!==guard)return;done=true;doRecite(lines,g)}try{speech.onvoiceschanged=go}catch(e){}setTimeout(go,600)}
- function openAdk(kind){var data=kind==="home"?HOME:ADHKAR;ovTag.textContent=kind==="home"?"تحصين المنزل":timeTag();ovTitle.textContent=data.title;ovBody.innerHTML=data.lines.map(function(t){return '<div class="adk-ln">'+t+'</div>'}).join("");ov.classList.add("open");ov.setAttribute("aria-hidden","false");if(typeof clearTimeout==="function"&&typeof idleTimer!=="undefined")try{clearTimeout(idleTimer)}catch(e){}reciteOnce(data.lines)}
- function closeAdk(){guard++;ov.classList.remove("open");ov.setAttribute("aria-hidden","true");if(speech)try{speech.cancel()}catch(e){}if(typeof resetIdle==="function")try{resetIdle()}catch(e){}}
- m1.addEventListener("click",function(e){e.stopPropagation();openAdk("adhkar")});
- m2.addEventListener("click",function(e){e.stopPropagation();openAdk("home")});
+ function reciteOnce(lines){var g=guard;if(!speech)return;if(pickVoice()){doRecite(lines,g);return}var done=false;function go(){if(done||g!==guard)return;done=true;doRecite(lines,g)}try{speech.onvoiceschanged=go}catch(e){}setTimeout(go,600)}
+ function stopAll(){guard++;if(audioEl){try{audioEl.pause()}catch(e){}audioEl=null}if(speech)try{speech.cancel()}catch(e){}}
+ function play(data){var g=guard;if(data.audio){var a=new Audio(data.audio);audioEl=a;function fb(){if(audioEl===a){audioEl=null;if(g===guard)reciteOnce(data.lines)}}a.onerror=fb;var p=a.play();if(p&&p.catch)p.catch(fb);return}reciteOnce(data.lines)}
+ function openAdk(data){stopAll();ovEmo.textContent=data.emo;ovTagTx.textContent=data.tag;ovTitle.textContent=data.title;ovBody.innerHTML=data.lines.map(function(t){return '<div class="adk-ln">'+t+'</div>'}).join("");ov.classList.add("open");ov.setAttribute("aria-hidden","false");grpA.classList.remove("open-menu");if(typeof idleTimer!=="undefined")try{clearTimeout(idleTimer)}catch(e){}play(data)}
+ function closeAdk(){stopAll();ov.classList.remove("open");ov.setAttribute("aria-hidden","true");if(typeof resetIdle==="function")try{resetIdle()}catch(e){}}
+ var opts=dock.querySelectorAll(".adk-opt");
+ for(var i=0;i<opts.length;i++){opts[i].addEventListener("click",function(e){e.stopPropagation();var k=this.getAttribute("data-kind");if(byKind[k])openAdk(byKind[k])})}
+ micA.addEventListener("click",function(e){e.stopPropagation();grpA.classList.toggle("open-menu")});
+ micH.addEventListener("click",function(e){e.stopPropagation();openAdk(HOME)});
+ document.addEventListener("click",function(e){if(grpA.classList.contains("open-menu")&&!grpA.contains(e.target))grpA.classList.remove("open-menu")});
  ov.addEventListener("click",closeAdk);
  document.addEventListener("keydown",function(e){if(ov.classList.contains("open")){var k=e.keyCode;if(k===27||k===8||k===461||k===13||k===179){closeAdk();e.preventDefault();e.stopPropagation()}}},true);
 })();
@@ -953,7 +995,8 @@ function favTeamInLeague(id){var fv=favList();for(var i=0;i<fv.length;i++)if(fv[
 function uFaces(){var a=[];if(store("usport-off-team")!==1)a.push("team");var ls=favLeagues();for(var i=0;i<ls.length;i++)a.push("lg:"+ls[i]);return a}
 function uFeaturedIdx(face,list){if(!list.length||face==="team")return -1;var tn=String(favTeamInLeague(faceLeagueId(face))||"").toLowerCase();if(!tn)return -1;var m=list[0],xs=[m.home,m.away,arabicTeam(m.home),arabicTeam(m.away)].map(function(x){return String(x||"").toLowerCase()});for(var i=0;i<xs.length;i++){if(xs[i]&&(xs[i].indexOf(tn)>=0||tn.indexOf(xs[i])>=0))return 0}return -1}
 function uSlotLeagueShort(id){if(id==="ksa.1")return"دوري روشن";return frLeagueName(id).replace(/^الدوري\s/,"").replace(/\sالسعودي$/,"")}
-function uLeagueFaceList(id){var lg=uLgList(id),tn=String(favTeamInLeague(id)||"").toLowerCase();if(!tn)return lg.slice(0,3);function hit(x){x=String(x||"").toLowerCase();return !!x&&(x.indexOf(tn)>=0||tn.indexOf(x)>=0)}var mine=lg.filter(function(m){return hit(m.home)||hit(m.away)||hit(arabicTeam(m.home))||hit(arabicTeam(m.away))}),others=lg.filter(function(m){return mine.indexOf(m)<0});return mine.concat(others).slice(0,3)}
+function uLeagueFaceList(id){return uLgList(id).slice(0,5)}
+function favInMatch(m,leagueId){var fv=favList();for(var i=0;i<fv.length;i++){if(fv[i].league!==leagueId)continue;var tn=String(fv[i].teamName||"").toLowerCase();if(!tn)continue;var xs=[m.home,m.away,arabicTeam(m.home),arabicTeam(m.away)];for(var k=0;k<xs.length;k++){var x=String(xs[k]||"").toLowerCase();if(x&&(x.indexOf(tn)>=0||tn.indexOf(x)>=0))return true}}return false}
 function uEN(){return !!(window.VUE_LANG&&VUE_LANG.get()==="en")}
 function tName(s){s=String(s||"—");return uEN()?s:arabicTeam(s)}
 function uFav2(){var f=store("general-favorite-team2");return(f&&f.teamName)?f:null}
@@ -972,17 +1015,17 @@ function uFaceEmpty(face){var id=faceLeagueId(face);if(id)return"لا توجد �
 function umSide(nm,lg){return '<span class="umt">'+(lg?'<img class="lg" src="'+lg+'" alt="">':'')+'<span>'+nm+'</span></span>'}
 function favMatch(fav,primary){if(!fav)return null;if(primary){var tl=uTeamList();if(tl&&tl.length)return tl[0]}var lg=uLgList(fav.league),tn=String(fav.teamName||"").toLowerCase();function hit(x){x=String(x||"").toLowerCase();return !!x&&(x.indexOf(tn)>=0||tn.indexOf(x)>=0)}for(var i=0;i<lg.length;i++){var m=lg[i];if(hit(m.home)||hit(m.away)||hit(arabicTeam(m.home))||hit(arabicTeam(m.away)))return m}return null}
 function umbSide(nm,lg){return '<span class="umb-side"><span class="umb-logo-slot">'+(lg?'<img class="umb-logo" src="'+lg+'" alt="">':'')+'</span><span class="umb-name">'+nm+'</span></span>'}
-function uLeft(d){var dt=new Date(d),diff=dt.getTime()-Date.now();if(isNaN(dt.getTime())||diff<=0)return"";var mins=Math.round(diff/60000),hrs=Math.floor(mins/60),days=Math.floor(hrs/24);if(uEN()){if(days>=1)return"in "+days+"d";if(hrs>=1)return"in "+hrs+"h "+(mins%60)+"m";return"in "+mins+"m"}if(days>=1)return"باقي "+ar(days)+" يوم";if(hrs>=1)return"باقي "+ar(hrs)+" س"+(mins%60?" "+ar(mins%60)+" د":"");return"باقي "+ar(mins)+" د"}
+function uLeft(d){var dt=new Date(d);if(isNaN(dt.getTime()))return"";var tp=parts(new Date()),mp=parts(dt),dd=(Date.UTC(+mp.year,+mp.month-1,+mp.day)-Date.UTC(+tp.year,+tp.month-1,+tp.day))/86400000;if(dd<0)return"";if(dd===0)return uEN()?"Today":"اليوم";if(dd===1)return uEN()?"Tomorrow":"باقي يوم";if(dd===2)return uEN()?"In 2 days":"باقي يومين";return uEN()?("In "+dd+" days"):("باقي "+ar(dd)+" أيام")}
 function umbMeta(m){var lf=uLeft(m.date),w=uWhen(m.date),c=uChanName(m.league),h="";if(lf)h+='<span class="umb-left">'+lf+'</span><span class="umb-dot">·</span>';h+='<span class="umb-when">'+w+'</span>';if(c)h+='<span class="umb-chan">'+c+'</span>';return h}
 function umBig(fav,m){if(!m)return '<div class="umb umb-none"><span class="umb-name">'+tName(fav.teamName)+'</span><span class="umb-sub">'+(uEN()?"No upcoming match":"لا توجد مباراة قادمة الآن")+'</span></div>';var hl=m.homeLogo||officialClubLogo(m.home)||"",al=m.awayLogo||officialClubLogo(m.away)||"";return '<div class="umb"><div class="umb-row">'+umbSide(tName(m.home),hl)+'<span class="umb-vs">×</span>'+umbSide(tName(m.away),al)+'</div><div class="umb-meta">'+umbMeta(m)+'</div></div>'}
 function favFaceHtml(){var f1=(typeof hasFavoriteTeam!=="undefined"&&hasFavoriteTeam)?favoriteTeam:null,f2=uFav2(),items=[];if(f1)items.push([f1,favMatch(f1,true)]);if(f2)items.push([f2,favMatch(f2,false)]);if(!items.length)return '<div class="um-empty">'+(uEN()?"Choose your favorite team in Settings ⚙":"اختر فريقك المفضّل من الإعدادات ⚙")+'</div>';var h="";for(var i=0;i<items.length;i++)h+=umBig(items[i][0],items[i][1]);if(items.length===1)h+='<div class="umb-add">'+(uEN()?"＋ Add a second favorite team from Settings":"＋ أضف فريقًا مفضّلًا ثانيًا من الإعدادات")+'</div>';return h}
 function umRow(m,fav){var home=tName(m.home),away=tName(m.away||"—"),hl=m.homeLogo||officialClubLogo(m.home)||"",al=m.awayLogo||officialClubLogo(m.away)||"";return '<div class="um'+(fav?" fav":"")+'">'+(fav?'<span class="umheart">♥</span>':'')+'<span class="tm">'+umSide(home,hl)+'<span class="vs">×</span>'+umSide(away,al)+'</span><span class="rt"><span class="when">'+uWhen(m.date)+'</span>'+uChip(m.league)+'</span></div>'}
 function renderUnifiedSport(){var box=$("ufx");if(!box)return;var FS=uFaces(),usp=$("usport"),mid=$("umid");if(FS.indexOf(sportFace)<0)sportFace=FS[0]||"team";var uoff=!FS.length;if(usp)usp.classList.toggle("usport-off",uoff);if(mid)mid.classList.toggle("umid-solo",uoff);var uhn=$("usport-hint");if(uhn)uhn.style.display=FS.length>1?"":"none";if(uoff)return;uSportDots();var face=sportFace,html="",big=(face==="team"),bigN=0;
  if(big){var _f1=(typeof hasFavoriteTeam!=="undefined"&&hasFavoriteTeam)?1:0,_f2=uFav2()?1:0;bigN=_f1+_f2;html=favFaceHtml();}
- else{var list=uFaceList(face).slice(0,3),favIdx=uFeaturedIdx(face,list);
+ else{var lid=faceLeagueId(face),list=uFaceList(face).slice(0,5);
  if(!list.length){html='<div class="um-empty">'+uFaceEmpty(face)+'</div>';}
- else {for(var i=0;i<list.length;i++)html+=umRow(list[i],i===favIdx);for(var p=list.length;p<3;p++)html+='<div class="um ph"></div>';}}
- var cls=big?("ufx ufx-big "+(bigN>=2?"two":"one")):"ufx";
+ else {for(var i=0;i<list.length;i++)html+=umRow(list[i],favInMatch(list[i],lid));for(var p=list.length;p<5;p++)html+='<div class="um ph"></div>';}}
+ var cls=big?("ufx ufx-big "+(bigN>=2?"two":"one")):"ufx ufx-lg";
  if(box.__vh!==cls+"|"+face+"|"+html){box.__vh=cls+"|"+face+"|"+html;box.className=cls;box.innerHTML=html;var lgs=box.querySelectorAll("img.lg,img.umb-logo");for(var k=0;k<lgs.length;k++)lgs[k].onerror=function(){this.style.display="none"}}}
 function uModalOpen(){var ids=["team-picker","city-picker","league-picker"];for(var i=0;i<ids.length;i++){var el=$(ids[i]);if(el&&(""+el.className).indexOf("open")!==-1)return true}return false}
 function sportRotate(){if((typeof idleSaverActive!=="undefined"&&idleSaverActive)||(typeof firstRunOpen!=="undefined"&&firstRunOpen)||uModalOpen())return;var fs=uFaces();if(fs.length<2){renderUnifiedSport();return}var i=fs.indexOf(sportFace);if(i<0)i=0;sportFace=fs[(i+1)%fs.length];renderUnifiedSport()}
