@@ -776,6 +776,11 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
 #adhkar-dock .adk-group:hover .adk-bar{opacity:0!important;max-width:0!important}
 #adhkar-dock .adk-txt{font-size:18px;color:#f1e6c8;padding:0 16px 0 2px;direction:rtl;text-shadow:0 2px 8px #000a}
 #adhkar-dock .adk-menu{position:absolute;left:58px;top:-2px;display:flex;flex-direction:column;gap:9px;opacity:0;transform:translateX(-8px);pointer-events:none;transition:opacity .28s ease,transform .28s ease;z-index:6}
+/* invisible bridge filling the gap between the mic icon and the menu, so the mouse can slide
+   straight from the icon onto the options without the hover dropping (no click needed first). */
+#adhkar-dock .adk-menu::before{content:"";position:absolute;left:-30px;top:-10px;bottom:-10px;width:36px}
+/* widen the icon's own hover catch to the right so the menu opens the instant the pointer is near. */
+#adhkar-dock .adk-mic::after{content:"";position:absolute;left:-6px;top:-8px;width:62px;bottom:-8px}
 #adhkar-dock .adk-group:hover .adk-menu,#adhkar-dock .adk-group:focus-within .adk-menu,#adhkar-dock .adk-group.open-menu .adk-menu{opacity:1;transform:none;pointer-events:auto}
 #adhkar-dock .adk-opt{display:flex;align-items:center;gap:10px;direction:rtl;background:rgba(12,18,28,.9);border:1px solid #ffffff22;border-radius:14px;padding:9px 18px;color:#f1e6c8;font-size:19px;font-weight:600;cursor:pointer;white-space:nowrap;box-shadow:0 10px 26px #0007}
 #adhkar-dock .adk-opt:hover,#adhkar-dock .adk-opt:focus{border-color:#e9c77d99;background:rgba(24,32,46,.96);outline:none}

@@ -155,7 +155,7 @@
   // On/off switches for parts of the page (news, prayer times, leagues, match) + light mode for weak devices.
   function pageMode() { return window.VUE_MODE === "sport" || /sport\.html/.test(location.pathname) ? "sport" : (window.VUE_MODE === "kids" ? "kids" : "general"); }
   var PARTS = {
-    general: [["verse", "إظهار الآية والدعاء", "مربع آية اليوم والدعاء"], ["news", "إظهار الأخبار", "مربع الأخبار"], ["prayer", "إظهار مواقيت الصلاة", "أوقات الصلاة واختيار المدينة"]],
+    general: [["verse", "إظهار الآية والدعاء", "مربع آية اليوم والدعاء"], ["news", "إظهار الأخبار", "مربع الأخبار"], ["prayer", "إظهار مواقيت الصلاة", "أوقات الصلاة واختيار المدينة"], ["sport", "إظهار بطاقة الرياضة", "مباريات الدوريات والفريق المفضّل"]],
     sport: [["match", "إظهار مباراة فريقك", "مربع المباراة القادمة"], ["leagues", "إظهار الدوريات", "مربع مباريات الدوري"], ["lnews", "إظهار أخبار الدوري", "مربع آخر أخبار الدوري"]]
   };
   function partKey(id) { return "vue-show-" + (pageMode() === "sport" ? "sport-" : "") + id; }
@@ -177,7 +177,7 @@
   // «الوضع الخفيف» was removed: cutting the soft fades made screens look like they switched off and on.
   function liteOn() { return false; }
   function applyParts() {
-    var html = document.documentElement, list = PARTS[pageMode()] || [], all = ["verse", "news", "prayer", "leagues", "match", "lnews"];
+    var html = document.documentElement, list = PARTS[pageMode()] || [], all = ["verse", "news", "prayer", "leagues", "match", "lnews", "sport"];
     all.forEach(function (id) { html.classList.remove("vue-hide-" + id); });
     list.forEach(function (p) { if (!partOn(p[0])) html.classList.add("vue-hide-" + p[0]); });
     html.classList.toggle("vue-lite-mode", liteOn());
@@ -242,6 +242,9 @@
     "html.vue-col-empty #home .umid{justify-content:center!important}" +
     "html.vue-col-empty #home .umid .ucol{display:none!important}" +
     "html.vue-col-empty #home .umid .usport{width:680px!important}" +
+    "html.vue-hide-sport #home .umid .usport{display:none!important}" +
+    "html.vue-hide-sport #home .umid{justify-content:center!important}" +
+    "html.vue-hide-sport #home .umid .ucol{align-items:center!important}" +
     "html.vue-lite-mode *,html.vue-lite-mode *::before,html.vue-lite-mode *::after{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;filter:none!important}" +
     "html.vue-lite-mode .wall{transition:opacity 1.4s ease!important}";
   document.head.appendChild(partCss);
