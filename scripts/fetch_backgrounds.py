@@ -10,7 +10,7 @@ from PIL import Image, ImageEnhance
 OUT = "assets/content/backgrounds"
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "VUE-TV backgrounds bot (https://vue-tv.github.io)"}
-WANT = 1   # one distinct, people-free landmark per country; only fills countries that have none
+WANT = 2   # up to 2 DISTINCT people-free landmarks per country (photo 2 uses Q2 — a different landmark)
 SEARCH_GAP = 1.5
 DL_GAP = 1.0
 
@@ -67,6 +67,65 @@ Q = {
  "xk": ["Prizren Kosovo", "Pristina Kosovo city", "Gazi Mehmet Pasha Mosque Prizren"],
  "ba": ["Stari Most Mostar bridge", "Sarajevo Bosnia skyline", "Gazi Husrev-beg Mosque Sarajevo"],
 }
+
+# Second, DISTINCT landmark per country (used only for photo #2, so it never repeats photo #1).
+Q2 = {
+ "ae": ["Sheikh Zayed Grand Mosque Abu Dhabi", "Louvre Abu Dhabi", "Burj Al Arab Dubai"],
+ "sa": ["Edge of the World Riyadh", "Al-Ula Hegra Saudi Arabia", "Kingdom Centre Riyadh"],
+ "bh": ["Al Fateh Grand Mosque Manama", "Qal'at al-Bahrain fort", "Bahrain Financial Harbour"],
+ "kw": ["Kuwait Towers", "Grand Mosque Kuwait City", "Liberation Tower Kuwait"],
+ "qa": ["Museum of Islamic Art Doha", "Katara Mosque Doha", "Zubarah Fort Qatar"],
+ "om": ["Sultan Qaboos Grand Mosque Muscat", "Nizwa Fort Oman", "Jebel Shams Oman"],
+ "ye": ["Shibam Hadramawt Yemen", "Dar al-Hajar Yemen", "Socotra dragon blood tree"],
+ "iq": ["Great Mosque of Samarra Malwiya", "Ziggurat of Ur", "Al-Askari Shrine Samarra"],
+ "jo": ["Wadi Rum Jordan", "Jerash Jordan ruins", "Amman Citadel Jordan"],
+ "ps": ["Church of the Nativity Bethlehem", "Old City Jerusalem walls", "Hisham's Palace Jericho"],
+ "lb": ["Baalbek temple Lebanon", "Jeita Grotto Lebanon", "Byblos Lebanon harbour"],
+ "sy": ["Krak des Chevaliers Syria", "Palmyra Syria ruins", "Aleppo Citadel Syria"],
+ "eg": ["Abu Simbel temple", "Karnak Temple Luxor", "Mosque of Muhammad Ali Cairo"],
+ "sd": ["Pyramids of Meroe Sudan", "Jebel Barkal Sudan", "Tuti Island Khartoum"],
+ "ly": ["Red Castle Tripoli Libya", "Sabratha Libya theatre", "Ghadames Libya old town"],
+ "tn": ["Sidi Bou Said Tunisia", "El Djem amphitheatre", "Carthage Tunisia ruins"],
+ "dz": ["Notre-Dame d'Afrique Algiers", "Casbah of Algiers", "Maqam Echahid Algiers"],
+ "ma": ["Hassan II Mosque Casablanca", "Koutoubia Marrakech", "Ait Benhaddou Morocco"],
+ "mr": ["Chinguetti Mauritania mosque", "Ben Amera Mauritania", "Nouakchott fish market"],
+ "so": ["Mogadishu lighthouse", "Laas Geel Somalia", "Mogadishu cathedral ruins"],
+ "dj": ["Lake Assal Djibouti", "Lake Abbe Djibouti", "Gulf of Tadjoura Djibouti"],
+ "km": ["Mount Karthala Comoros", "Old Friday Mosque Moroni", "Grande Comore beach"],
+ "tr": ["Cappadocia balloons Turkey", "Pamukkale Turkey", "Hagia Sophia Istanbul"],
+ "pk": ["Faisal Mosque Islamabad", "K2 mountain Pakistan", "Shah Jahan Mosque Thatta"],
+ "af": ["Blue Mosque Mazar-i-Sharif", "Minaret of Jam Afghanistan", "Bamyan valley Afghanistan"],
+ "ir": ["Naqsh-e Jahan Square Isfahan", "Nasir al-Mulk Mosque Shiraz", "Persepolis Iran"],
+ "bd": ["Ahsan Manzil Dhaka", "Lalbagh Fort Dhaka", "Star Mosque Dhaka"],
+ "my": ["Petronas Towers Kuala Lumpur", "Batu Caves Malaysia", "Sultan Abdul Samad Building"],
+ "id": ["Borobudur temple Indonesia", "Prambanan temple", "Istiqlal Mosque Jakarta"],
+ "ng": ["Zuma Rock Nigeria", "Abuja National Mosque Nigeria", "Olumo Rock Nigeria"],
+ "ne": ["Niger River Niamey sunset", "Niamey Grand Mosque", "Kouré giraffes Niger"],
+ "ml": ["Great Mosque of Djenne", "Bandiagara Escarpment Mali", "Timbuktu Sankore mosque"],
+ "sn": ["Great Mosque of Touba", "African Renaissance Monument Dakar", "Lac Rose Senegal"],
+ "td": ["Grand Mosque N'Djamena", "Ennedi Plateau Chad", "Zakouma Chad"],
+ "gm": ["Arch 22 Banjul", "Kunta Kinteh Island Gambia", "Tanji beach Gambia"],
+ "gn": ["Grand Mosque Conakry", "Mount Nimba Guinea", "Les Cascades Guinea"],
+ "gw": ["Bissau Cathedral", "Bijagos Islands Guinea-Bissau", "Bissau Velho old town"],
+ "sl": ["River No. 2 beach Sierra Leone", "Cotton Tree Freetown", "Tacugama Sierra Leone"],
+ "bf": ["Loropeni ruins Burkina Faso", "Grande Mosquee de Ouagadougou", "Sindou Peaks Burkina Faso"],
+ "ci": ["St Paul Cathedral Abidjan", "Abidjan Plateau skyline", "Grand-Bassam Ivory Coast"],
+ "kz": ["Bayterek Tower Astana", "Khan Shatyr Astana", "Hazrat Sultan Mosque Astana"],
+ "uz": ["Kalyan Minaret Bukhara", "Khiva Itchan Kala", "Shah-i-Zinda Samarkand"],
+ "tm": ["Turkmenbashy Ruhy Mosque", "Darvaza gas crater Turkmenistan", "Kow Ata Turkmenistan"],
+ "kg": ["Burana Tower Kyrgyzstan", "Song Kol lake Kyrgyzstan", "Ala Archa Kyrgyzstan"],
+ "tj": ["Iskanderkul lake Tajikistan", "Pamir Highway Tajikistan", "Hisor Fortress Tajikistan"],
+ "az": ["Palace of the Shirvanshahs Baku", "Heydar Aliyev Center Baku", "Gobustan Azerbaijan"],
+ "bn": ["Kampong Ayer Brunei", "Istana Nurul Iman Brunei", "Ulu Temburong Brunei"],
+ "mv": ["Maldives overwater bungalows", "Grand Friday Mosque Male", "Maldives aerial atoll"],
+ "al": ["Berat Albania old town", "Ksamil Albanian Riviera", "Gjirokaster Albania"],
+ "xk": ["Prizren Kosovo old town", "Gracanica Monastery Kosovo", "Rugova Canyon Kosovo"],
+ "ba": ["Sarajevo Bascarsija", "Kravica waterfall Bosnia", "Gazi Husrev-beg Mosque Sarajevo"],
+}
+
+def title_from_source(src):
+    base = src.rsplit("/wiki/", 1)[-1]
+    return "File:" + urllib.parse.unquote(base[5:] if base.startswith("File:") else base).replace("_", " ")
 
 # Reject non-landmark subjects: people/portraits, documents, interiors of books, generic street life.
 SKIP = re.compile(r"\b(map|flag|coat of arms|seal|logo|diagram|chart|locator|svg|icon|emblem|"
@@ -159,15 +218,21 @@ def main():
     manifest = load(f"{OUT}/countries.json")
     credits = load(f"{OUT}/countries-credits.json")
     bl = load(f"{OUT}/blocklist.json")
-    block = frozenset(bl if isinstance(bl, list) else [])
+    block = set(bl if isinstance(bl, list) else [])
+    # never reuse a photo already chosen for ANY country (keeps photo #2 different from photo #1)
+    for cc0 in credits:
+        for c in credits.get(cc0, []):
+            block.add(title_from_source(c["source"]))
+    block = frozenset(block)
     codes = sys.argv[1:] or list(Q.keys())
     added = 0
     for cc in codes:
         have = manifest.get(cc, 0)
         if have >= WANT or cc not in Q:
             continue
+        queries = Q[cc] if have == 0 else (Q2.get(cc) or Q[cc][1:] or Q[cc])
         used, cands = set(), []
-        for q in Q[cc]:
+        for q in queries:
             if len(cands) >= WANT - have: break
             try:
                 cands += pick(search(q), used, (WANT - have) - len(cands), block)
