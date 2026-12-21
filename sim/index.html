@@ -1095,7 +1095,7 @@ function favTeamInLeague(id){var fv=favList();for(var i=0;i<fv.length;i++)if(fv[
 function uFaces(){var a=[];if(store("usport-off-team")!==1)a.push("team");var ls=favLeagues();for(var i=0;i<ls.length;i++)a.push("lg:"+ls[i]);return a}
 function uFeaturedIdx(face,list){if(!list.length||face==="team")return -1;var tn=String(favTeamInLeague(faceLeagueId(face))||"").toLowerCase();if(!tn)return -1;var m=list[0],xs=[m.home,m.away,arabicTeam(m.home),arabicTeam(m.away)].map(function(x){return String(x||"").toLowerCase()});for(var i=0;i<xs.length;i++){if(xs[i]&&(xs[i].indexOf(tn)>=0||tn.indexOf(xs[i])>=0))return 0}return -1}
 function uSlotLeagueShort(id){if(id==="ksa.1")return"دوري روشن";return frLeagueName(id).replace(/^الدوري\s/,"").replace(/\sالسعودي$/,"")}
-function uLeagueFaceList(id){return uLgList(id).slice(0,5)}
+function uLeagueFaceList(id){return uLgList(id).slice(0,4)}
 function favInMatch(m,leagueId){var fv=favList();for(var i=0;i<fv.length;i++){if(fv[i].league!==leagueId)continue;var tn=String(fv[i].teamName||"").toLowerCase();if(!tn)continue;var xs=[m.home,m.away,arabicTeam(m.home),arabicTeam(m.away)];for(var k=0;k<xs.length;k++){var x=String(xs[k]||"").toLowerCase();if(x&&(x.indexOf(tn)>=0||tn.indexOf(x)>=0))return true}}return false}
 function uEN(){return !!(window.VUE_LANG&&VUE_LANG.get()==="en")}
 function tName(s){s=String(s||"—");return uEN()?s:arabicTeam(s)}
@@ -1123,9 +1123,9 @@ function favFaceHtml(){var f1=(typeof hasFavoriteTeam!=="undefined"&&hasFavorite
 function umRow(m,fav){var home=tName(m.home),away=tName(m.away||"—"),hl=m.homeLogo||officialClubLogo(m.home)||"",al=m.awayLogo||officialClubLogo(m.away)||"",ch=uChanName(m.league),meta=uWhen(m.date)+(ch?'<span class="rdot"> · </span><span class="rchan">'+ch+'</span>':"");return '<div class="um'+(fav?" fav":"")+'">'+(fav?'<span class="umheart">♥</span>':'')+'<span class="tm">'+umSide(home,hl)+'<span class="vs">×</span>'+umSide(away,al)+'</span><span class="rt"><span class="rmeta">'+meta+'</span></span></div>'}
 function renderUnifiedSport(){var box=$("ufx");if(!box)return;var FS=uFaces(),usp=$("usport"),mid=$("umid");if(FS.indexOf(sportFace)<0)sportFace=FS[0]||"team";var uoff=!FS.length;if(usp)usp.classList.toggle("usport-off",uoff);if(mid)mid.classList.toggle("umid-solo",uoff);var uhn=$("usport-hint");if(uhn)uhn.style.display=FS.length>1?"":"none";if(uoff)return;uSportDots();var face=sportFace,html="",big=(face==="team"),bigN=0;
  if(big){var _f1=(typeof hasFavoriteTeam!=="undefined"&&hasFavoriteTeam)?1:0,_f2=uFav2()?1:0;bigN=_f1+_f2;html=favFaceHtml();}
- else{var lid=faceLeagueId(face),list=uFaceList(face).slice(0,5);
+ else{var lid=faceLeagueId(face),list=uFaceList(face).slice(0,4);
  if(!list.length){html='<div class="um-empty">'+uFaceEmpty(face)+'</div>';}
- else {for(var i=0;i<list.length;i++)html+=umRow(list[i],favInMatch(list[i],lid));for(var p=list.length;p<5;p++)html+='<div class="um ph"></div>';}}
+ else {for(var i=0;i<list.length;i++)html+=umRow(list[i],favInMatch(list[i],lid));for(var p=list.length;p<4;p++)html+='<div class="um ph"></div>';}}
  var cls=big?("ufx ufx-big "+(bigN>=2?"two":"one")):"ufx ufx-lg";
  if(box.__vh!==cls+"|"+face+"|"+html){box.__vh=cls+"|"+face+"|"+html;box.className=cls;box.innerHTML=html;var lgs=box.querySelectorAll("img.lg,img.umb-logo");for(var k=0;k<lgs.length;k++)lgs[k].onerror=function(){this.style.display="none"}}}
 function uModalOpen(){var ids=["team-picker","city-picker","league-picker"];for(var i=0;i<ids.length;i++){var el=$(ids[i]);if(el&&(""+el.className).indexOf("open")!==-1)return true}return false}
