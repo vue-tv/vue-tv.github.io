@@ -12,7 +12,7 @@
     // a plain horizontal row centred at the bottom — transparent, no panel, no blur
     R + "{position:absolute!important;top:auto!important;bottom:52px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;" +
       "width:auto!important;max-width:1860px!important;height:" + (ICON + 60) + "px!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;" +
-      "gap:30px!important;padding:26px 24px 34px!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;" +
+      "gap:44px!important;padding:26px 24px 34px!important;margin:0!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;" +
       "backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;grid-template-columns:none!important;direction:rtl!important;z-index:5!important}" +
     R + "::-webkit-scrollbar{display:none}" +
     // each app: a rounded icon tile, no card border/shadow behind it
@@ -27,7 +27,7 @@
     C + " .app-mark::before," + C + " .app-mark::after{display:none!important}" +
     // app name: a VERTICAL tab tucked behind the icon; on hover/focus it slides out from the icon's side
     C + " .app-name{position:absolute!important;top:50%!important;left:100%!important;right:auto!important;bottom:auto!important;margin:0!important;" +
-      "transform:translate(-100%,-50%)!important;width:40px!important;height:" + (ICON - 6) + "px!important;max-width:none!important;" +
+      "transform:translate(-100%,-50%)!important;width:32px!important;height:" + (ICON - 6) + "px!important;max-width:none!important;" +
       "writing-mode:vertical-rl!important;text-orientation:mixed!important;" +
       "display:flex!important;align-items:center!important;justify-content:center!important;padding:12px 0!important;box-sizing:border-box!important;" +
       "overflow:hidden!important;white-space:nowrap!important;" +
@@ -37,7 +37,7 @@
     // the last two apps sit at the right edge, so their tab slides out to the LEFT (never off-screen)
     C + ":nth-child(-n+2) .app-name{left:auto!important;right:100%!important;transform:translate(100%,-50%)!important;border-left:1px solid #ffffff2b!important;border-right:0!important;border-radius:16px 0 0 16px!important}" +
     // focused app: just a little bigger, with a soft ring — cheap transform only, no lift that could clip
-    C + ".selected," + C + ":focus," + C + ":hover{transform:scale(1.14)!important;z-index:5!important}" +
+    C + ".selected," + C + ":focus," + C + ":hover{transform:scale(1.07)!important;z-index:5!important}" +
     C + ".selected .app-mark," + C + ":focus .app-mark," + C + ":hover .app-mark{box-shadow:0 0 0 3px rgba(255,255,255,.92),0 8px 20px rgba(0,0,0,.45)!important}" +
     C + ".selected .app-name," + C + ":focus .app-name," + C + ":hover .app-name{transform:translate(0,-50%)!important;opacity:1!important}" +
     "html body .all-title{display:none!important}" +
