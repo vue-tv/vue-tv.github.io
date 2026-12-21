@@ -45,4 +45,39 @@
       "font-size:15px!important;padding:3px 14px!important;opacity:.7!important;background:transparent!important;border:0!important;box-shadow:none!important;z-index:6!important;white-space:nowrap!important}";
   var st = document.createElement("style"); st.id = "vue-dock-css"; st.textContent = css;
   (document.head || document.documentElement).appendChild(st);
+
+  // Long names won't fit a single vertical tab, so shrink each name's font until it does.
+  // This only reads the hidden tabs and sets font-size on them — no layout the user sees, no flicker.
+  function fit() {
+    var row = document.getElementById("apps-row"); if (!row) return;
+    var ns = row.querySelectorAll(".app-name");
+    for (var i = 0; i < ns.length; i++) {
+      var el = ns[i];
+      el.style.setProperty("font-size", "17px", "important");
+      el.style.setProperty("letter-spacing", ".3px", "important");
+      var s = 17, guard = 0;
+      while (el.scrollHeight > el.clientHeight + 1 && s > 10 && guard < 10) {
+        s -= 1; guard += 1;
+        el.style.setProperty("font-size", s + "px", "important");
+        if (s <= 13) el.style.setProperty("letter-spacing", "0", "important");
+      }
+    }
+  }
+  var _t = 0;
+  function nudge() { clearTimeout(_t); _t = setTimeout(fit, 120); }
+  (function attach(tries) {
+    var row = document.getElementById("apps-row");
+    if (row) {
+      fit();
+      try {
+        var mo = new MutationObserver(nudge);
+        mo.observe(row, { childList: true, subtree: true });
+      } catch (e) {}
+    } else if (tries < 40) {
+      setTimeout(function () { attach(tries + 1); }, 150);
+    }
+  })(0);
+  if (document.readyState !== "loading") requestAnimationFrame(fit);
+  else document.addEventListener("DOMContentLoaded", function () { requestAnimationFrame(fit); });
+  setTimeout(fit, 500); setTimeout(fit, 1500); setTimeout(fit, 3000);
 })();
