@@ -4,6 +4,11 @@
 "artist": "Vyacheslav Argenberg",
 "license": "CC BY 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Cairo_skyline,_Nile_River,_Egypt.jpg"
+},
+{
+"artist": "Ricardo Liberato",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg"
 }
 ],
 "bh": [
@@ -11,6 +16,11 @@
 "artist": "Francisco Anzola from United States",
 "license": "CC BY 2.0",
 "source": "https://commons.wikimedia.org/wiki/File:Bahrain_World_Trade_Center_(30040380192).jpg"
+},
+{
+"artist": "Zairon",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Manama_Bahrain_Bay_01.jpg"
 }
 ],
 "jo": [
@@ -49,6 +59,11 @@
 "artist": "Radosław Botev",
 "license": "CC BY 3.0 pl",
 "source": "https://commons.wikimedia.org/wiki/File:Moroni_Friday_Mosque_Comoros.jpg"
+},
+{
+"artist": "Ikissai",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Moroni_City_Comoros.JPG"
 }
 ],
 "pk": [
@@ -68,6 +83,11 @@
 "artist": "Vmenkov",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:Astana-Ishim-River-embankment-7797.jpg"
+},
+{
+"artist": "User:Zenwort",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:20240402_120654_TouristPoliceBox_Astana-amBajterek-Turm_301dpi.jpg"
 }
 ],
 "uz": [
@@ -197,6 +217,11 @@
 "artist": "Bernard Gagnon",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:Umayyad_Mosque,_Damascus.jpg"
+},
+{
+"artist": "Dr. Ondřej Havelka (cestovatel)",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:The_Umayyad_Mosque_in_Damascus_in_the_early_evening.jpg"
 }
 ],
 "dz": [
@@ -240,9 +265,19 @@
 "artist": "Redmin",
 "license": "CC BY-SA 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque,_Bagerhat,_Bangladesh_02.jpg"
+},
+{
+"artist": "Redmin",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sixty_Dome_Mosque,_Bagerhat,_Bangladesh_02.jpg"
 }
 ],
 "ng": [
+{
+"artist": "Clara Sanchiz",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lagos_skyline.jpg"
+},
 {
 "artist": "Clara Sanchiz",
 "license": "CC BY-SA 2.0",
@@ -266,6 +301,11 @@
 "artist": "Fawaz.tairou",
 "license": "CC BY 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Gor%C3%A9e_2024_-_coucher_de_soleil_sur_Dakar_-_25.jpg"
+},
+{
+"artist": "Alweaver2",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mosque_under_Construction,_Touba,_Senegal.jpg"
 }
 ],
 "gm": [
@@ -292,6 +332,11 @@
 "artist": "Didierwiki",
 "license": "CC0",
 "source": "https://commons.wikimedia.org/wiki/File:Portail_de_Basilique_notre_Dame_de_la_Paix_de_Yamoussoukro.jpg"
+},
+{
+"artist": "Edison McCullen",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Le_Plateau_depuis_le_Pont_ADO_%E2%80%93_Abidjan.jpg"
 }
 ],
 "tj": [
@@ -311,6 +356,11 @@
 "artist": "Press Service of the President of the Republic of Azerbaijan",
 "license": "CC BY 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Baku_Botanical_Garden_13.jpg"
+},
+{
+"artist": "Press Service of the President of the Republic of Azerbaijan",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Baku_Botanical_Garden_13.jpg"
 }
 ],
 "bn": [
@@ -318,6 +368,11 @@
 "artist": "Ravi Dwivedi",
 "license": "CC BY-SA 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Jame_Asr_Hassanil_Bolkiah_Mosque.jpg"
+},
+{
+"artist": "Yu Chu Chin",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bandar_Seri_Begawan_24_December_2022_20.jpg"
 }
 ],
 "al": [
@@ -330,6 +385,135 @@
 "artist": "Justin W Flory",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:View_Of_Tirana_(208103965).jpeg"
+}
+],
+"sa": [
+{
+"artist": "Raja Ravi Varma (1848-1906)",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:1900_view_of_Masjid_al-Haram.jpg"
+},
+{
+"artist": "Mohammed Tawsif Salam",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Halaq_at_Masjid_al-Haram,_6_April_2015,_Makkah,_Saudi_Arabia.jpg"
+}
+],
+"kw": [
+{
+"artist": "Zairon",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Kuwait_City_Grand_Mosque_Exterior_South_Facade_5.jpg"
+}
+],
+"iq": [
+{
+"artist": "Lasombrasecreta",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Between_Two_Skies_%E2%80%94_Al-Shaheed_Monument,_Baghdad,_Iraq.jpg"
+}
+],
+"so": [
+{
+"artist": "AMISOM Public Information",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:2012_11_18_AMISOM_Mogadishu_Cathedral_F_(8199816654).jpg"
+},
+{
+"artist": "AMISOM Public Information",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:2013_05_22_Mogadishu_Coast_F.jpg_(8784948536).jpg"
+}
+],
+"af": [
+{
+"artist": "Hamid Reza Rahmani",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Band-e_Amir_2015.jpg"
+},
+{
+"artist": "Afghanistan Matters from Brunssum, Netherlands",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Lake_in_Band-e_Amir_National_Park,_March_2008.jpg"
+}
+],
+"ml": [
+{
+"artist": "upyernoz",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Djinguereber_Mosque,_Timbuktu.jpg"
+},
+{
+"artist": "Jeanne Menjoulet from Paris, France",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mali_-_Timbuktu,_the_oldest_of_the_two_mosques_(8441194496).jpg"
+}
+],
+"gw": [
+{
+"artist": "Axelspace Corporation",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bissau,_Guinea-Bissau.jpg"
+}
+],
+"sl": [
+{
+"artist": "Brian Harrington Spier",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Fort_Thornton_-_Freetown_-_Sierra_Leone.jpg"
+},
+{
+"artist": "Adrian Turner",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:MV_Karadeniz_Powership_Do%C4%9Fan_Bey,_Freetown,_Sierra_Leone.jpg"
+}
+],
+"kg": [
+{
+"artist": "Ninara from Helsinki, Finland",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(43713946455).jpg"
+},
+{
+"artist": "Thomas Depenbusch (Depi) from Cologne, Germany",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Issyk-Kul,_Kyrgyzstan_(6019934565).jpg"
+}
+],
+"mv": [
+{
+"artist": "Shahee Ilyas",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Male-total.jpg"
+},
+{
+"artist": "Ibrahim Asad",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Male_City_Aerial,_The_Capital_city_of_Maldives_-_panoramio.jpg"
+}
+],
+"xk": [
+{
+"artist": "Andy Mabbett",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:City_Park_-_Pristina_01.JPG"
+},
+{
+"artist": "Alchaemia",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Pristina_City_Park.jpg"
+}
+],
+"ba": [
+{
+"artist": "Ramirez HUN",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama.jpg"
+},
+{
+"artist": "Ramirez",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama_2007.jpg"
 }
 ]
 }
