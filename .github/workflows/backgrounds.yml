@@ -1,0 +1,25 @@
+name: Fetch country backgrounds (landmarks)
+on:
+  schedule:
+    - cron: "17 2 * * *"   # daily; tops each country up to 2 dim landmark photos, then idles
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  backgrounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install --quiet pillow
+      - run: python3 scripts/fetch_backgrounds.py
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- assets/content/backgrounds; then echo "no change"; exit 0; fi
+          git config user.name "vue-bg-bot"
+          git config user.email "vue-bg-bot@users.noreply.github.com"
+          git add assets/content/backgrounds
+          git commit -m "Backgrounds $(date -u +%FT%H:%M)"
+          git pull --rebase -q origin main || true
+          git push
