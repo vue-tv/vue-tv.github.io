@@ -10,7 +10,7 @@ from PIL import Image, ImageEnhance
 OUT = "assets/content/backgrounds"
 API = "https://commons.wikimedia.org/w/api.php"
 UA = {"User-Agent": "VUE-TV backgrounds bot (https://vue-tv.github.io)"}
-WANT = 2
+WANT = 1   # one distinct, people-free landmark per country; only fills countries that have none
 SEARCH_GAP = 1.5
 DL_GAP = 1.0
 
