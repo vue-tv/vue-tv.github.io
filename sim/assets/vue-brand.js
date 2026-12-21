@@ -6,7 +6,7 @@
   var AND = !!(window.IS_ANDROID_TV || window.AndroidTV), HANDLE = "iaoili", NAME = "أحمد بن سعيد";
   var css = document.createElement("style");
   css.textContent =
-    "html body #author-signature#author-signature{position:fixed!important;left:"+(AND?"46px":"22px")+"!important;bottom:"+(AND?"30px":"10px")+"!important;z-index:9!important;display:block!important;direction:rtl;text-align:right;font-family:'Thmanyah Sans',sans-serif!important;line-height:1.25!important;color:"+(AND?"rgba(232,238,250,.82)":"#fff")+"!important;font-size:inherit!important;font-weight:inherit!important;text-shadow:0 1px 4px rgba(0,0,0,.7)!important;opacity:0!important;transition:opacity 1.6s ease!important;pointer-events:auto!important;cursor:pointer}" +
+    "html body #author-signature#author-signature{position:absolute!important;left:"+(AND?"46px":"22px")+"!important;bottom:"+(AND?"30px":"10px")+"!important;z-index:9!important;display:block!important;direction:rtl;text-align:right;font-family:'Thmanyah Sans',sans-serif!important;line-height:1.25!important;color:"+(AND?"rgba(232,238,250,.82)":"#fff")+"!important;font-size:inherit!important;font-weight:inherit!important;text-shadow:0 1px 4px rgba(0,0,0,.7)!important;opacity:0!important;transition:opacity 1.6s ease!important;pointer-events:auto!important;cursor:pointer}" +
     "html body #author-signature#author-signature.vb-on{opacity:"+(AND?".9":".5")+"!important}" +
     "html body #author-signature#author-signature:hover{opacity:.9!important}" +
     "#author-signature .vb-k{display:block;font-size:12px;font-weight:500;opacity:.85}" +
