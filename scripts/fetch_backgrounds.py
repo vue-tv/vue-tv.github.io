@@ -111,10 +111,11 @@ def thumb_url(title, width):
     return ("https://upload.wikimedia.org/wikipedia/commons/thumb/"
             + h[0] + "/" + h[0:2] + "/" + q + "/" + str(width) + "px-" + q)
 
-def pick(results, used, want):
+def pick(results, used, want, block=frozenset()):
     out = []
     for title, ii in results:
         if len(out) >= want: break
+        if title in block: continue          # permanently rejected (bad/mislabeled photo)
         if SKIP.search(title): continue
         if (ii.get("mime") or "") != "image/jpeg": continue
         w, h = ii.get("width",0), ii.get("height",0)
@@ -157,6 +158,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     manifest = load(f"{OUT}/countries.json")
     credits = load(f"{OUT}/countries-credits.json")
+    bl = load(f"{OUT}/blocklist.json")
+    block = frozenset(bl if isinstance(bl, list) else [])
     codes = sys.argv[1:] or list(Q.keys())
     added = 0
     for cc in codes:
@@ -167,7 +170,7 @@ def main():
         for q in Q[cc]:
             if len(cands) >= WANT - have: break
             try:
-                cands += pick(search(q), used, (WANT - have) - len(cands))
+                cands += pick(search(q), used, (WANT - have) - len(cands), block)
             except Exception as e:
                 print(cc, "search skip", q, str(e)[:40], file=sys.stderr)
             time.sleep(SEARCH_GAP)
