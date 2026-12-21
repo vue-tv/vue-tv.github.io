@@ -13,18 +13,6 @@
 "source": "https://commons.wikimedia.org/wiki/File:Bahrain_World_Trade_Center_(30040380192).jpg"
 }
 ],
-"qa": [
-{
-"artist": "Šarūnas Burdulis from Hanover, USA",
-"license": "CC BY-SA 2.0",
-"source": "https://commons.wikimedia.org/wiki/File:Museum_of_Islamic_Art,_Doha_(42258469495).jpg"
-},
-{
-"artist": "لا روسا",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Museum_of_Islamic_Art,_Doha_00_(54).JPG"
-}
-],
 "jo": [
 {
 "artist": "Vyacheslav Argenberg",
@@ -37,11 +25,6 @@
 "artist": "Papageizichta",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:Circus_Leptis_Magna_Libya.JPG"
-},
-{
-"artist": "1st century CE Roman mosaic artist",
-"license": "Public domain",
-"source": "https://commons.wikimedia.org/wiki/File:Gladiator_mosaic_of_a_retiarius_from_Leptis_Magna_Libya_1st_century_CE.jpg"
 }
 ],
 "mr": [
@@ -52,11 +35,6 @@
 }
 ],
 "km": [
-{
-"artist": "Benomar01",
-"license": "CC BY-SA 4.0",
-"source": "https://commons.wikimedia.org/wiki/File:Homme_portant_le_kofia_comorien.jpg"
-},
 {
 "artist": "Radosław Botev",
 "license": "CC BY 3.0 pl",
@@ -73,6 +51,70 @@
 "artist": "Romero Maia",
 "license": "CC BY-SA 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_front_picture.jpg"
+}
+],
+"kz": [
+{
+"artist": "Vmenkov",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Astana-Ishim-River-embankment-7797.jpg"
+}
+],
+"uz": [
+{
+"artist": "http://veton.picq.fr",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Memorial_complex_%22Registan%22_in_Samarkand_(12).jpg"
+}
+],
+"tn": [
+{
+"artist": "weetoon66",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Kairouan,_vue_d%27ensemble.jpg"
+}
+],
+"dj": [
+{
+"artist": "Ch1pabeck",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Minaret_of_Hamoudi_Mosque_overlooking_Djibouti_City%27s_central_bus_terminal_(May_2024).jpg"
+}
+],
+"tr": [
+{
+"artist": "Jwslubbock",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bosphorus_skyline_1.jpg"
+},
+{
+"artist": "Jwslubbock",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bosphorus_skyline_2.jpg"
+}
+],
+"my": [
+{
+"artist": "Iamsantanubose",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:PUTRA_MOSQUE_ARCHITECTURE.jpg"
+},
+{
+"artist": "CEphoto, Uwe Aranas",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Putrajaya_Malaysia_Putra-Mosque-06.jpg"
+}
+],
+"id": [
+{
+"artist": "Gunawan Kartapranata",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Jakarta_Car_Free_Day.jpg"
+},
+{
+"artist": "Gunawan Kartapranata",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Jakarta_Panorama.jpg"
 }
 ]
 }
