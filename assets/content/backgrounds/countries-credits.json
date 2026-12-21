@@ -1,1 +1,78 @@
-{}
+{
+"eg": [
+{
+"artist": "Vyacheslav Argenberg",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Cairo_skyline,_Nile_River,_Egypt.jpg"
+}
+],
+"bh": [
+{
+"artist": "Francisco Anzola from United States",
+"license": "CC BY 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Bahrain_World_Trade_Center_(30040380192).jpg"
+}
+],
+"qa": [
+{
+"artist": "Šarūnas Burdulis from Hanover, USA",
+"license": "CC BY-SA 2.0",
+"source": "https://commons.wikimedia.org/wiki/File:Museum_of_Islamic_Art,_Doha_(42258469495).jpg"
+},
+{
+"artist": "لا روسا",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Museum_of_Islamic_Art,_Doha_00_(54).JPG"
+}
+],
+"jo": [
+{
+"artist": "Vyacheslav Argenberg",
+"license": "CC BY 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg"
+}
+],
+"ly": [
+{
+"artist": "Papageizichta",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Circus_Leptis_Magna_Libya.JPG"
+},
+{
+"artist": "1st century CE Roman mosaic artist",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:Gladiator_mosaic_of_a_retiarius_from_Leptis_Magna_Libya_1st_century_CE.jpg"
+}
+],
+"mr": [
+{
+"artist": "Александра Пугачевская (Alexandra Pugachevsky)",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Central_mosque_in_Nouakchott.jpg"
+}
+],
+"km": [
+{
+"artist": "Benomar01",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Homme_portant_le_kofia_comorien.jpg"
+},
+{
+"artist": "Radosław Botev",
+"license": "CC BY 3.0 pl",
+"source": "https://commons.wikimedia.org/wiki/File:Moroni_Friday_Mosque_Comoros.jpg"
+}
+],
+"pk": [
+{
+"artist": "Fassifarooq",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque,_Lahore_I.jpg"
+},
+{
+"artist": "Romero Maia",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_front_picture.jpg"
+}
+]
+}
