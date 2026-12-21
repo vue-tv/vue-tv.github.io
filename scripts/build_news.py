@@ -8,7 +8,7 @@ the chosen country, it is fresh (< 3 h) and it is serious (security / disaster /
 
 Sources are mixed: official agencies and major channels first, then the general edition, and no
 single outlet may fill the list (at most MAX_PER_SOURCE items each, interleaved)."""
-import json, re, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET, datetime, email.utils
+import json, os, re, sys, time, urllib.parse, urllib.request, xml.etree.ElementTree as ET, datetime, email.utils
 
 COUNTRIES = {  # code: (Arabic name, Google News edition)
     "sa": ("السعودية", "SA"), "kw": ("الكويت", "KW"), "ae": ("الإمارات", "AE"), "qa": ("قطر", "QA"),
@@ -17,9 +17,20 @@ COUNTRIES = {  # code: (Arabic name, Google News edition)
     # No Arabic Google News edition: built from a search on the country's place words (SEARCH_ONLY).
     "ye": ("اليمن", "EG"), "iq": ("العراق", "EG"), "sy": ("سوريا", "EG"), "ps": ("فلسطين", "EG"),
     "sd": ("السودان", "EG"), "ly": ("ليبيا", "EG"), "tn": ("تونس", "EG"), "dz": ("الجزائر", "EG"),
-    "ma": ("المغرب", "EG"), "mr": ("موريتانيا", "EG"), "so": ("الصومال", "EG"), "tr": ("تركيا", "EG"),
+    "ma": ("المغرب", "EG"), "mr": ("موريتانيا", "EG"), "so": ("الصومال", "EG"),
+    "dj": ("جيبوتي", "EG"), "km": ("جزر القمر", "EG"),
+    # Non-Arab Islamic countries (Asia, Africa, Europe) — Arabic coverage via search.
+    "tr": ("تركيا", "EG"), "ir": ("إيران", "EG"), "pk": ("باكستان", "EG"), "af": ("أفغانستان", "EG"),
+    "bd": ("بنغلاديش", "EG"), "id": ("إندونيسيا", "EG"), "my": ("ماليزيا", "EG"), "bn": ("بروناي", "EG"),
+    "mv": ("المالديف", "EG"), "az": ("أذربيجان", "EG"), "kz": ("كازاخستان", "EG"), "uz": ("أوزبكستان", "EG"),
+    "tm": ("تركمانستان", "EG"), "kg": ("قيرغيزستان", "EG"), "tj": ("طاجيكستان", "EG"), "al": ("ألبانيا", "EG"),
+    "ng": ("نيجيريا", "EG"), "ne": ("النيجر", "EG"), "ml": ("مالي", "EG"), "td": ("تشاد", "EG"),
+    "sn": ("السنغال", "EG"), "gm": ("غامبيا", "EG"), "gn": ("غينيا", "EG"), "bf": ("بوركينا فاسو", "EG"),
+    "sl": ("سيراليون", "EG"),
 }
-SEARCH_ONLY = {"ye", "iq", "sy", "ps", "sd", "ly", "tn", "dz", "ma", "mr", "so", "tr"}
+SEARCH_ONLY = {"ye", "iq", "sy", "ps", "sd", "ly", "tn", "dz", "ma", "mr", "so", "tr",
+    "dj", "km", "ir", "pk", "af", "bd", "id", "my", "bn", "mv", "az", "kz", "uz", "tm",
+    "kg", "tj", "al", "ng", "ne", "ml", "td", "sn", "gm", "gn", "bf", "sl"}
 # Official agencies and major outlets per country, asked for first.
 PREFERRED = {
     "sa": ["spa.gov.sa", "alarabiya.net", "alekhbariya.net", "okaz.com.sa", "alriyadh.com", "aawsat.com", "sabq.org", "almadina.com", "alwatan.com.sa"],
@@ -56,6 +67,19 @@ PLACES = {
     "ly": "ليبيا|ليبي|طرابلس|بنغازي|مصراتة|سبها", "tn": "تونس|تونسي|صفاقس|سوسة|القيروان",
     "dz": "الجزائر|جزائري|وهران|قسنطينة|عنابة", "ma": "المغرب|مغربي|الرباط|الدار البيضاء|مراكش|طنجة|فاس|أكادير",
     "mr": "موريتانيا|موريتاني|نواكشوط|نواذيبو", "so": "الصومال|صومالي|مقديشو|هرجيسا", "tr": "تركيا|تركي|أنقرة|إسطنبول|أردوغان",
+    "dj": "جيبوتي|جيبوتية|جمهورية جيبوتي", "km": "جزر القمر|موروني|الاتحاد القمري|القمري",
+    "ir": "إيران|إيراني|طهران|أصفهان|مشهد", "pk": "باكستان|باكستاني|إسلام آباد|كراتشي|لاهور",
+    "af": "أفغانستان|أفغاني|كابل|قندهار|طالبان", "bd": "بنغلاديش|بنغلاديشي|دكا|داكا",
+    "id": "إندونيسيا|إندونيسي|جاكرتا", "my": "ماليزيا|ماليزي|كوالالمبور",
+    "bn": "بروناي|بندر سري بكاوان", "mv": "المالديف|جزر المالديف|ماليه",
+    "az": "أذربيجان|أذربيجاني|باكو|قره باغ|ناغورنو", "kz": "كازاخستان|كازاخي|أستانا|ألماتي",
+    "uz": "أوزبكستان|أوزبكي|طشقند|سمرقند", "tm": "تركمانستان|تركماني|عشق آباد",
+    "kg": "قيرغيزستان|قيرغيزي|بيشكيك", "tj": "طاجيكستان|طاجيكي|دوشنبه",
+    "al": "ألبانيا|ألباني|تيرانا", "ng": "نيجيريا|نيجيري|أبوجا|لاغوس|لاجوس",
+    "ne": "النيجر|نيامي|النيجرية", "ml": "باماكو|جمهورية مالي|دولة مالي|مالي الأفريقية",
+    "td": "تشاد|تشادي|نجامينا|إنجامينا", "sn": "السنغال|سنغالي|داكار",
+    "gm": "غامبيا|غامبي|بانجول", "gn": "غينيا|غيني|كوناكري",
+    "bf": "بوركينا فاسو|بوركينا|واغادوغو|أوغادوغو", "sl": "سيراليون|سيراليوني|فريتاون",
 }
 # Search words for SEARCH_ONLY countries (first 4 place words).
 def place_query(code):
@@ -143,7 +167,10 @@ def main():
         if items:
             with open(f"news/{code}.json", "w", encoding="utf-8") as f:
                 json.dump({"country": code, "name": name, "updated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="minutes"), "items": items}, f, ensure_ascii=False, separators=(",", ":"))
-        index.append({"code": code, "name": name})
+        # Index lists a country only if it currently has a news file (so the TV picker never
+        # offers a dead/empty country). Rate-limited runs keep the previous file, hence this check.
+        if os.path.exists(f"news/{code}.json"):
+            index.append({"code": code, "name": name})
         print(code, len(items), "sources:", len({x["s"] for x in items}), "breaking:", len(brk), file=sys.stderr)
     with open("news/countries.json", "w", encoding="utf-8") as f:
         json.dump(index, f, ensure_ascii=False)

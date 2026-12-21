@@ -5,10 +5,33 @@
   "use strict";
   if (window.VUE_MODE === "kids" || window.VUE_MODE === "sport") return;
   var BASE = "https://vue-tv.github.io/news/", KEY = "vue-news-country", CACHE = "vue-news-cache-";
+  // Fallback list; the live list is loaded from news/countries.json (refreshed on GitHub) so new
+  // Arab/Islamic countries appear without a client update. Every country with a news file is offered.
   var COUNTRIES = [["sa", "السعودية"], ["kw", "الكويت"], ["ae", "الإمارات"], ["qa", "قطر"], ["bh", "البحرين"], ["om", "عُمان"], ["eg", "مصر"], ["jo", "الأردن"],
     ["lb", "لبنان"], ["sy", "سوريا"], ["ps", "فلسطين"], ["iq", "العراق"], ["ye", "اليمن"], ["sd", "السودان"], ["ly", "ليبيا"],
-    ["tn", "تونس"], ["dz", "الجزائر"], ["ma", "المغرب"], ["mr", "موريتانيا"], ["so", "الصومال"], ["tr", "تركيا"]];
+    ["tn", "تونس"], ["dz", "الجزائر"], ["ma", "المغرب"], ["mr", "موريتانيا"], ["so", "الصومال"], ["dj", "جيبوتي"], ["tr", "تركيا"],
+    ["ir", "إيران"], ["pk", "باكستان"], ["af", "أفغانستان"], ["bd", "بنغلاديش"], ["id", "إندونيسيا"], ["my", "ماليزيا"], ["bn", "بروناي"],
+    ["mv", "المالديف"], ["az", "أذربيجان"], ["kz", "كازاخستان"], ["uz", "أوزبكستان"], ["tm", "تركمانستان"], ["kg", "قيرغيزستان"], ["tj", "طاجيكستان"],
+    ["al", "ألبانيا"], ["ng", "نيجيريا"], ["ne", "النيجر"], ["ml", "مالي"], ["td", "تشاد"], ["sn", "السنغال"], ["gm", "غامبيا"], ["gn", "غينيا"], ["bf", "بوركينا فاسو"], ["sl", "سيراليون"]];
   var COLS = 4;
+  (function loadCountryList() {
+    try {
+      var x = new XMLHttpRequest();
+      x.open("GET", BASE + "countries.json?t=" + Math.floor(Date.now() / 3600000), true); x.timeout = 15000;
+      x.onload = function () {
+        if (x.status !== 200) return;
+        try {
+          var arr = JSON.parse(x.responseText);
+          if (arr && arr.length) {
+            var list = [];
+            for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].code && arr[i].name) list.push([String(arr[i].code), String(arr[i].name)]);
+            if (list.length) { COUNTRIES = list; if (picker) { closePicker(); openPicker(); } }
+          }
+        } catch (e) {}
+      };
+      x.send();
+    } catch (e) {}
+  })();
   var country = "sa", focused = false, picker = null, timer = null;
   try {
     country = localStorage.getItem(KEY) || "";
@@ -107,7 +130,11 @@
     for (var j = 0; j < list.length; j++) { if (list[j].className === "on") idx = j; (function (b) { b.onclick = function () { choose(b.getAttribute("data-cc")); }; })(list[j]); }
     picker = { host: host, list: list, idx: idx }; paintPicker();
   }
-  function paintPicker() { for (var i = 0; i < picker.list.length; i++) picker.list[i].classList.toggle("vn-focus", i === picker.idx); }
+  function paintPicker() {
+    for (var i = 0; i < picker.list.length; i++) picker.list[i].classList.toggle("vn-focus", i === picker.idx);
+    var cur = picker.list[picker.idx];
+    if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: "nearest" }); } catch (e) { try { cur.scrollIntoView(false); } catch (e2) {} } }
+  }
   function closePicker() { if (picker && picker.host.parentNode) picker.host.parentNode.removeChild(picker.host); picker = null; }
   // The news follows the country picked for the prayer times (the news button can still pick another one).
   function prayerCC() {
