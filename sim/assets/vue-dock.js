@@ -25,20 +25,21 @@
     C + " .system-app-icon{width:100%!important;height:100%!important;object-fit:contain!important;padding:0!important;border-radius:16px!important}" +
     C + ".youtube .app-mark," + C + ".netflix .app-mark{background:#fff!important}" +
     C + " .app-mark::before," + C + " .app-mark::after{display:none!important}" +
-    // app name: a strip tucked behind the icon; on hover/focus it slides out from the icon's RIGHT side
-    C + " .app-name{position:absolute!important;top:50%!important;left:62px!important;right:auto!important;bottom:auto!important;width:auto!important;margin:0!important;" +
-      "transform:translateY(-50%)!important;height:44px!important;line-height:44px!important;display:block!important;direction:rtl!important;" +
-      "max-width:0!important;overflow:hidden!important;white-space:nowrap!important;box-sizing:border-box!important;padding:0!important;" +
-      "background:rgba(10,16,26,.95)!important;border:1px solid #ffffff2b!important;border-left:0!important;border-radius:0 22px 22px 0!important;box-shadow:0 10px 24px #0008!important;" +
-      "font-size:18.5px!important;font-weight:700!important;text-align:right!important;text-shadow:0 2px 6px #000!important;color:#fff!important;" +
-      "opacity:0!important;z-index:1!important;pointer-events:none!important;transition:max-width .36s cubic-bezier(.22,1,.36,1),opacity .26s ease,padding .36s ease!important}" +
-    // the last two apps sit at the right edge, so their strip slides out to the LEFT (never off-screen)
-    C + ":nth-child(-n+2) .app-name{left:auto!important;right:62px!important;border-left:1px solid #ffffff2b!important;border-right:0!important;border-radius:22px 0 0 22px!important;text-align:left!important}" +
+    // app name: a VERTICAL tab tucked behind the icon; on hover/focus it slides out from the icon's side
+    C + " .app-name{position:absolute!important;top:50%!important;left:100%!important;right:auto!important;bottom:auto!important;margin:0!important;" +
+      "transform:translate(-100%,-50%)!important;width:40px!important;height:" + (ICON - 6) + "px!important;max-width:none!important;" +
+      "writing-mode:vertical-rl!important;text-orientation:mixed!important;" +
+      "display:flex!important;align-items:center!important;justify-content:center!important;padding:12px 0!important;box-sizing:border-box!important;" +
+      "overflow:hidden!important;white-space:nowrap!important;" +
+      "background:rgba(10,16,26,.95)!important;border:1px solid #ffffff2b!important;border-left:0!important;border-radius:0 16px 16px 0!important;box-shadow:0 10px 24px #0008!important;" +
+      "font-size:17px!important;font-weight:700!important;letter-spacing:.3px!important;text-align:center!important;text-shadow:0 2px 6px #000!important;color:#fff!important;" +
+      "opacity:0!important;z-index:1!important;pointer-events:none!important;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s ease!important}" +
+    // the last two apps sit at the right edge, so their tab slides out to the LEFT (never off-screen)
+    C + ":nth-child(-n+2) .app-name{left:auto!important;right:100%!important;transform:translate(100%,-50%)!important;border-left:1px solid #ffffff2b!important;border-right:0!important;border-radius:16px 0 0 16px!important}" +
     // focused app: just a little bigger, with a soft ring — cheap transform only, no lift that could clip
     C + ".selected," + C + ":focus," + C + ":hover{transform:scale(1.14)!important;z-index:5!important}" +
     C + ".selected .app-mark," + C + ":focus .app-mark," + C + ":hover .app-mark{box-shadow:0 0 0 3px rgba(255,255,255,.92),0 8px 20px rgba(0,0,0,.45)!important}" +
-    C + ".selected .app-name," + C + ":focus .app-name," + C + ":hover .app-name{max-width:240px!important;opacity:1!important;padding:0 20px 0 74px!important}" +
-    C + ":nth-child(-n+2).selected .app-name," + C + ":nth-child(-n+2):focus .app-name," + C + ":nth-child(-n+2):hover .app-name{padding:0 74px 0 20px!important}" +
+    C + ".selected .app-name," + C + ":focus .app-name," + C + ":hover .app-name{transform:translate(0,-50%)!important;opacity:1!important}" +
     "html body .all-title{display:none!important}" +
     "html body #app-hold-hint{position:absolute!important;top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;" +
       "font-size:15px!important;padding:3px 14px!important;opacity:.7!important;background:transparent!important;border:0!important;box-shadow:none!important;z-index:6!important;white-space:nowrap!important}";
