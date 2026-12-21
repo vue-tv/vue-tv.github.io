@@ -776,7 +776,7 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
 #adhkar-dock{position:fixed;left:26px;top:150px;z-index:70;display:flex;flex-direction:column;gap:16px;direction:ltr}
 #adhkar-dock .adk-group{position:relative;display:flex;flex-direction:column;align-items:flex-start}
 #adhkar-dock .adk-mic{position:relative;display:flex;align-items:center;height:48px;border:0;background:transparent;padding:0;cursor:pointer}
-#adhkar-dock .adk-ic{width:48px;height:48px;flex:none;border-radius:50%;background:rgba(12,18,28,.6);border:1px solid #ffffff2b;display:flex;align-items:center;justify-content:center;color:#e9c77d;z-index:3;opacity:.62;box-shadow:0 6px 18px #0005;transition:opacity .3s ease,transform .3s ease}
+#adhkar-dock .adk-ic{width:48px;height:48px;flex:none;border-radius:50%;background:rgba(12,18,28,.6);border:1px solid #ffffff2b;display:flex;align-items:center;justify-content:center;color:#e9c77d;z-index:3;opacity:.62;box-shadow:0 6px 18px #0005;transform-origin:left center;transition:opacity .3s ease,transform .3s ease}
 #adhkar-dock .adk-group:hover .adk-ic,#adhkar-dock .adk-group:focus-within .adk-ic,#adhkar-dock .adk-mic.show .adk-ic{opacity:1;transform:scale(1.04)}
 #adhkar-dock .adk-ic svg{width:24px;height:24px}
 #adhkar-dock .adk-bar{position:absolute;left:34px;top:4px;max-width:0;overflow:hidden;white-space:nowrap;height:40px;display:flex;align-items:center;background:rgba(12,18,28,.8);border:1px solid #ffffff20;border-left:0;border-radius:0 20px 20px 0;padding-left:20px;opacity:0;transition:max-width .5s ease,opacity .4s ease;pointer-events:none;z-index:2}
@@ -805,7 +805,7 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
 #adhkar-overlay .adk-ov-close{margin:22px auto 4px;display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:#0b0f17;background:linear-gradient(135deg,#f3d791,#e3b865);border:none;border-radius:999px;padding:11px 34px;cursor:pointer;box-shadow:0 8px 22px #0006;transition:transform .15s ease,box-shadow .15s ease}
 #adhkar-overlay .adk-ov-close:hover,#adhkar-overlay .adk-ov-close:focus{transform:translateY(-2px);box-shadow:0 12px 28px #0007;outline:2px solid #fff6e3}
 #adhkar-overlay .adk-ov-hint{margin-top:10px;font-size:17px;color:#ffffff8c}
-@media(max-width:1500px){#adhkar-dock{top:128px;left:18px}#adhkar-overlay .adk-ln{font-size:24px}}
+@media(max-width:1500px){#adhkar-overlay .adk-ln{font-size:24px}}
 </style>
 <div id="adhkar-dock">
  <div class="adk-group" id="adk-grp-adhkar">
