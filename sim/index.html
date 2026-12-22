@@ -4,11 +4,11 @@
 <meta charset="utf-8"><title>VUE</title>
 <meta name="viewport" content="width=1920,height=1080,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#111821">
-<meta name="vue-app-version" content="1.60.21"><meta name="vue-platform" content="lgWebOS">
+<meta name="vue-app-version" content="1.60.24"><meta name="vue-platform" content="lgWebOS">
 <script>window.addEventListener("keydown",function(e){if(!window.firstRunOpen||typeof window.handleFirstRunKey!=="function")return;function op(id){var el=document.getElementById(id);return!!el&&el.className.indexOf("open")>=0}if(op("city-picker")||op("team-picker")||op("app-actions")||op("league-picker"))return;window.handleFirstRunKey(e,e.keyCode||e.which);if(e.stopImmediatePropagation)e.stopImmediatePropagation();},true);</script>
 <script type="text/javascript" src="webOSTVjs-1.2.13/webOSTV.js"></script>
 <script src="extra-apps.js"></script>
-<script src="assets/vue-leagues.js"></script><script src="assets/vue-lang.js"></script><script src="assets/vue-frame.js"></script><script src="assets/vue-dock.js?v=202612211427"></script><script src="assets/vue-quran.js"></script>
+<script src="assets/vue-leagues.js"></script><script src="assets/vue-lang.js"></script><script src="assets/vue-frame.js"></script><script src="assets/vue-dock.js?v=202612221914"></script><script src="assets/vue-quran.js"></script>
 <script src="assets/vue-selfheal.js"></script><script src="assets/vue-settings.js"></script><script src="assets/vue-webos-home.js"></script><script src="assets/vue-modes.js"></script><script src="assets/vue-kids.js"></script>
 <script src="assets/quote-typography.js"></script>
 <script src="assets/league-teams.js"></script>
@@ -941,6 +941,28 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
   "بسم الله الرحمن الرحيم",
   "الحمد لله رب العالمين، الرحمن الرحيم، مالك يوم الدين، إياك نعبد وإياك نستعين، اهدنا الصراط المستقيم، صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين"
  ]};
+ // VUE Car only: the "home protection" button becomes the travel supplication (دعاء ركوب السيارة أو السفر).
+ var TRAVEL={title:"دعاء ركوب السيارة أو السفر",tag:"دعاء ركوب السيارة أو السفر",emo:"🧳",audio:"assets/adhkar/travel-dua.mp3",lines:[
+  "الله أكبر، الله أكبر، الله أكبر",
+  "سبحان الذي سخّر لنا هذا وما كنّا له مقرنين، وإنّا إلى ربّنا لمنقلبون",
+  "اللهم إنّا نسألك في سفرنا هذا البرّ والتقوى، ومن العمل ما ترضى",
+  "اللهم هوّن علينا سفرنا هذا، واطوِ عنّا بُعده",
+  "اللهم أنت الصاحب في السفر، والخليفة في الأهل",
+  "اللهم إنّي أعوذ بك من وعثاء السفر، وكآبة المنظر، وسوء المنقلب في المال والأهل والولد",
+  "آيبون تائبون عابدون لربّنا حامدون"
+ ]};
+ if(window.VUE_CAR){
+  RUQYAH=TRAVEL;
+  var _gh=document.getElementById("adk-grp-home");
+  if(_gh){
+   var _mic=document.getElementById("adk-mic-home");if(_mic)_mic.setAttribute("aria-label","دعاء ركوب السيارة أو السفر");
+   var _emo=_gh.querySelector(".adk-ic-emo");if(_emo)_emo.textContent="🧳";
+   var _txt=_gh.querySelector(".adk-txt");if(_txt)_txt.textContent="دعاء ركوب السيارة أو السفر · مرّر للاستماع";
+   var _menu=_gh.querySelector(".adk-menu");if(_menu)_menu.setAttribute("aria-label","دعاء ركوب السيارة أو السفر");
+   var _opt=_gh.querySelector('.adk-opt[data-kind="ruqyah"]');
+   if(_opt){var _oe=_opt.querySelector(".adk-emo");if(_oe)_oe.textContent="🧳";var _os=_opt.querySelector("span:last-child");if(_os)_os.textContent="دعاء ركوب السيارة أو السفر";}
+  }
+ }
  var byKind={sabah:SABAH,masa:MASA,ruqyah:RUQYAH};
  function teaser(){
   if(document.hidden||ov.classList.contains("open"))return;
@@ -974,6 +996,8 @@ html body #idle-saver.open .idle-saver-stack{animation:vsDrift 180s ease-in-out 
   if(sc&&(k===40||k===34)){sc.scrollTop+=(k===34?sc.clientHeight*0.9:140);e.preventDefault();e.stopPropagation();return}
   if(k===37||k===39){e.preventDefault();e.stopPropagation()}
  },true);
+ // VUE Car: auto-play the travel supplication ~2 min after the car (app) starts, only if enabled in Settings (off by default).
+ if(window.VUE_CAR){try{setTimeout(function(){try{if(localStorage.getItem("vue-car-travel-auto")==="1"&&!ov.classList.contains("open"))openAdk(RUQYAH)}catch(e){}},120000)}catch(e){}}
 })();
 </script>
 <section id="kids-view" aria-label="عالم الأطفال"></section><script>if(window.VUE_KIDS_BUILD)window.VUE_KIDS_BUILD()</script>
@@ -1460,7 +1484,7 @@ setInterval(vueTick,1000);setInterval(loadW,1800000);setInterval(loadT,3600000);
   }, 4000);
 })();
 </script>
-<script src="assets/vue-brand.js?v=202612211440"></script>
+<script src="assets/vue-brand.js?v=202612221914"></script>
 <script id="vue-webos-keepalive">
 /* LG webOS shows its black clock when an app sits idle without playing media. After 40 s with no
    key press VUE starts a tiny, silent 2-fps video (hidden), shown full screen behind VUE's own saver,

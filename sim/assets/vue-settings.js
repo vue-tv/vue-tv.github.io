@@ -548,6 +548,7 @@
       { id: "lang", t: "اللغة · Language", s: (window.VUE_LANG && VUE_LANG.get() === "en") ? "English · اضغط للعربي" : "العربية · Press for English", sw: !!(window.VUE_LANG && VUE_LANG.get() === "en") },
       { id: "digits", t: "أرقام إنجليزية 123", s: latinDigits() ? "مفعّل · الأرقام تظهر 123" : "الأرقام الحين عربية ١٢٣ · فعّلها عشان تصير 123", sw: latinDigits() },
       HAS_LIGHT ? { id: "light", t: "إضاءة الشاشة", s: "للقيادة في الليل · المس الدرجة أو استخدم الأسهم ◀ ▶", seg: lightLevel() } : null,
+      window.VUE_CAR ? { id: "travelauto", t: "دعاء ركوب السيارة أو السفر تلقائياً 🧳", s: get("vue-car-travel-auto", "0") === "1" ? "مفعّل · يشتغل تلقائيًا بعد دقيقتين من تشغيل السيارة" : "مطفأ · فعّله عشان يشتغل تلقائيًا بعد دقيقتين من تشغيل السيارة", sw: get("vue-car-travel-auto", "0") === "1" } : null,
       ANDROID && call("hasDisabledLauncher") ? { id: "restore", t: "رجّع واجهة الجهاز (PatchWall)", s: "يرجّع واجهات الجهاز اللي وقفناها مثل ما كانت" } : null,
       window.VUE_CAR ? null : { id: "hiddenApps", t: "التطبيقات المخفية", s: hiddenApps().length ? hiddenApps().length + " مخفي من VUE · اضغط عشان ترجّعها" : "ما فيه · اضغط مطوّلًا OK على تطبيق عشان تخفيه" },
       window.VUE_FRAME ? { id: "frame", t: "شاشة التوقف: برواز 🖼", s: window.VUE_FRAME.conf().on ? "مفعّل · غيّر الصورة والإضافات" : "لوحة أو صورك ببرواز بدل شاشة التوقف العادية" } : null,
@@ -584,6 +585,7 @@
     if (r.id === "close") { close(); return; }
     if (r.id === "lang") { if (window.VUE_LANG) VUE_LANG.set(VUE_LANG.get() === "en" ? "ar" : "en"); return; }
     if (r.id === "digits") { set("vue-digits", latinDigits() ? "ar" : "latin"); applyDigits(); build(); return; }
+    if (r.id === "travelauto") { set("vue-car-travel-auto", get("vue-car-travel-auto", "0") === "1" ? "0" : "1"); build(); return; }
     if (r.id === "frame") { view = "frame"; idx = 0; note(""); build(); return; }
     if (r.id.indexOf("vf-") === 0 && window.VUE_FRAME) {
       var F = window.VUE_FRAME, fc = F.conf();
