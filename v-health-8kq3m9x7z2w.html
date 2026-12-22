@@ -100,6 +100,9 @@ fetch("updates.json",{cache:"no-store"}).then(function(r){return r.json();}).the
   <div class="section-title"><span class="bar"></span> التعافي الذاتي (أصلح نفسه تلقائيًا)</div>
   <div class="grid" id="g-heal"></div>
 
+  <div class="section-title"><span class="bar"></span> حسب النسخة والمنصّة</div>
+  <div class="grid" id="g-ver"></div>
+
   <div class="foot">
     المصدر: عدّاد مجهول على <code>abacus.jasoncameron.dev</code> · النطاق <code>vuetv-live-9x7k</code><br>
     الأعمدة: <b style="color:var(--warn)">اليوم</b> · <b style="color:#cfe3ff">آخر ٧ أيام</b> · <b style="color:var(--mut)">الإجمالي</b>
@@ -144,10 +147,42 @@ function renderGroup(id,list){
   var el=document.getElementById(id);
   return Promise.all(list.map(function(m){return metric(m[0]).then(function(d){return card(m,d);});})).then(function(h){el.innerHTML=h.join("");});
 }
+// ---- per-version / per-platform breakdown (tagged beacons from vue-selfheal.js) ----
+var PLATS=[
+  ["androidTv","tv","📺","تلفزيون أندرويد"],
+  ["androidCar","car","🚗","السيارة (Car)"],
+  ["lgWebOS","webos","📺","LG webOS"],
+  ["androidTest","test","🧪","التجريبية"]
+];
+var HEAL_KEYS=["heal-blank","heal-stuck","heal-storm","heal-reload","heal-safemode"];
+var UPDATES=null;
+function verKeyOf(v){return String(v||"").replace(/[^0-9.]/g,"").replace(/\./g,"-")||"na";}
+function renderVersions(){
+  var el=document.getElementById("g-ver"); if(!el) return Promise.resolve();
+  var pf=UPDATES&&UPDATES.platforms;
+  if(!pf){el.innerHTML='<div class="row"><div class="name"><small>تعذّر قراءة الإصدارات من updates.json</small></div></div>';return Promise.resolve();}
+  return Promise.all(PLATS.map(function(P){
+    var rel=pf[P[0]]; if(!rel||!rel.version) return "";
+    var tag=P[1]+"-"+verKeyOf(rel.version);
+    return Promise.all([GET("boot-"+tag),GET("err-js-"+tag)].concat(HEAL_KEYS.map(function(h){return GET(h+"-"+tag);}))).then(function(v){
+      var boot=v[0],err=v[1],heal=v.slice(2).reduce(function(a,b){return a+b;},0);
+      return '<div class="row '+(err>0||heal>0?"heal":"good")+'">'
+        +'<div class="ico">'+P[2]+'</div>'
+        +'<div class="name"><b>'+P[3]+' · '+rel.version+'</b><small>إجمالي منذ إصدار هذه النسخة</small></div>'
+        +'<div class="nums">'
+          +'<div class="num"><div class="v">'+boot+'</div><div class="l">فتحات</div></div>'
+          +'<div class="num"><div class="v" style="'+(err>0?"color:#ff8a8a":"")+'">'+err+'</div><div class="l">أخطاء</div></div>'
+          +'<div class="num"><div class="v" style="'+(heal>0?"color:#f0ca7b":"")+'">'+heal+'</div><div class="l">تعافٍ</div></div>'
+        +'</div></div>';
+    });
+  })).then(function(h){el.innerHTML=h.filter(Boolean).join("")||'<div class="row"><div class="name"><small>لا توجد بيانات موسومة بعد (تظهر بعد تشغيل النسخ الجديدة)</small></div></div>';});
+}
 function refresh(){
   document.getElementById("sp").style.display="inline-block";
-  Promise.all([renderGroup("g-use",METRICS.use),renderGroup("g-net",METRICS.net),renderGroup("g-err",METRICS.err),renderGroup("g-heal",METRICS.heal)])
-  .then(function(){var d=new Date();document.getElementById("upd").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);document.getElementById("sp").style.display="none";});
+  var upd=UPDATES?Promise.resolve():fetch("updates.json",{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){UPDATES=j;}).catch(function(){});
+  upd.then(function(){
+    return Promise.all([renderGroup("g-use",METRICS.use),renderGroup("g-net",METRICS.net),renderGroup("g-err",METRICS.err),renderGroup("g-heal",METRICS.heal),renderVersions()]);
+  }).then(function(){var d=new Date();document.getElementById("upd").textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);document.getElementById("sp").style.display="none";});
 }
 refresh();
 setInterval(refresh,60000);

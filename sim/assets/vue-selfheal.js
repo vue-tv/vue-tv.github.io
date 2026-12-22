@@ -13,6 +13,10 @@
          personal data (no name, no location, no device id). Fire-and-forget
          image beacons to a public counter; the dashboard reads the totals. ---- */
   var PULSE_NS = "vuetv-live-9x7k", PULSE_BASE = "https://abacus.jasoncameron.dev/hit/" + PULSE_NS + "/";
+  // Platform + app-version tags, so the dashboard can tell which build a boot/error/heal came from.
+  function _plat() { try { if (W.VUE_CAR) return "car"; if (W.VUE_TEST) return "test"; var pm = D.querySelector('meta[name="vue-platform"]'), p = pm ? (pm.getAttribute("content") || "") : ""; if (/webos/i.test(p)) return "webos"; if (W.IS_ANDROID_TV) return "tv"; return (p || "tv").toLowerCase().replace(/[^a-z0-9]/g, "") || "tv"; } catch (e) { return "tv"; } }
+  function _ver() { try { var v = ""; if (W.AndroidTV && typeof W.AndroidTV.getVUEAppVersion === "function") { try { v = String(W.AndroidTV.getVUEAppVersion() || ""); } catch (e) {} } if (!v) { var m = D.querySelector('meta[name="vue-app-version"]'); v = m ? String(m.getAttribute("content") || "") : ""; } v = v.replace(/[^0-9.]/g, ""); return v ? v.replace(/\./g, "-") : "na"; } catch (e) { return "na"; } }
+  var PLAT = _plat(), VERK = _ver();
   function ymd() { var d = new Date(); return "" + d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2); }
   function pulseThrottle(key, ms) {
     try { var m = JSON.parse(W.localStorage.getItem("vue-pulse") || "{}") || {}, t = now(); if (m[key] && t - m[key] < ms) return false; m[key] = t; W.localStorage.setItem("vue-pulse", JSON.stringify(m)); return true; } catch (e) { return true; }
@@ -23,6 +27,7 @@
       if (W.navigator && W.navigator.onLine === false) return;
       if (!pulseThrottle(type, 3600000)) return;   // at most once per hour per device per type
       beacon(type); beacon(type + "-" + ymd());
+      beacon(type + "-" + PLAT); beacon(type + "-" + PLAT + "-" + VERK);
     } catch (e) {}
   }
   function healKey(r) { return r === "blank-ui" ? "heal-blank" : r === "error-storm" ? "heal-storm" : r === "clock-stuck" ? "heal-stuck" : "heal-reload"; }
@@ -146,7 +151,7 @@
   try {
     if (!sessionStorage.getItem("vue-booted")) {
       sessionStorage.setItem("vue-booted", "1");
-      setTimeout(function () { try { if (!(W.navigator && W.navigator.onLine === false)) { beacon("boot"); beacon("boot-" + ymd()); } } catch (e) {} }, 8000);
+      setTimeout(function () { try { if (!(W.navigator && W.navigator.onLine === false)) { beacon("boot"); beacon("boot-" + ymd()); beacon("boot-" + PLAT); beacon("boot-" + PLAT + "-" + VERK); } } catch (e) {} }, 8000);
     }
   } catch (e) {}
 
