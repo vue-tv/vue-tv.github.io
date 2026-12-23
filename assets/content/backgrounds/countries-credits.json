@@ -28,6 +28,11 @@
 "artist": "Vyacheslav Argenberg",
 "license": "CC BY 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Al-Khazneh_(The_Treasury)_2,_Petra,_Jordan.jpg"
+},
+{
+"artist": "Bernard Gagnon",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Wadi_Rum_01.jpg"
 }
 ],
 "ly": [
@@ -102,6 +107,11 @@
 "artist": "weetoon66",
 "license": "CC BY-SA 2.0",
 "source": "https://commons.wikimedia.org/wiki/File:Grande_Mosqu%C3%A9e_de_Kairouan,_vue_d%27ensemble.jpg"
+},
+{
+"artist": "Agnieszka Wolska",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Amphitheater_at_El_Djem.jpg"
 }
 ],
 "dj": [
@@ -133,6 +143,11 @@
 "artist": "Iamsantanubose",
 "license": "CC BY-SA 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:PUTRA_MOSQUE_ARCHITECTURE.jpg"
+},
+{
+"artist": "Wikimedia Commons",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:20190822_Sultan_Abdul_Samad_Building-10.jpg"
 }
 ],
 "id": [
@@ -320,6 +335,11 @@
 "artist": "Artur Rumpel",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:Grand_Mosque_of_Bobo-Dioulasso_1968_(1_von_2).jpg"
+},
+{
+"artist": "This Photo was taken by croucrou / Sylvain Crouzillat\nCette Photo a été prise par croucrou / Sylvain Crouzillat\nMore pic",
+"license": "CC BY-SA 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Burkina_20110120_164655.jpg"
 }
 ],
 "ci": [
@@ -418,6 +438,11 @@
 "artist": "upyernoz",
 "license": "CC BY 2.0",
 "source": "https://commons.wikimedia.org/wiki/File:Djinguereber_Mosque,_Timbuktu.jpg"
+},
+{
+"artist": "Anne and David",
+"license": "Public domain",
+"source": "https://commons.wikimedia.org/wiki/File:2007_Sankore_Mosque_Timbuktu_01.jpg"
 }
 ],
 "gw": [
@@ -480,6 +505,11 @@
 "artist": "Ramirez HUN",
 "license": "CC BY-SA 3.0",
 "source": "https://commons.wikimedia.org/wiki/File:Mostar_Old_Town_Panorama.jpg"
+},
+{
+"artist": "I would appreciate being notified if you use my work outside Wikimedia.\nMore of my work can be found in my personal gall",
+"license": "CC BY 3.0",
+"source": "https://commons.wikimedia.org/wiki/File:Sarajevo,_Ba%C5%A1%C4%8Dar%C5%A1ija,_kopce.jpg"
 }
 ],
 "ps": [
@@ -487,6 +517,11 @@
 "artist": "Godot13",
 "license": "CC BY-SA 4.0",
 "source": "https://commons.wikimedia.org/wiki/File:Jerusalem-2013(2)-Temple_Mount-Dome_of_the_Rock_(SE_exposure).jpg"
+},
+{
+"artist": "Iyad Njoum",
+"license": "CC0",
+"source": "https://commons.wikimedia.org/wiki/File:Hisham%27s_Palace_of_Jericho.jpg"
 }
 ],
 "so": [
@@ -535,6 +570,18 @@
 "artist": "Juris Paiders",
 "license": "CC BY 2.0",
 "source": "https://commons.wikimedia.org/wiki/File:Ashgabat_monument_of_neutrality_IMG_5906_(26044793751).jpg"
+}
+],
+"sa": [
+{
+"artist": "Unknown authorUnknown author",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:King_Abdullah_Financial_District_(KAFD),_Riyadh,_Saudi_Arabia,_2026.jpg"
+},
+{
+"artist": "B.alotaby",
+"license": "CC BY-SA 4.0",
+"source": "https://commons.wikimedia.org/wiki/File:Riyadh_North_Skyline_.jpg"
 }
 ]
 }
