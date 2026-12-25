@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T20:02:09Z",
+  "updated": "2026-12-25T20:45:45Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.58",
+      "version": "1.65.59",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "d0ee67cd8d625ba9e48777f5f316aa704e452ad6c87b00e83c48bf33bfba00c8",
-      "versionCode": 350,
-      "note": "بطاقتا الفريقين بشعارين (فريق × خصم) + تنقّل عمودي + إيقاف ومضة فيديو الخلفية + أذكار شاشة التوقّف تظهر كاملة"
+      "sha256": "720cc7c8c2b9bb446016969f023843a59735c8ca34080fa9586c04000730aa23",
+      "versionCode": 351,
+      "note": "إصلاح الومضة وانهيار اختيار الفريق (قتل عارض WebView) + شعار الخصم وتعريب اسمه على بطاقتي الفريقين"
     }
   }
 }
