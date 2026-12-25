@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T16:39:32Z",
+  "updated": "2026-12-25T16:55:43Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.50",
+      "version": "1.65.51",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "677f965da0ec56a77f2238c3a584e052fec9ee145b7afa643faf78cdeb165862",
-      "versionCode": 342,
-      "note": "إصلاح جذري: أيقونات الأذكار والمواقيت صارت تتحدّد (كان شريط الأخبار يخطف التنقّل) · منع تكبير/تحطّم الأرقام الإنجليزية على مستوى المحرّك"
+      "sha256": "4b60016f2c8ef028baa5e2ab788c4b4a65e069f03cc95027719f50355621dda2",
+      "versionCode": 343,
+      "note": "أذكار الصباح/المساء: قائمة اختيار تعمل على الجهاز والخروج منها سليم · تحديد المواقيت صار صندوقاً كاملاً"
     }
   }
 }
