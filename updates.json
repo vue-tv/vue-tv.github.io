@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T13:53:32Z",
+  "updated": "2026-12-25T13:56:13Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.45",
+      "version": "1.65.46",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "921f2ac2777c5696b1a585aafbf1b8803a725680843d7faf69b8914cfaafbfec",
-      "versionCode": 337,
-      "note": "أذكار بأيقونات جديدة كأيقونات النظام (تحديد أزرق، تقبل الماوس) + مواقيت أصغر + شاشة توقف محدّثة"
+      "sha256": "6edb83eb4c50835dd9d619f06cbc0a012f40cbe55c1322fea5f944e6b6fd41d8",
+      "versionCode": 338,
+      "note": "شاشة توقف أخف: الساعة فوق، فراغ في الوسط، المواقيت والأدعية أسفل"
     }
   }
 }
