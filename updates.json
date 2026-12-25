@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T19:04:05Z",
+  "updated": "2026-12-25T20:02:09Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.57",
+      "version": "1.65.58",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "cebc1832201960c35177ac1a5d2e1bf1a8f6c19a973b6b9cfc3fa13d6ba5695a",
-      "versionCode": 349,
-      "note": "بطاقتا الفريقين المفضّلين: شعار + الخصم القادم + عدّاد «باقي يوم/يومين» + التاريخ + القناة · الدوريات تُشتق من الفريقين"
+      "sha256": "d0ee67cd8d625ba9e48777f5f316aa704e452ad6c87b00e83c48bf33bfba00c8",
+      "versionCode": 350,
+      "note": "بطاقتا الفريقين بشعارين (فريق × خصم) + تنقّل عمودي + إيقاف ومضة فيديو الخلفية + أذكار شاشة التوقّف تظهر كاملة"
     }
   }
 }
