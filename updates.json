@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T18:36:25Z",
+  "updated": "2026-12-25T18:52:40Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.55",
+      "version": "1.65.56",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "7b5f6758b4124e3dbeb5c7827015ce07a5434b6fd18e7959bf75caac9c787370",
-      "versionCode": 347,
-      "note": "استقرار: إيقاف التحديث التلقائي لقسم الرياضة على التلفزيون — لا اهتزاز/لا «ريست» دوري للصفحة"
+      "sha256": "1b418732193635024a176d8bb82b6d35ab4b56e2efd69d9cbeb69be6d654754c",
+      "versionCode": 348,
+      "note": "مُختار الفريق: اختيار الدوري ينقلك مباشرة لفرقه (بدون تمرير طويل)"
     }
   }
 }
