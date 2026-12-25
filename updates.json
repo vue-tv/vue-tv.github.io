@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T20:45:45Z",
+  "updated": "2026-12-25T21:11:34Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.59",
+      "version": "1.65.60",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "720cc7c8c2b9bb446016969f023843a59735c8ca34080fa9586c04000730aa23",
-      "versionCode": 351,
-      "note": "إصلاح الومضة وانهيار اختيار الفريق (قتل عارض WebView) + شعار الخصم وتعريب اسمه على بطاقتي الفريقين"
+      "sha256": "6f34e1dc3c1fb255239433ef59360b18227ff931b36ea82b08271e29bab03da1",
+      "versionCode": 352,
+      "note": "تثبيت عارض WebView لإيقاف الومضة نهائياً (كان يُقتل ويُعاد بناؤه) + سطر تسبيح بعرض الشاشة + الرئيسية صورة ثابتة وشاشة التوقّف فيديو + تخفيف GPU"
     }
   }
 }
