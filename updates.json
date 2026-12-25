@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T17:14:24Z",
+  "updated": "2026-12-25T18:15:26Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.53",
+      "version": "1.65.54",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "398eefc6a5a18dd4f65d920734658be5c6a3952142ddf6a2acc964a33e20d7da",
-      "versionCode": 345,
-      "note": "تثبيت أقوى لـVUE كشاشة رئيسية: تعيد فرض نفسها عند الاستئناف والإقلاع حتى لو سحب تلفزيونك الافتراضي"
+      "sha256": "24517104258ca7ea9826941c1477fc939867d2dd62fc513d876cf1420a08f9f1",
+      "versionCode": 346,
+      "note": "قائمة الذكر: العنوان فوق الخيارات · تذكير أسماء الأيقونات · ثبات التطبيقات (لا اهتزاز) · صندوق الصلاة القادمة مكتمل"
     }
   }
 }
