@@ -1,7 +1,7 @@
 {
     "product": "VUE",
     "releaseChannel": "stable",
-    "updated": "2026-12-22",
+    "updated": "2026-12-25",
     "source": "/",
     "installRequiresUserConfirmation": true,
     "platforms": {
@@ -33,12 +33,12 @@
             "note": "إصدار Tizen غير متاح بعد"
         },
         "androidTest": {
-            "version": "1.65.37",
+            "version": "1.65.39",
             "package": "APK",
             "download": "downloads/test/VUE-Test-latest.apk",
-            "sha256": "ac0a79f599a9aeedabed225351b68a8ebdd5c9f5088de3b84525a21035e3577b",
-            "versionCode": 329,
-            "note": "نسخة اختبار محدّثة بكل الميزات · أذكار الصباح والمساء والرقية بالصوت · حجم مخفّف · بدون أي تغيير على تثبيت VUE كشاشة رئيسية"
+            "sha256": "4f0f4222fe66783f4eb0476669504b6ed84232145f0d747319dfa3dbb88d68a6",
+            "versionCode": 331,
+            "note": "نسخة اختبار محدّثة · التنقّل بالريموت يوصل أذكار الصباح والمساء والرقية بالصوت مع تحديد واضح · زر «اختر مودك» والإعدادات رجعت أعلى يمين الشاشة · حجم مخفّف · بدون أي تغيير على تثبيت VUE كشاشة رئيسية"
         }
     }
 }
