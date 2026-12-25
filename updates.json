@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T14:45:46Z",
+  "updated": "2026-12-25T15:44:24Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.48",
+      "version": "1.65.49",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "1b71b2af3c4380d3ea624bed6a716515a8f7c16051d7b139a7fbd8b1cf49e02a",
-      "versionCode": 340,
-      "note": "خلفيات سعودية فقط · إزالة ومضة الفيديو كل دقيقة (الفيديو باقٍ) · إصلاح تنقّل الأقسام المخفية والأذكار والمواقيت"
+      "sha256": "a4e5903620e8c86fdbb2cd46dfffaed011477a5b44944714621fa741a790f7cc",
+      "versionCode": 341,
+      "note": "إصلاح تحطّم الأرقام الإنجليزية · إعادة بناء تنقّل الريموت بترتيب ثابت نظيف (مودك › أذكار › رقية › مواقيت › رياضة › أخبار › تطبيقات) والمخفي يُتخطّى تلقائياً"
     }
   }
 }
