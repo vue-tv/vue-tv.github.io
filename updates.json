@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T15:44:24Z",
+  "updated": "2026-12-25T16:39:32Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.49",
+      "version": "1.65.50",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "a4e5903620e8c86fdbb2cd46dfffaed011477a5b44944714621fa741a790f7cc",
-      "versionCode": 341,
-      "note": "إصلاح تحطّم الأرقام الإنجليزية · إعادة بناء تنقّل الريموت بترتيب ثابت نظيف (مودك › أذكار › رقية › مواقيت › رياضة › أخبار › تطبيقات) والمخفي يُتخطّى تلقائياً"
+      "sha256": "677f965da0ec56a77f2238c3a584e052fec9ee145b7afa643faf78cdeb165862",
+      "versionCode": 342,
+      "note": "إصلاح جذري: أيقونات الأذكار والمواقيت صارت تتحدّد (كان شريط الأخبار يخطف التنقّل) · منع تكبير/تحطّم الأرقام الإنجليزية على مستوى المحرّك"
     }
   }
 }
