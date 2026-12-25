@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T14:21:10Z",
+  "updated": "2026-12-25T14:45:46Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.47",
+      "version": "1.65.48",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "03e0c8a74278dffc6bfaba5214b496cbc1e3036faea917b96c6fa07d64d91426",
-      "versionCode": 339,
-      "note": "تنقّل الأذكار/المواقيت صار منطقي + تبديل صباح/مساء بالأسهم + تصغير مواقيت شاشة التوقف"
+      "sha256": "1b71b2af3c4380d3ea624bed6a716515a8f7c16051d7b139a7fbd8b1cf49e02a",
+      "versionCode": 340,
+      "note": "خلفيات سعودية فقط · إزالة ومضة الفيديو كل دقيقة (الفيديو باقٍ) · إصلاح تنقّل الأقسام المخفية والأذكار والمواقيت"
     }
   }
 }
