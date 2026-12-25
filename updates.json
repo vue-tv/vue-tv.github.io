@@ -1,44 +1,44 @@
 {
-    "product": "VUE",
-    "releaseChannel": "stable",
-    "updated": "2026-12-25",
-    "source": "/",
-    "installRequiresUserConfirmation": true,
-    "platforms": {
-        "androidTv": {
-            "version": "1.65.37",
-            "package": "APK",
-            "download": "downloads/VUE-Android-TV-latest.apk",
-            "sha256": "879e49512d877901116fb5fe9f1bc85aa879837ec43e991a97b9718c9f1b5c13",
-            "versionCode": 329,
-            "note": "تطبيق أخفّ (حجم أصغر) مع بقاء كل الميزات · أذكار الصباح والمساء والرقية الشرعية بالصوت · تعافٍ ذاتي وضبط تلقائي للوقت وأوقات الصلاة والقرآن بدون إنترنت"
-        },
-        "androidCar": {
-            "version": "1.65.37",
-            "package": "APK",
-            "download": "downloads/VUE-Android-Car-latest.apk",
-            "sha256": "358a61719476734bff9299f254562356d5159be3020d4d6ed7642c358c42098a",
-            "versionCode": 329,
-            "note": "جديد: دعاء ركوب السيارة أو السفر بالصوت بدل الرقية، مع خيار تشغيله تلقائيًا بعد دقيقتين من تشغيل السيارة (من الإعدادات ⚙ · مُطفأ افتراضيًا) · تطبيق أخفّ مع بقاء كل الميزات"
-        },
-        "lgWebOS": {
-            "version": "1.60.25",
-            "package": "IPK",
-            "download": "downloads/VUE-LG-webOS-latest.ipk",
-            "sha256": "5b41745b7b3dad3937d536c4a9ec59881775ddd3c2ad07da3d92e81c2988ab76",
-            "note": "تطبيق أخفّ (حجم أصغر) مع بقاء كل الميزات · أذكار الصباح والمساء والرقية الشرعية بالصوت · تعافٍ ذاتي وضبط تلقائي للوقت وأوقات الصلاة والقرآن بدون إنترنت"
-        },
-        "samsungTizen": {
-            "available": false,
-            "note": "إصدار Tizen غير متاح بعد"
-        },
-        "androidTest": {
-            "version": "1.65.44",
-            "package": "APK",
-            "download": "downloads/test/VUE-Test-latest.apk",
-            "sha256": "997e1215252bc494b0fe042b1e56e0f47ac93afb3fa6a6e77c001a157d5897a8",
-            "versionCode": 336,
-            "note": "الأذكار صارت أيقونات نظيفة مثل الإعدادات/المود: تحديد أزرق دائري عند الوصول فقط (بدون الإطار الأصفر الثابت ولا الإظهار التلقائي) · مواقيت الصلاة وحدة واحدة والتحديد على العنوان فوقها"
-        }
+  "product": "VUE",
+  "releaseChannel": "stable",
+  "updated": "2026-12-25T13:53:32Z",
+  "source": "/",
+  "installRequiresUserConfirmation": true,
+  "platforms": {
+    "androidTv": {
+      "version": "1.65.37",
+      "package": "APK",
+      "download": "downloads/VUE-Android-TV-latest.apk",
+      "sha256": "879e49512d877901116fb5fe9f1bc85aa879837ec43e991a97b9718c9f1b5c13",
+      "versionCode": 329,
+      "note": "تطبيق أخفّ (حجم أصغر) مع بقاء كل الميزات · أذكار الصباح والمساء والرقية الشرعية بالصوت · تعافٍ ذاتي وضبط تلقائي للوقت وأوقات الصلاة والقرآن بدون إنترنت"
+    },
+    "androidCar": {
+      "version": "1.65.37",
+      "package": "APK",
+      "download": "downloads/VUE-Android-Car-latest.apk",
+      "sha256": "358a61719476734bff9299f254562356d5159be3020d4d6ed7642c358c42098a",
+      "versionCode": 329,
+      "note": "جديد: دعاء ركوب السيارة أو السفر بالصوت بدل الرقية، مع خيار تشغيله تلقائيًا بعد دقيقتين من تشغيل السيارة (من الإعدادات ⚙ · مُطفأ افتراضيًا) · تطبيق أخفّ مع بقاء كل الميزات"
+    },
+    "lgWebOS": {
+      "version": "1.60.25",
+      "package": "IPK",
+      "download": "downloads/VUE-LG-webOS-latest.ipk",
+      "sha256": "5b41745b7b3dad3937d536c4a9ec59881775ddd3c2ad07da3d92e81c2988ab76",
+      "note": "تطبيق أخفّ (حجم أصغر) مع بقاء كل الميزات · أذكار الصباح والمساء والرقية الشرعية بالصوت · تعافٍ ذاتي وضبط تلقائي للوقت وأوقات الصلاة والقرآن بدون إنترنت"
+    },
+    "samsungTizen": {
+      "available": false,
+      "note": "إصدار Tizen غير متاح بعد"
+    },
+    "androidTest": {
+      "version": "1.65.45",
+      "package": "APK",
+      "download": "downloads/test/VUE-Test-latest.apk",
+      "sha256": "921f2ac2777c5696b1a585aafbf1b8803a725680843d7faf69b8914cfaafbfec",
+      "versionCode": 337,
+      "note": "أذكار بأيقونات جديدة كأيقونات النظام (تحديد أزرق، تقبل الماوس) + مواقيت أصغر + شاشة توقف محدّثة"
     }
+  }
 }
