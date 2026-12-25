@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T18:15:26Z",
+  "updated": "2026-12-25T18:36:25Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.54",
+      "version": "1.65.55",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "24517104258ca7ea9826941c1477fc939867d2dd62fc513d876cf1420a08f9f1",
-      "versionCode": 346,
-      "note": "قائمة الذكر: العنوان فوق الخيارات · تذكير أسماء الأيقونات · ثبات التطبيقات (لا اهتزاز) · صندوق الصلاة القادمة مكتمل"
+      "sha256": "7b5f6758b4124e3dbeb5c7827015ce07a5434b6fd18e7959bf75caac9c787370",
+      "versionCode": 347,
+      "note": "استقرار: إيقاف التحديث التلقائي لقسم الرياضة على التلفزيون — لا اهتزاز/لا «ريست» دوري للصفحة"
     }
   }
 }
