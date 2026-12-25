@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T17:08:58Z",
+  "updated": "2026-12-25T17:14:24Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.52",
+      "version": "1.65.53",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "c600a126767126fced5872473979a10945edb661840616d775d6d533bef82a79",
-      "versionCode": 344,
-      "note": "إعداد أذكار الصباح والمساء: حدّد وقتك ويطلع سؤال في الزاوية (استماع أو قراءة) · القائمة والتحديد محسّنة"
+      "sha256": "398eefc6a5a18dd4f65d920734658be5c6a3952142ddf6a2acc964a33e20d7da",
+      "versionCode": 345,
+      "note": "تثبيت أقوى لـVUE كشاشة رئيسية: تعيد فرض نفسها عند الاستئناف والإقلاع حتى لو سحب تلفزيونك الافتراضي"
     }
   }
 }
