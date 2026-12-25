@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T16:55:43Z",
+  "updated": "2026-12-25T17:08:58Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.51",
+      "version": "1.65.52",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "4b60016f2c8ef028baa5e2ab788c4b4a65e069f03cc95027719f50355621dda2",
-      "versionCode": 343,
-      "note": "أذكار الصباح/المساء: قائمة اختيار تعمل على الجهاز والخروج منها سليم · تحديد المواقيت صار صندوقاً كاملاً"
+      "sha256": "c600a126767126fced5872473979a10945edb661840616d775d6d533bef82a79",
+      "versionCode": 344,
+      "note": "إعداد أذكار الصباح والمساء: حدّد وقتك ويطلع سؤال في الزاوية (استماع أو قراءة) · القائمة والتحديد محسّنة"
     }
   }
 }
