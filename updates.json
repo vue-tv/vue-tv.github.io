@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T14:31:34Z",
+  "updated": "2026-12-26T15:54:09Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.71",
+      "version": "1.65.72",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "5553cf8acd1c644b01d44427b7209f1f165b4fc96cc14007f5f2a027a32a8a1a",
-      "versionCode": 363,
-      "note": "عند دخول وقت الصلاة يظهر تنبيه ويُشغَّل صوت التكبيرات (١٨ ثانية) مرة واحدة لكل صلاة"
+      "sha256": "3fdb61766f84f5f075f4f52065c6ccdce8032663ffa2fcf2f2bf1491ab9d78bd",
+      "versionCode": 364,
+      "note": "إصلاح حذف التطبيقات من القائمة + تقصير تنبيه الصلاة الأول إلى ٧ ثوانٍ ثم يظهر تنبيه التكبيرات بالصوت"
     }
   }
 }
