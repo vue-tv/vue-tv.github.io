@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T14:08:50Z",
+  "updated": "2026-12-26T14:31:34Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.70",
+      "version": "1.65.71",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "e12f8ef29b73bc9837cc0076dfef1036639619a901216187e5aafdbbe3d0928d",
-      "versionCode": 362,
-      "note": "تدوير الآيات/الأذكار كل ١٥ ثانية، تقصير المقولات الطويلة (لا تتعدّى سطرين)، وإضافة تسبيح وأذكار (٣٢ مقولة)"
+      "sha256": "5553cf8acd1c644b01d44427b7209f1f165b4fc96cc14007f5f2a027a32a8a1a",
+      "versionCode": 363,
+      "note": "عند دخول وقت الصلاة يظهر تنبيه ويُشغَّل صوت التكبيرات (١٨ ثانية) مرة واحدة لكل صلاة"
     }
   }
 }
