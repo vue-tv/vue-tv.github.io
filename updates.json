@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T06:31:44Z",
+  "updated": "2026-12-26T13:58:42Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.68",
+      "version": "1.65.69",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "16a21449739b73db1c753b8cbedb412cfa9117aea1376053fe3bb338296991da",
-      "versionCode": 360,
-      "note": "تعتيم خلفية التوقف مع إبقاء النجوم والشهاب مضيئة + توسيط الأذكار + القناة الناقلة تحت العدّاد (قناة ٨ لروشن، beIN SPORTS للإسباني) + تاريخ ميلادي وهجري تحت المباراة + تعتيم بسيط لخلفية الرئيسية"
+      "sha256": "7a11146b92cce146fbd4ee127e25a4776c5b08867610045d85e8ffffc06def59",
+      "versionCode": 361,
+      "note": "الآية/الحديث/الحكمة في الرئيسية تتغيّر كل ٧ ثوانٍ (٢٤ مقولة مخزّنة)، وترتيب مختلف كل أسبوع"
     }
   }
 }
