@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T16:16:16Z",
+  "updated": "2026-12-26T17:54:53Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.73",
+      "version": "1.65.74",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "05c348a9e18b737fe08449cb96bdffb02f4d53cbaf00dc63ee8fb94605003102",
-      "versionCode": 365,
-      "note": "حذف التطبيقات يعمل الآن على مختلف أجهزة التلفاز (يجرّب عدة طرق للنظام) ويُحذف تلقائياً من فيو بعد التأكيد"
+      "sha256": "9a1b69610e928fee0bd9fd8afb9916e72d4751a360ef8f32bb5cf26c0e65b81c",
+      "versionCode": 366,
+      "note": "إضافة إذن إلغاء التثبيت (REQUEST_DELETE_PACKAGES) — زر الحذف الآن مخوّل ويفتح تأكيد النظام ثم يختفي التطبيق من فيو"
     }
   }
 }
