@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T05:30:39Z",
+  "updated": "2026-12-26T05:43:10Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.63",
+      "version": "1.65.64",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "c0977b4559343d8ce67c4193d85e5491fb6d96f6694ba485bd58c76d2df0e303",
-      "versionCode": 355,
-      "note": "خلفية مكة (فيديو على الرئيسية وشاشة التوقف) + إصلاح رمش بيانات شاشة التوقف"
+      "sha256": "f4b310588f1b13795fc50234b0c88b5d34323afba3f5315ea35d2c25cf865eab",
+      "versionCode": 356,
+      "note": "إصلاح جذري: جلب المباراة القادمة من السكوربورد (CORS) بدل endpoint محجوب — الفريقان جنب بعض بالشعارات"
     }
   }
 }
