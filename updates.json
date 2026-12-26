@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T05:43:10Z",
+  "updated": "2026-12-26T05:52:41Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.64",
+      "version": "1.65.65",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "f4b310588f1b13795fc50234b0c88b5d34323afba3f5315ea35d2c25cf865eab",
-      "versionCode": 356,
-      "note": "إصلاح جذري: جلب المباراة القادمة من السكوربورد (CORS) بدل endpoint محجوب — الفريقان جنب بعض بالشعارات"
+      "sha256": "47754a34ef12d7f1dea118b171076004fcc5d92d90f7c4d62bb93c2e71518b3d",
+      "versionCode": 357,
+      "note": "فيديو شاشة التوقف الجديد (مكة) + خلفية الرئيسية صورة ثابتة أخف"
     }
   }
 }
