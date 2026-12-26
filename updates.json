@@ -1,17 +1,17 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T17:59:00Z",
+  "updated": "2026-12-26T19:49:21Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.65.37",
+      "version": "1.65.75",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "879e49512d877901116fb5fe9f1bc85aa879837ec43e991a97b9718c9f1b5c13",
-      "versionCode": 329,
-      "note": "تطبيق أخفّ (حجم أصغر) مع بقاء كل الميزات · أذكار الصباح والمساء والرقية الشرعية بالصوت · تعافٍ ذاتي وضبط تلقائي للوقت وأوقات الصلاة والقرآن بدون إنترنت"
+      "sha256": "232fd4dbfdc2cac8869f3848a0b8e4c6283eb376864228795d43cc52f103f968",
+      "versionCode": 367,
+      "note": "تحديث كبير: تنبيه الأذان بالتكبيرات عند وقت الصلاة · شاشة توقّف أهدأ مع تعتيم متدرّج وبيانات أوضح · كروت المباريات بالفريقين والشعارات والقناة الناقلة · تدوير الآيات والأذكار · إصلاح حذف التطبيقات · إقلاع أخف وأكثر استقراراً"
     },
     "androidCar": {
       "version": "1.65.37",
