@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T04:56:34Z",
+  "updated": "2026-12-26T05:12:24Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.61",
+      "version": "1.65.62",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "00f1ae6d7e4b1e4ae065e874c10db0d07ed52116ede5237676de2df613dcb3fc",
-      "versionCode": 353,
-      "note": "بطاقتا الفريقين تعرضان المباراة فعلياً (إصلاح جلب الجدول عبر XHR) + بديل شعار النادي عند تعذّر تحميله"
+      "sha256": "570eb1134e42d7cfa39eeb82dcd394cafae65cda99175b9b168fe9c1ed854444",
+      "versionCode": 354,
+      "note": "بطاقتا الفريقين تعرضان المباراة القادمة جنب بعض (الفريق × الخصم) بشعارات حقيقية — عبر nextEvent"
     }
   }
 }
