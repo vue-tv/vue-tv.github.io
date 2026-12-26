@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T13:58:42Z",
+  "updated": "2026-12-26T14:08:50Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.69",
+      "version": "1.65.70",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "7a11146b92cce146fbd4ee127e25a4776c5b08867610045d85e8ffffc06def59",
-      "versionCode": 361,
-      "note": "الآية/الحديث/الحكمة في الرئيسية تتغيّر كل ٧ ثوانٍ (٢٤ مقولة مخزّنة)، وترتيب مختلف كل أسبوع"
+      "sha256": "e12f8ef29b73bc9837cc0076dfef1036639619a901216187e5aafdbbe3d0928d",
+      "versionCode": 362,
+      "note": "تدوير الآيات/الأذكار كل ١٥ ثانية، تقصير المقولات الطويلة (لا تتعدّى سطرين)، وإضافة تسبيح وأذكار (٣٢ مقولة)"
     }
   }
 }
