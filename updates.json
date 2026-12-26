@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T05:12:24Z",
+  "updated": "2026-12-26T05:30:39Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.62",
+      "version": "1.65.63",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "570eb1134e42d7cfa39eeb82dcd394cafae65cda99175b9b168fe9c1ed854444",
-      "versionCode": 354,
-      "note": "بطاقتا الفريقين تعرضان المباراة القادمة جنب بعض (الفريق × الخصم) بشعارات حقيقية — عبر nextEvent"
+      "sha256": "c0977b4559343d8ce67c4193d85e5491fb6d96f6694ba485bd58c76d2df0e303",
+      "versionCode": 355,
+      "note": "خلفية مكة (فيديو على الرئيسية وشاشة التوقف) + إصلاح رمش بيانات شاشة التوقف"
     }
   }
 }
