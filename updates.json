@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-26T05:52:41Z",
+  "updated": "2026-12-26T06:01:48Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.65",
+      "version": "1.65.66",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "47754a34ef12d7f1dea118b171076004fcc5d92d90f7c4d62bb93c2e71518b3d",
-      "versionCode": 357,
-      "note": "فيديو شاشة التوقف الجديد (مكة) + خلفية الرئيسية صورة ثابتة أخف"
+      "sha256": "22145d43bd1cc5c38fac3f7939ce9deb5a0dc93b7f346daeec0064eca4978d2b",
+      "versionCode": 358,
+      "note": "تحرير فاكّ فيديو الرئيسية لإيقاف رمش بيانات شاشة التوقف كل ~٤٥ث (تنافس الفاكّات)"
     }
   }
 }
