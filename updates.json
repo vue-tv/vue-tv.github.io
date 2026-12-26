@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-25T21:11:34Z",
+  "updated": "2026-12-26T04:56:34Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -33,12 +33,12 @@
       "note": "إصدار Tizen غير متاح بعد"
     },
     "androidTest": {
-      "version": "1.65.60",
+      "version": "1.65.61",
       "package": "APK",
       "download": "downloads/test/VUE-Test-latest.apk",
-      "sha256": "6f34e1dc3c1fb255239433ef59360b18227ff931b36ea82b08271e29bab03da1",
-      "versionCode": 352,
-      "note": "تثبيت عارض WebView لإيقاف الومضة نهائياً (كان يُقتل ويُعاد بناؤه) + سطر تسبيح بعرض الشاشة + الرئيسية صورة ثابتة وشاشة التوقّف فيديو + تخفيف GPU"
+      "sha256": "00f1ae6d7e4b1e4ae065e874c10db0d07ed52116ede5237676de2df613dcb3fc",
+      "versionCode": 353,
+      "note": "بطاقتا الفريقين تعرضان المباراة فعلياً (إصلاح جلب الجدول عبر XHR) + بديل شعار النادي عند تعذّر تحميله"
     }
   }
 }
