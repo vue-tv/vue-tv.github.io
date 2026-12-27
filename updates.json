@@ -1,25 +1,25 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-27T15:17:46Z",
+  "updated": "2026-12-27T17:47:31Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.65.77",
+      "version": "1.65.81",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "53ae8a1a8e3db3c438b26284a96bfe9cfb29b0969818a1a1c1ac90164a111e01",
-      "versionCode": 369,
-      "note": "إخفاء سجل التشخيص على الشاشة."
+      "sha256": "9e1371e040537f619b917bfd2d24d4b337da8e78e69ba7cc906a1334532225c0",
+      "versionCode": 372,
+      "note": "إصلاح ظهور الشاشة مقسومة/نص عند الإقلاع (إعادة ملاءمة الكانفس تلقائياً)."
     },
     "androidCar": {
-      "version": "1.65.79",
+      "version": "1.65.81",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "0f18fbdaeac8e1af69035601f89ad41782c2bb4162b9ceff5f0d330cfd40e4d2",
-      "versionCode": 371,
-      "note": "نقل أيقونتي الأذكار والرقية إلى أعلى يسار الشاشة."
+      "sha256": "69f4e347a94adc5f15542b08df2751727547de17ef2b0ecfbf87e0db26c7c097",
+      "versionCode": 372,
+      "note": "إصلاح ظهور الشاشة مقسومة/نص عند الإقلاع (إعادة ملاءمة الكانفس تلقائياً)."
     },
     "lgWebOS": {
       "version": "1.65.80",
