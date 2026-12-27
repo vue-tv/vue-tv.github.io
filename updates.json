@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-27T09:30:00Z",
+  "updated": "2026-12-27T09:33:51Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -14,12 +14,12 @@
       "note": "إخفاء سجل التشخيص على الشاشة."
     },
     "androidCar": {
-      "version": "1.65.78",
+      "version": "1.65.79",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "e52360d2543268d21f2d0bc3e4692e9a4853abe295a6dd83d6e38022d4d45b83",
-      "versionCode": 370,
-      "note": "شاشة التوقف: بطاقة واحدة تتبدّل بالتناوب (طقس/الصلاة القادمة/فريقك/كم باقي) بدل التكديس — أنظف وأهدأ."
+      "sha256": "0f18fbdaeac8e1af69035601f89ad41782c2bb4162b9ceff5f0d330cfd40e4d2",
+      "versionCode": 371,
+      "note": "نقل أيقونتي الأذكار والرقية إلى أعلى يسار الشاشة."
     },
     "lgWebOS": {
       "version": "1.65.75",
