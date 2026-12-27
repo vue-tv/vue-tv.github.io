@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-27T09:33:51Z",
+  "updated": "2026-12-27T15:03:04Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -22,11 +22,11 @@
       "note": "نقل أيقونتي الأذكار والرقية إلى أعلى يسار الشاشة."
     },
     "lgWebOS": {
-      "version": "1.65.75",
+      "version": "1.65.79",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "62d3cba9753da7eeea09092fa11c8a6f13960627bd3b806e42ce50cc05d367c8",
-      "note": "تحديث كبير: تنبيه الأذان بالتكبيرات · تدوير الآيات والأذكار (٣٢) · كرت المباراة بالقناة والتاريخ الهجري والميلادي · خلفية الرئيسية السينمائية مع تعتيم هادئ"
+      "sha256": "74432c82c484549ea858f4521ebccfbf469ad2fd2efdba1b649622a9e5db5b5e",
+      "note": "مطابقة رقم الإصدار مع الأندرويد (1.65.79) — نفس مميزات webOS الأخيرة."
     },
     "samsungTizen": {
       "available": false,
