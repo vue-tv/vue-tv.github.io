@@ -1,25 +1,25 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-27T17:47:31Z",
+  "updated": "2026-12-27T19:29:17Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.65.81",
+      "version": "1.65.82",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "9e1371e040537f619b917bfd2d24d4b337da8e78e69ba7cc906a1334532225c0",
-      "versionCode": 372,
-      "note": "إصلاح ظهور الشاشة مقسومة/نص عند الإقلاع (إعادة ملاءمة الكانفس تلقائياً)."
+      "sha256": "c81678e911fdab323bbf12f990d3cbea162d9f38e69ede1c6dd4a6c97212c176",
+      "versionCode": 373,
+      "note": "تحسينات ثبات الساعة على توقيت الجهاز وتحصين العرض."
     },
     "androidCar": {
-      "version": "1.65.81",
+      "version": "1.65.82",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "69f4e347a94adc5f15542b08df2751727547de17ef2b0ecfbf87e0db26c7c097",
-      "versionCode": 372,
-      "note": "إصلاح ظهور الشاشة مقسومة/نص عند الإقلاع (إعادة ملاءمة الكانفس تلقائياً)."
+      "sha256": "12bc4a0148c60daf9264caaa90f010f165d4d60f00ad4f46bea3e868fdf50cc8",
+      "versionCode": 373,
+      "note": "تصميم جديد لشاشة التوقف (الساعة فوق ثم البطاقة ثم الأدعية ثم المواقيت) + إصلاح تداخل أيقونات الأذكار مع الرياضة + تثبيت الساعة على توقيت الجهاز."
     },
     "lgWebOS": {
       "version": "1.65.80",
