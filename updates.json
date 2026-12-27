@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-27T20:23:15Z",
+  "updated": "2026-12-27T20:30:28Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -22,11 +22,11 @@
       "note": "تصميم جديد لشاشة التوقف (الساعة فوق ثم البطاقة ثم الأدعية ثم المواقيت) + إصلاح تداخل أيقونات الأذكار مع الرياضة + تثبيت الساعة على توقيت الجهاز."
     },
     "lgWebOS": {
-      "version": "1.65.87",
+      "version": "1.65.88",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "bc55c05af3a741753459d16e91400b5c8f3e0a6ebd9978980a4f5a165fd3044d",
-      "note": "شاشة التوقف: بدون دعاء، فراغ أوسط أكبر، المواقيت أنزل وملاصقة للذكر، خلفية نار متحركة"
+      "sha256": "a86afcf89aef52b3b7beac9a197134e79080603f9c9fe885363ae9a3007ab583",
+      "note": "شاشة التوقف: أذكار أطول بعرض المواقيت بسطر واحد، تتجدد عبر النت"
     },
     "samsungTizen": {
       "available": false,
