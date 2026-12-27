@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-27T15:03:04Z",
+  "updated": "2026-12-27T15:17:46Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -22,11 +22,11 @@
       "note": "نقل أيقونتي الأذكار والرقية إلى أعلى يسار الشاشة."
     },
     "lgWebOS": {
-      "version": "1.65.79",
+      "version": "1.65.80",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "74432c82c484549ea858f4521ebccfbf469ad2fd2efdba1b649622a9e5db5b5e",
-      "note": "مطابقة رقم الإصدار مع الأندرويد (1.65.79) — نفس مميزات webOS الأخيرة."
+      "sha256": "151923dd6d3b76dd5eb968aedb349c60c0edd74656303b0df98ad3995d058eda",
+      "note": "خلفية سينمائية موحّدة للرئيسية وشاشة التوقف (بدل صور المعالم المتحرّكة في شاشة التوقف)."
     },
     "samsungTizen": {
       "available": false,
