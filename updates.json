@@ -1,25 +1,25 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-28T19:06:31Z",
+  "updated": "2026-12-28T19:15:36Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.65.98",
+      "version": "1.65.99",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "35c2bb642cdae1d7cd33fd093fe03453aa7c5b043c91fd9e5ab52c1ca6f4ee95",
-      "versionCode": 374,
-      "note": "شاشة التوقف الجديدة: صورة HD واضحة ثابتة + نجوم ووهج نار ناعم (بدون فيديو يقطّع) + قرآن محلي من داخل التطبيق"
+      "sha256": "7e2a1e1a08b6ffb38b0657ab2d99b1dc2294f77469e26ac5fa113b1a75daddf2",
+      "versionCode": 375,
+      "note": "شاشة التوقف: وهج النار داخل المدفأة (بدون نجوم) + القرآن يبدأ بصوت هادئ تلقائياً"
     },
     "androidCar": {
-      "version": "1.65.98",
+      "version": "1.65.99",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "5db1575e3c2aa0d1a147d120afd23cae85f6b864cbc7b7497833e9994f50c4d4",
-      "versionCode": 374,
-      "note": "شاشة التوقف الجديدة: صورة HD ثابتة + نجوم ووهج نار ناعم + قرآن محلي (بدون بث يقطّع)"
+      "sha256": "9f029558587c6a24990df7d47bbccbdcf17ffe236cd318cb06798ad6aa32799d",
+      "versionCode": 375,
+      "note": "شاشة التوقف: وهج النار داخل المدفأة (بدون نجوم) + قرآن محلي"
     },
     "lgWebOS": {
       "version": "1.65.97",
