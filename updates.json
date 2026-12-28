@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-28T06:49:36Z",
+  "updated": "2026-12-28T07:20:52Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -22,11 +22,11 @@
       "note": "تصميم جديد لشاشة التوقف (الساعة فوق ثم البطاقة ثم الأدعية ثم المواقيت) + إصلاح تداخل أيقونات الأذكار مع الرياضة + تثبيت الساعة على توقيت الجهاز."
     },
     "lgWebOS": {
-      "version": "1.65.89",
+      "version": "1.65.90",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "7fc20492fef0e409ad74f1de03241e079ec90f3e24b9936fea855524b9c367de",
-      "note": "شاشة التوقف: خلفية فيديو النار المتحرك بدل مشهد مكة، مع صوت التلاوة"
+      "sha256": "00a9fc829a9de860b5eddbcf604bff9784bbfbbfd6d638858face1b59c6d8201",
+      "note": "تصغير حجم التطبيق ~29% + خلفية فيديو النار المتحرك مع صوت التلاوة"
     },
     "samsungTizen": {
       "available": false,
