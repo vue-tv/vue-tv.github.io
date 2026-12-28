@@ -1,25 +1,25 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-28T18:50:01Z",
+  "updated": "2026-12-28T19:06:31Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
     "androidTv": {
-      "version": "1.65.82",
+      "version": "1.65.98",
       "package": "APK",
       "download": "downloads/VUE-Android-TV-latest.apk",
-      "sha256": "c81678e911fdab323bbf12f990d3cbea162d9f38e69ede1c6dd4a6c97212c176",
-      "versionCode": 373,
-      "note": "تحسينات ثبات الساعة على توقيت الجهاز وتحصين العرض."
+      "sha256": "35c2bb642cdae1d7cd33fd093fe03453aa7c5b043c91fd9e5ab52c1ca6f4ee95",
+      "versionCode": 374,
+      "note": "شاشة التوقف الجديدة: صورة HD واضحة ثابتة + نجوم ووهج نار ناعم (بدون فيديو يقطّع) + قرآن محلي من داخل التطبيق"
     },
     "androidCar": {
-      "version": "1.65.82",
+      "version": "1.65.98",
       "package": "APK",
       "download": "downloads/VUE-Android-Car-latest.apk",
-      "sha256": "12bc4a0148c60daf9264caaa90f010f165d4d60f00ad4f46bea3e868fdf50cc8",
-      "versionCode": 373,
-      "note": "تصميم جديد لشاشة التوقف (الساعة فوق ثم البطاقة ثم الأدعية ثم المواقيت) + إصلاح تداخل أيقونات الأذكار مع الرياضة + تثبيت الساعة على توقيت الجهاز."
+      "sha256": "5db1575e3c2aa0d1a147d120afd23cae85f6b864cbc7b7497833e9994f50c4d4",
+      "versionCode": 374,
+      "note": "شاشة التوقف الجديدة: صورة HD ثابتة + نجوم ووهج نار ناعم + قرآن محلي (بدون بث يقطّع)"
     },
     "lgWebOS": {
       "version": "1.65.97",
