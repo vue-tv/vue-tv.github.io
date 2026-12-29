@@ -1,7 +1,7 @@
 {
   "product": "VUE",
   "releaseChannel": "stable",
-  "updated": "2026-12-28T19:15:36Z",
+  "updated": "2026-12-29T02:32:09Z",
   "source": "/",
   "installRequiresUserConfirmation": true,
   "platforms": {
@@ -22,11 +22,11 @@
       "note": "شاشة التوقف: وهج النار داخل المدفأة (بدون نجوم) + قرآن محلي"
     },
     "lgWebOS": {
-      "version": "1.65.97",
+      "version": "1.65.98",
       "package": "IPK",
       "download": "downloads/VUE-LG-webOS-latest.ipk",
-      "sha256": "67de555ad1b3d639081650e4c24429515289289d2647736d00bf7ceaddab6ded",
-      "note": "شاشة التوقف: تنعيم وهج النار والنجوم (حركة خفيفة بدون تقطيع) على التلفزيونات الأضعف"
+      "sha256": "073deba9086775d5857c8e3fa3f13289b0c3a3a0ee36282e1a7f536b49700e71",
+      "note": "إصلاح تقطيع القرآن بين الكلمات، إزالة تعتيم شاشة التوقف، وتقوية منع ساعة LG السوداء."
     },
     "samsungTizen": {
       "available": false,
